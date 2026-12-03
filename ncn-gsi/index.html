@@ -244,7 +244,7 @@ td.ed button{border:0;background:var(--panel2);color:var(--ink);width:30px;heigh
   .c-calc{order:4}
   .step{display:none}
   [data-tab="map"] .plan{aspect-ratio:auto;height:calc(100dvh - 360px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:260px}
-  [data-tab="map"] .foot,[data-tab="out"] .foot,[data-tab="set"] .foot,[data-tab="calc"] .foot,[data-tab="map"] .apps,[data-tab="out"] .apps,[data-tab="set"] .apps,[data-tab="calc"] .apps,[data-tab="map"] .seo,[data-tab="out"] .seo,[data-tab="set"] .seo,[data-tab="calc"] .seo{display:none}
+  [data-tab="map"] .foot,[data-tab="out"] .foot,[data-tab="set"] .foot,[data-tab="calc"] .foot,[data-tab="map"] .apps,[data-tab="out"] .apps,[data-tab="set"] .apps,[data-tab="calc"] .apps,[data-tab="map"] .seo,[data-tab="out"] .seo,[data-tab="set"] .seo,[data-tab="calc"] .seo,[data-tab="map"] .araclar,[data-tab="out"] .araclar,[data-tab="set"] .araclar,[data-tab="calc"] .araclar,[data-tab="map"] .reklam,[data-tab="out"] .reklam,[data-tab="set"] .reklam,[data-tab="calc"] .reklam{display:none}
 }
 
 /* hakkında penceresi */
@@ -304,7 +304,7 @@ td.ed button{border:0;background:var(--panel2);color:var(--ink);width:30px;heigh
 <header class="st">
   <a class="st-brand" href="./"><img src="img/jalon-ikon.png" alt="" width="30" height="30">Jalon</a>
   <nav class="st-nav" aria-label="Araçlar">
-    <a href="./" aria-current="page">NCN ⇄ GSI</a><a href="koordinat.html">Koordinat dönüştürücü</a><a href="alan.html">Alan hesabı</a><span class="sep" aria-hidden="true"></span><a href="../pafta/"><img src="img/pafta-ikon.png" alt="" width="18" height="18">Pafta · NCZ görüntüleyici</a>
+    <a href="./" aria-current="page">NCN ⇄ GSI</a><a href="koordinat.html">Koordinat</a><a href="alan.html">Alan</a><a href="donum.html">Dönüm</a><a href="temel-odev.html">Temel ödev</a><a href="kml.html">KML</a><a href="pafta-bulucu.html">Pafta bulucu</a><a href="excel-ncn.html">Excel → NCN</a><span class="sep" aria-hidden="true"></span><a href="../pafta/"><img src="img/pafta-ikon.png" alt="" width="18" height="18">Pafta · NCZ görüntüleyici</a>
   </nav>
 </header>
 <button id="aboutBtn" hidden></button>
@@ -550,6 +550,10 @@ td.ed button{border:0;background:var(--panel2);color:var(--ink);width:30px;heigh
     <h2>Dosyalarım bir yere gönderiliyor mu?</h2>
     <p>Hayır. Dönüştürme tarayıcınızın içinde yapılır; dosyalarınız cihazınızdan çıkmaz.</p>
   </section>
+  <nav class="araclar" aria-label="Diğer araçlar">
+    <h2>Diğer araçlar</h2>
+    <div><a href="koordinat.html"><b>Koordinat dönüştürücü</b><span>ITRF96, ED50, UTM ve WGS84 arasında toplu dönüşüm.</span></a><a href="alan.html"><b>Koordinattan alan hesabı</b><span>Köşe koordinatlarından alan, çevre ve kenarlar.</span></a><a href="donum.html"><b>Dönüm hesaplama</b><span>m², dönüm, dekar, hektar ve evlek çevirici.</span></a><a href="temel-odev.html"><b>Temel ödev hesapları</b><span>Semt, mesafe, kestirme ve grad-derece çevirici.</span></a><a href="kml.html"><b>KML ⇄ NCN / DXF</b><span>Google Earth dosyalarını Netcad'e, Netcad noktalarını Google Earth'e aktar.</span></a><a href="pafta-bulucu.html"><b>Pafta bulucu</b><span>Koordinattan pafta adı, pafta adından köşe koordinatları.</span></a><a href="excel-ncn.html"><b>Excel → NCN</b><span>Excel ya da CSV nokta listesini Netcad NCN dosyasına çevir.</span></a><a href="../pafta/"><b>Pafta NCZ görüntüleyici</b><span>Netcad NCZ çizimlerini tarayıcıda aç, ölç, koordinat oku.</span></a></div>
+  </nav>
   <footer class="foot">© 2026 Egemen Çalıkoğlu · <a href="gizlilik.html">Gizlilik</a> · <a href="/destek.html">Destek</a></footer>
 </div>
 

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KML ve KMZ Dosyasını NCN ve DXF'e Çevirme, NCN'den KML'ye | Jalon</title>
+<meta name="description" content="Google Earth KML ve KMZ dosyalarını Netcad NCN ve DXF dosyasına çevirin; NCN ve DXF dosyalarını Google Earth için KML yapın. ITRF96, ED50 ve UTM desteği. Ücretsiz.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="KML ve KMZ Dosyasını NCN ve DXF'e Çevirme, NCN'den KML'ye">
+<meta property="og:description" content="Google Earth KML ve KMZ dosyalarını Netcad NCN ve DXF dosyasına çevirin; NCN ve DXF dosyalarını Google Earth için KML yapın. ITRF96, ED50 ve UTM desteği. Ücretsiz.">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/jalon-ikon.png">
+<link rel="stylesheet" href="tema.css">
+<link rel="stylesheet" href="ortak.css">
+
+</head>
+<body>
+<header class="st">
+  <a class="st-brand" href="./"><img src="img/jalon-ikon.png" alt="" width="30" height="30">Jalon</a>
+  <nav class="st-nav" aria-label="Araçlar">
+    <a href="./">NCN ⇄ GSI</a><a href="koordinat.html">Koordinat</a><a href="alan.html">Alan</a><a href="donum.html">Dönüm</a><a href="temel-odev.html">Temel ödev</a><a href="kml.html" aria-current="page">KML</a><a href="pafta-bulucu.html">Pafta bulucu</a><a href="excel-ncn.html">Excel → NCN</a><span class="sep" aria-hidden="true"></span><a href="../pafta/"><img src="img/pafta-ikon.png" alt="" width="18" height="18">Pafta · NCZ görüntüleyici</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <h1>KML ⇄ NCN / DXF Dönüştürücü</h1>
+  <p class="lead">Google Earth'te çizdiğiniz yeri Netcad'e, Netcad'deki noktaları Google Earth'e aktarın. Dosyanız cihazınızda işlenir, hiçbir yere yüklenmez.</p>
+
+  <div class="grid">
+    <div class="col">
+      <section class="card" aria-labelledby="dH">
+        <h2 id="dH">Dosya</h2>
+        <label class="drop" id="drop" for="dosya">
+          <strong>Dosya seç</strong>
+          <span>KML, KMZ → NCN ve DXF</span>
+          <span>NCN, TXT, CSV, DXF → KML</span>
+        </label>
+        <input type="file" id="dosya" accept=".kml,.kmz,.ncn,.txt,.csv,.dxf" hidden>
+        <div class="btns"><button class="btn" id="ornek" type="button">Örnek KML ile dene</button></div>
+        <p class="err" id="hata" hidden></p>
+      </section>
+      <section class="card" aria-labelledby="sH">
+        <h2 id="sH">Koordinat sistemi</h2>
+        <label class="f" for="sys">Netcad tarafındaki sistem</label>
+        <select id="sys"></select>
+        <label class="f" for="dom">Dilim orta meridyeni</label>
+        <select id="dom"></select>
+        <label class="chk" id="koseW"><input type="checkbox" id="kose" checked> <span>Çizgi ve alan köşelerini de nokta olarak yaz</span></label>
+        <p class="hint">Google Earth koordinatları WGS84 enlem-boylamdır; Netcad tarafı burada seçtiğiniz sisteme göre hesaplanır.</p>
+        <p class="warn" id="edWarn" hidden>ED50 dönüşümü ortalama parametrelerle yapılır ve birkaç metre sapabilir. Resmi işlerde bölgesel dönüşüm parametrelerini kullanın.</p>
+      </section>
+    </div>
+    <div class="col">
+      <section class="card" aria-labelledby="oH">
+        <h2 id="oH">Sonuç <span class="hint" id="say" style="font-weight:500"></span></h2>
+        <div class="tblwrap"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+        <div class="btns" id="btnTM">
+          <button class="btn primary" id="bNcn" type="button">NCN indir</button>
+          <button class="btn" id="bDxf" type="button">DXF indir</button>
+          <button class="btn" id="bCsv" type="button">CSV indir</button>
+        </div>
+        <div class="btns" id="btnKML" hidden>
+          <button class="btn primary" id="bKml" type="button">KML indir (Google Earth)</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <aside class="apps" aria-label="Mobil uygulamalar">
+    <div class="app"><img src="img/jalon-ikon.png" alt="" width="48" height="48"><div><b>Jalon</b><span>NCN ve GSI dosyalarını sahada telefonda birleştir, dönüştür.</span></div><a href="https://play.google.com/store/apps/details?id=com.egemen.jalon" rel="noopener">Google Play</a></div>
+    <div class="app"><img src="img/pafta-ikon.png" alt="" width="48" height="48"><div><b>Pafta</b><span>Netcad NCZ çizimlerini telefonda aç, ölç, koordinat oku.</span></div><div class="lnk"><a href="https://play.google.com/store/apps/details?id=com.egemen.pafta" rel="noopener">Google Play</a><a href="https://apps.apple.com/app/id6821247449" rel="noopener">App Store</a></div></div>
+  </aside>
+  <div class="reklam" id="reklam"></div>
+
+  <section class="seo">
+<h2>KML dosyası Netcad'e nasıl aktarılır?</h2>
+    <p>Google Earth'te işaretlediğiniz yerleri, çizdiğiniz yolları ve alanları KML ya da KMZ olarak kaydedin ve bu sayfaya yükleyin. Araç, enlem-boylam değerlerini seçtiğiniz sisteme (ITRF96 3° dilim, ED50 ya da UTM) çevirir. Noktaları NCN olarak, çizgi ve alanlarla birlikte tamamını DXF olarak indirip Netcad ya da AutoCAD'de açabilirsiniz.</p>
+    <h2>NCN ya da DXF dosyası Google Earth'te nasıl açılır?</h2>
+    <p>NCN, TXT, CSV ya da DXF dosyanızı yükleyin, koordinatların hangi sistemde ve hangi dilimde olduğunu seçin. İndirdiğiniz KML dosyasına çift tıklayınca Google Earth noktaları ve çizgileri yerinde gösterir. Dilim yanlış seçilirse noktalar yüzlerce kilometre kayar; ED50 koordinatları ITRF olarak seçilirse yaklaşık 150–200 metre kayar.</p>
+    <h2>DXF'te hangi nesneler okunur?</h2>
+    <p>Nokta (POINT), çizgi (LINE) ve çoklu çizgi (POLYLINE, LWPOLYLINE) nesneleri okunur. Yazılar, bloklar ve yaylar aktarılmaz. DWG dosyalarını önce AutoCAD ya da Netcad'de DXF olarak kaydedin.</p>
+  </section>
+
+  <nav class="araclar" aria-label="Diğer araçlar">
+    <h2>Diğer araçlar</h2>
+    <div><a href="./"><b>NCN ⇄ GSI dönüştürücü</b><span>Netcad NCN ve Leica GSI dosyalarını birleştir, dönüştür.</span></a><a href="koordinat.html"><b>Koordinat dönüştürücü</b><span>ITRF96, ED50, UTM ve WGS84 arasında toplu dönüşüm.</span></a><a href="alan.html"><b>Koordinattan alan hesabı</b><span>Köşe koordinatlarından alan, çevre ve kenarlar.</span></a><a href="donum.html"><b>Dönüm hesaplama</b><span>m², dönüm, dekar, hektar ve evlek çevirici.</span></a><a href="temel-odev.html"><b>Temel ödev hesapları</b><span>Semt, mesafe, kestirme ve grad-derece çevirici.</span></a><a href="pafta-bulucu.html"><b>Pafta bulucu</b><span>Koordinattan pafta adı, pafta adından köşe koordinatları.</span></a><a href="excel-ncn.html"><b>Excel → NCN</b><span>Excel ya da CSV nokta listesini Netcad NCN dosyasına çevir.</span></a><a href="../pafta/"><b>Pafta NCZ görüntüleyici</b><span>Netcad NCZ çizimlerini tarayıcıda aç, ölç, koordinat oku.</span></a></div>
+  </nav>
+  <footer class="foot">© 2026 Egemen Çalıkoğlu · <a href="gizlilik.html">Gizlilik</a> · <a href="/destek.html">Destek</a></footer>
+</main>
+
+<script src="ortak.js"></script>
+<script src="projeksiyon.js"></script>
+<script>!function(){"use strict";const{$:t,toast:n,indir:e,sayi:a,parcala:o,dosyaOkuBuf:i,metinCoz:l,zipOku:r,ncnYaz:s,dxfYaz:c}=J,d=Proj,m=t("sys"),p=t("dom");let u=null,h=null,g="noktalar";for(const[t,n]of Object.entries(d.SYS))n.tm&&m.add(new Option(n.ad,t));function k(){const n=d.SYS[m.value],e=!u||"tm"===u.yon,a=p.value;p.innerHTML="",e&&p.add(new Option("Otomatik (boylama göre)","oto")),(3===n.adim?[27,30,33,36,39,42,45]:[27,33,39,45]).forEach((t=>p.add(new Option(t+"°"+(6===n.adim?" (UTM "+(t+183)/6+")":""),String(t))))),[...p.options].some((t=>t.value===a))?p.value=a:p.value=e?"oto":3===n.adim?"30":"27",t("edWarn").hidden=!n.ed50}const f=t=>String(t||"").trim().replace(/\s+/g,"_").replace(/["']/g,"");function y(t){const n=(new DOMParser).parseFromString(t,"application/xml");if(n.getElementsByTagName("parsererror").length)throw new Error("KML okunamadı");const e=(t,n)=>t.getElementsByTagNameNS("*",n),a=[],o=[],i=t=>{const n=e(t,"coordinates")[0];return n?n.textContent.trim().split(/\s+/).map((t=>t.split(",").map(Number))).filter((t=>t.length>=2&&!isNaN(t[0])&&!isNaN(t[1]))):[]};let l=0;for(const t of e(n,"Placemark")){const n=[...t.children].find((t=>"name"===t.localName)),r=f(n&&n.textContent);for(const n of e(t,"Point"))for(const t of i(n))a.push({ad:r||"N"+ ++l,lat:t[1],lon:t[0],z:t[2]||0});for(const n of e(t,"LineString")){const t=i(n);t.length>1&&o.push({ad:r||"C"+(o.length+1),kapali:!1,pts:t.map((t=>({lat:t[1],lon:t[0]})))})}for(const n of e(t,"Polygon")){const t=e(n,"LinearRing")[0];if(!t)continue;const a=i(t);if(a.length>2){const t=a[0],n=a[a.length-1];t[0]===n[0]&&t[1]===n[1]&&a.pop(),o.push({ad:r||"A"+(o.length+1),kapali:!0,pts:a.map((t=>({lat:t[1],lon:t[0]})))})}}}return{yon:"tm",noktalar:a,cizgiler:o}}function x(){const n=t("tb"),e=t("th");if(h=null,L(),t("btnTM").hidden=!!u&&"kml"===u.yon,t("btnKML").hidden=!u||"tm"===u.yon,t("koseW").hidden=!!u&&"kml"===u.yon,!u)return e.innerHTML="",n.innerHTML='<tr><td class="empty">Bir dosya seçin.</td></tr>',void(t("say").textContent="");const a=m.value;let o;if("tm"===u.yon){const i=u.noktalar[0]||u.cizgiler[0]&&u.cizgiler[0].pts[0];if(!i)return e.innerHTML="",n.innerHTML='<tr><td class="empty">Dosyada nokta, çizgi ya da alan bulunamadı.</td></tr>',void(t("say").textContent="");let l=p.value;if("oto"===l){const t=d.SYS[a].ed50?d.wgsToEd50(i.lat,i.lon):[i.lat,i.lon];l=String(d.otoDom(t[1],d.SYS[a].adim))}const r=t=>{const n=d.donustur(t.lat,t.lon,"geo",null,a,l);return{y:n.a,x:n.b}},s=u.noktalar.map((t=>({ad:t.ad,z:t.z,...r(t)}))),c=u.cizgiler.map((t=>({ad:t.ad,kapali:t.kapali,pts:t.pts.map(r)}))),m=s.slice();t("kose").checked&&c.forEach((t=>t.pts.forEach(((n,e)=>m.push({ad:t.ad+"_"+(e+1),y:n.y,x:n.x,z:0}))))),h={pts:m,dxfPts:s,cz:c,dom:l},e.innerHTML="<tr><th>Nokta</th><th>Y (sağa)</th><th>X (yukarı)</th><th>Z</th></tr>",o=m.map((t=>[t.ad,t.y.toFixed(3),t.x.toFixed(3),(t.z||0).toFixed(3)])),t("say").textContent="· "+u.noktalar.length+" nokta · "+u.cizgiler.length+" çizgi/alan · dilim "+l+"°"}else{const n=+p.value,i=t=>{const e=d.donustur(t.y,t.x,a,n,"geo",null);return{lat:e.a,lon:e.b}},l=u.noktalar.map((t=>({ad:t.ad,z:t.z,...i(t)}))),r=u.cizgiler.map((t=>({ad:t.ad,kapali:t.kapali,pts:t.pts.map(i)})));h={pts:l,cz:r},e.innerHTML="<tr><th>Nokta</th><th>Enlem</th><th>Boylam</th></tr>",o=l.map((t=>[t.ad,t.lat.toFixed(7),t.lon.toFixed(7)])),t("say").textContent="· "+l.length+" nokta · "+r.length+" çizgi";const s=l[0]||r[0]&&r[0].pts[0];s&&(s.lat<34||s.lat>44||s.lon<24||s.lon>46)&&L("Sonuç Türkiye dışına düşüyor; sistem ya da dilim yanlış seçilmiş olabilir.")}if(n.innerHTML="",!o.length)return void(n.innerHTML='<tr><td class="empty" colspan="4">Nokta yok; çizgiler '+("tm"===u.yon?"DXF":"KML")+" dosyasına yazılır.</td></tr>");const i=document.createDocumentFragment();if(o.slice(0,300).forEach((t=>{const n=document.createElement("tr");t.forEach((t=>{const e=document.createElement("td");e.textContent=t,n.appendChild(e)})),i.appendChild(n)})),n.appendChild(i),o.length>300){const t=document.createElement("tr");t.innerHTML='<td class="empty" colspan="4">… ve '+(o.length-300)+" nokta daha (dosyada hepsi yer alır)</td>",n.appendChild(t)}}function L(n){const e=t("hata");e.hidden=!n,e.textContent=n||""}function v(t,n){u=t,g=(n||"noktalar").replace(/\.[^.]+$/,""),k(),x()}async function N(t,e){try{if(/\.kmz$/i.test(e)){const n=r(t),a=[...n.keys()].find((t=>/\.kml$/i.test(t)));if(!a)throw new Error("KMZ içinde KML yok");v(y((new TextDecoder).decode(await n.get(a)())),e)}else/\.kml$/i.test(e)?v(y(l(t)),e):/\.dxf$/i.test(e)?v(function(t){const n=t.split(/\r?\n/),e=[],a=[];let o=0,i=!/\bSECTION\b/.test(t),l=null,r=null;const s=()=>{l&&("POINT"===l.t&&null!=l.y?e.push({ad:"N"+(e.length+1),y:l.y,x:l.x,z:l.z||0}):"LINE"===l.t&&null!=l.y&&null!=l.y2?a.push({ad:"C"+(a.length+1),kapali:!1,pts:[{y:l.y,x:l.x},{y:l.y2,x:l.x2}]}):"LWPOLYLINE"===l.t&&l.v.length>1?a.push({ad:"C"+(a.length+1),kapali:!!(1&l.f),pts:l.v}):"VERTEX"===l.t&&r&&null!=l.y&&r.v.push({y:l.y,x:l.x}),l=null)};for(;o+1<n.length;o+=2){const t=parseInt(n[o],10),e=n[o+1].trim();if(0===t){if(s(),"SECTION"===e){i=!1;continue}if("ENDSEC"===e){i=!1;continue}if(!i)continue;"POLYLINE"===e?(r={v:[],f:0},l={t:"POLYLINE"}):"SEQEND"===e?(r&&r.v.length>1&&a.push({ad:"C"+(a.length+1),kapali:!!(1&r.f),pts:r.v}),r=null):l={t:e,v:[]}}else if(2!==t||i||"ENTITIES"!==e){if(l){const n=parseFloat(e);"LWPOLYLINE"===l.t?10===t?l.v.push({y:n,x:0}):20===t&&l.v.length?l.v[l.v.length-1].x=n:70===t&&(l.f=n):"POLYLINE"===l.t?70===t&&r&&(r.f=n):10===t?l.y=n:20===t?l.x=n:30===t?l.z=n:11===t?l.y2=n:21===t&&(l.x2=n)}}else i=!0}return s(),{yon:"kml",noktalar:e,cizgiler:a}}(l(t)),e):v(function(t){const n=[];let e=0;for(const i of t.split(/\r?\n/)){const t=o(i);if(t.length<2)continue;let l,r;e++,isNaN(a(t[0]))||t.length>=3?(l=f(t[0]),r=t.slice(1)):(l="N"+e,r=t);const s=a(r[0]),c=a(r[1]),d=a(r[2]??"");isNaN(s)||isNaN(c)||n.push({ad:l,y:s,x:c,z:isNaN(d)?0:d})}return{yon:"kml",noktalar:n,cizgiler:[]}}(l(t)),e);n("Dosya yüklendi.")}catch(t){u=null,k(),x(),L("Dosya okunamadı: "+t.message)}}i(t("dosya"),N);const E=t("drop");["dragenter","dragover"].forEach((t=>E.addEventListener(t,(t=>{t.preventDefault(),E.classList.add("over")})))),["dragleave","drop"].forEach((t=>E.addEventListener(t,(t=>{t.preventDefault(),E.classList.remove("over")})))),E.addEventListener("drop",(async t=>{const n=t.dataTransfer.files[0];n&&N(await n.arrayBuffer(),n.name)})),m.addEventListener("change",(()=>{k(),x()})),p.addEventListener("change",x),t("kose").addEventListener("change",x),t("ornek").onclick=()=>v(y('<kml xmlns="http://www.opengis.net/kml/2.2"><Document><Placemark><name>NK1</name><Point><coordinates>29.0300,40.9900,12</coordinates></Point></Placemark><Placemark><name>NK2</name><Point><coordinates>29.0316,40.9907,14</coordinates></Point></Placemark><Placemark><name>YOL</name><LineString><coordinates>29.0295,40.9896 29.0308,40.9899 29.0322,40.9903</coordinates></LineString></Placemark><Placemark><name>PARSEL</name><Polygon><outerBoundaryIs><LinearRing><coordinates>29.0302,40.9903 29.0309,40.9904 29.0310,40.9900 29.0303,40.9899 29.0302,40.9903</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark></Document></kml>'),"ornek.kml");const z=()=>!h&&(n("Önce bir dosya seçin."),!0);t("bNcn").onclick=()=>{z()||(h.pts.length?e(g+".ncn",s(h.pts)):n("Nokta yok; DXF indirin."))},t("bDxf").onclick=()=>{z()||e(g+".dxf",c(h.dxfPts,h.cz,1),"application/dxf")},t("bCsv").onclick=()=>{z()||e(g+".csv","\ufeffNokta;Y;X;Z\r\n"+h.pts.map((t=>[t.ad,t.y.toFixed(3),t.x.toFixed(3),(t.z||0).toFixed(3)].join(";").replace(/\./g,","))).join("\r\n")+"\r\n","text/csv;charset=utf-8")},t("bKml").onclick=()=>{if(z())return;const t=t=>String(t).replace(/[&<>"]/g,(t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[t]))),n=t=>t.lon.toFixed(8)+","+t.lat.toFixed(8)+",0",a=h.pts.map((e=>"<Placemark><name>"+t(e.ad)+"</name><Point><coordinates>"+n(e)+"</coordinates></Point></Placemark>")).concat(h.cz.map((e=>"<Placemark><name>"+t(e.ad)+"</name><LineString><tessellate>1</tessellate><coordinates>"+e.pts.concat(e.kapali?[e.pts[0]]:[]).map(n).join(" ")+"</coordinates></LineString></Placemark>")));e(g+".kml",'<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>'+t(g)+"</name>\n"+a.join("\n")+"\n</Document></kml>\n","application/vnd.google-earth.kml+xml")},k(),x()}();</script>
+</body>
+</html>

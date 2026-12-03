@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pafta Bulucu: Koordinattan Pafta Adı ve Pafta Köşe Koordinatları | Jalon</title>
+<meta name="description" content="Koordinat girin, 1/100.000 ile 1/500 arasındaki pafta adlarını bulun. Pafta adından (ör. G22-a-01-a-1-a) köşe koordinatlarını hesaplayın. Ücretsiz pafta bölümleme aracı.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Pafta Bulucu: Koordinattan Pafta Adı ve Pafta Köşe Koordinatları">
+<meta property="og:description" content="Koordinat girin, 1/100.000 ile 1/500 arasındaki pafta adlarını bulun. Pafta adından (ör. G22-a-01-a-1-a) köşe koordinatlarını hesaplayın. Ücretsiz pafta bölümleme aracı.">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/jalon-ikon.png">
+<link rel="stylesheet" href="tema.css">
+<link rel="stylesheet" href="ortak.css">
+
+</head>
+<body>
+<header class="st">
+  <a class="st-brand" href="./"><img src="img/jalon-ikon.png" alt="" width="30" height="30">Jalon</a>
+  <nav class="st-nav" aria-label="Araçlar">
+    <a href="./">NCN ⇄ GSI</a><a href="koordinat.html">Koordinat</a><a href="alan.html">Alan</a><a href="donum.html">Dönüm</a><a href="temel-odev.html">Temel ödev</a><a href="kml.html">KML</a><a href="pafta-bulucu.html" aria-current="page">Pafta bulucu</a><a href="excel-ncn.html">Excel → NCN</a><span class="sep" aria-hidden="true"></span><a href="../pafta/"><img src="img/pafta-ikon.png" alt="" width="18" height="18">Pafta · NCZ görüntüleyici</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <h1>Pafta Bulucu</h1>
+  <p class="lead">Bir noktanın hangi paftaya düştüğünü bulun ya da pafta adından köşe koordinatlarını çıkarın. 1/100.000 ile 1/500 arasındaki bütün ölçekler.</p>
+
+  <div class="grid">
+    <div class="col">
+      <section class="card" aria-labelledby="kH">
+        <h2 id="kH">Koordinattan pafta</h2>
+        <label class="f" for="sys">Koordinat sistemi</label>
+        <select id="sys">
+          <option value="geo">Enlem, boylam (ITRF96 / WGS84)</option>
+          <option value="itrf3">ITRF96 (TUREF) · 3° dilim</option>
+          <option value="wgs6">UTM 6° dilim</option>
+        </select>
+        <div id="domW" hidden><label class="f" for="dom">Dilim orta meridyeni</label><select id="dom"></select></div>
+        <div class="row2">
+          <div><label class="f" for="ka" id="kaL">Enlem</label><input type="text" id="ka" autocomplete="off" placeholder="40,990000"></div>
+          <div><label class="f" for="kb" id="kbL">Boylam</label><input type="text" id="kb" autocomplete="off" placeholder="29,030000"></div>
+        </div>
+        <div class="btns"><button class="btn" id="ornek" type="button">Örnek koy</button></div>
+        <p class="err" id="kErr" hidden></p>
+      </section>
+      <section class="card" aria-labelledby="pH">
+        <h2 id="pH">Pafta adından köşeler</h2>
+        <label class="f" for="pad">Pafta adı</label>
+        <input type="text" id="pad" autocomplete="off" placeholder="G22-a-01-a-1-a" spellcheck="false">
+        <p class="hint">Örnekler: G22 · G22-a · G22-a1 · G22-a-01 · G22-a-01-a · G22-a-01-a-1 · G22-a-01-a-1-a</p>
+        <p class="err" id="pErr" hidden></p>
+      </section>
+    </div>
+    <div class="col">
+      <section class="card" aria-labelledby="lH">
+        <h2 id="lH">Noktanın paftaları</h2>
+        <div class="tblwrap"><table><thead><tr><th>Ölçek</th><th>Pafta adı</th><th>Boyut</th></tr></thead><tbody id="tb"></tbody></table></div>
+        <p class="hint">Bir satıra tıklayınca o paftanın köşe koordinatları aşağıda görünür.</p>
+      </section>
+      <section class="card" aria-labelledby="cH">
+        <h2 id="cH">Pafta köşeleri <span class="hint" id="cAd" style="font-weight:500"></span></h2>
+        <div class="tblwrap"><table><thead><tr><th>Köşe</th><th>Enlem</th><th>Boylam</th><th>Y (sağa)</th><th>X (yukarı)</th></tr></thead><tbody id="cb"></tbody></table></div>
+        <p class="hint" id="cNot"></p>
+        <div class="btns"><button class="btn primary" id="kop" type="button">Köşeleri kopyala</button><button class="btn" id="ncn" type="button">NCN indir</button><button class="btn" id="kml" type="button">KML indir</button></div>
+      </section>
+    </div>
+  </div>
+
+  <aside class="apps" aria-label="Mobil uygulamalar">
+    <div class="app"><img src="img/jalon-ikon.png" alt="" width="48" height="48"><div><b>Jalon</b><span>NCN ve GSI dosyalarını sahada telefonda birleştir, dönüştür.</span></div><a href="https://play.google.com/store/apps/details?id=com.egemen.jalon" rel="noopener">Google Play</a></div>
+    <div class="app"><img src="img/pafta-ikon.png" alt="" width="48" height="48"><div><b>Pafta</b><span>Netcad NCZ çizimlerini telefonda aç, ölç, koordinat oku.</span></div><div class="lnk"><a href="https://play.google.com/store/apps/details?id=com.egemen.pafta" rel="noopener">Google Play</a><a href="https://apps.apple.com/app/id6821247449" rel="noopener">App Store</a></div></div>
+  </aside>
+  <div class="reklam" id="reklam"></div>
+
+  <section class="seo">
+<h2>Pafta adları nasıl oluşur?</h2>
+    <p>Türkiye'nin pafta bölümlemesi 30′ × 30′ boyutundaki 1/100.000 paftalarla başlar; adı bir harf ve bir sayıdır (ör. G22). Bu pafta dörde bölünerek 1/50.000 (G22-a), o da dörde bölünerek 1/25.000 (G22-a1) paftaları elde edilir. 1/50.000 paftası 25 parçaya bölünerek 1/10.000 paftaları (G22-a-01 … 25) oluşur. Sonrasında her pafta dörde bölünür: 1/5000 (G22-a-01-a), 1/2000 (G22-a-01-a-1), 1/1000 (G22-a-01-a-1-a) ve 1/500 (G22-a-01-a-1-a-1).</p>
+    <h2>Harfler ve sayılar hangi sırayla verilir?</h2>
+    <p>Dörde bölünen paftalarda adlandırma sol üst (kuzeybatı) köşeden başlar ve saat yönünde ilerler: a kuzeybatı, b kuzeydoğu, c güneydoğu, d güneybatı. Sayılarda da 1 kuzeybatı, 2 kuzeydoğu, 3 güneydoğu, 4 güneybatıdır. 1/10.000 paftaları ise sol üstten başlayıp satır satır 01'den 25'e numaralanır.</p>
+    <h2>Hangi sisteme göre hesaplanıyor?</h2>
+    <p>Hesap, Büyük Ölçekli Harita ve Harita Bilgileri Üretim Yönetmeliği'ndeki coğrafi bölümlemeye göre ITRF96 enlem ve boylamı üzerinden yapılır. Y ve X değerleri ITRF96 3° dilim koordinatlarıdır. ED50 datumundaki eski paftaların köşeleri bu değerlerden farklıdır.</p>
+  </section>
+
+  <nav class="araclar" aria-label="Diğer araçlar">
+    <h2>Diğer araçlar</h2>
+    <div><a href="./"><b>NCN ⇄ GSI dönüştürücü</b><span>Netcad NCN ve Leica GSI dosyalarını birleştir, dönüştür.</span></a><a href="koordinat.html"><b>Koordinat dönüştürücü</b><span>ITRF96, ED50, UTM ve WGS84 arasında toplu dönüşüm.</span></a><a href="alan.html"><b>Koordinattan alan hesabı</b><span>Köşe koordinatlarından alan, çevre ve kenarlar.</span></a><a href="donum.html"><b>Dönüm hesaplama</b><span>m², dönüm, dekar, hektar ve evlek çevirici.</span></a><a href="temel-odev.html"><b>Temel ödev hesapları</b><span>Semt, mesafe, kestirme ve grad-derece çevirici.</span></a><a href="kml.html"><b>KML ⇄ NCN / DXF</b><span>Google Earth dosyalarını Netcad'e, Netcad noktalarını Google Earth'e aktar.</span></a><a href="excel-ncn.html"><b>Excel → NCN</b><span>Excel ya da CSV nokta listesini Netcad NCN dosyasına çevir.</span></a><a href="../pafta/"><b>Pafta NCZ görüntüleyici</b><span>Netcad NCZ çizimlerini tarayıcıda aç, ölç, koordinat oku.</span></a></div>
+  </nav>
+  <footer class="foot">© 2026 Egemen Çalıkoğlu · <a href="gizlilik.html">Gizlilik</a> · <a href="/destek.html">Destek</a></footer>
+</main>
+
+<script src="ortak.js"></script>
+<script src="projeksiyon.js"></script>
+<script>!function(){"use strict";const{$:t,toast:e,kopyala:n,indir:o,sayi:a,ncnYaz:r}=J,l=Proj,i="ABCDEFGHIJKLMNOPRS",c="abcd",d=158400,s=64800,u=["1/100.000","1/50.000","1/25.000","1/10.000","1/5000","1/2000","1/1000","1/500"],m=(t,e)=>({W:t.W+(1===e||2===e?t.w/2:0),N:t.N-(e>=2?t.h/2:0),w:t.w/2,h:t.h/2}),f=(t,e,n)=>{const o=n>=t.W+t.w/2?1:0;return 0==(e<t.N-t.h/2?1:0)?o:o?2:3},p=t=>String(t).padStart(2,"0"),k=t=>{const e=t=>{const e=Math.floor(t/60),n=t-60*e;return(e?e+"′":"")+(n?" "+(+n.toFixed(2)).toString().replace(".",",")+"″":"")};return(e(t.w)+" × "+e(t.h)).replace(/\s+/g," ").trim()};let h=null,y=[];function v(e,n,o){h=e,t("cAd").textContent="· "+e+" · "+o;const a=[["Kuzeybatı",n.N,n.W],["Kuzeydoğu",n.N,n.W+n.w],["Güneydoğu",n.N-n.h,n.W+n.w],["Güneybatı",n.N-n.h,n.W]],r=l.otoDom((n.W+n.w/2)/3600,3);y=[];const i=t("cb");i.innerHTML="",a.forEach((([t,n,o],a)=>{const c=n/3600,d=o/3600,s=l.donustur(c,d,"geo",null,"itrf3",String(r));y.push({ad:e.replace(/[^A-Za-z0-9]/g,"")+"_"+["KB","KD","GD","GB"][a],kose:t,lat:c,lon:d,y:s.a,x:s.b});const u=document.createElement("tr");[t,l.dms(c,"K","G"),l.dms(d,"D","B"),s.a.toFixed(3),s.b.toFixed(3)].forEach(((t,e)=>{const n=document.createElement("td");n.textContent=t,0===e&&(n.style.fontFamily="var(--f-body)"),u.appendChild(n)})),i.appendChild(u)}));const c=Math.hypot(y[3].y-y[2].y,y[3].x-y[2].x),d=Math.hypot(y[0].y-y[3].y,y[0].x-y[3].x);t("cNot").textContent="Y, X: ITRF96 3° dilim, orta meridyen "+r+"°. Pafta yaklaşık "+c.toFixed(0)+" m × "+d.toFixed(0)+" m."}function x(){h=null,y=[],t("cAd").textContent="",t("cb").innerHTML='<tr><td class="empty" colspan="5">Bir pafta seçin ya da pafta adı yazın.</td></tr>',t("cNot").textContent=""}function E(e,n){const o=t(e);o.hidden=!n,o.textContent=n||""}const N=t("sys"),g=t("dom");function b(){const e=l.SYS[N.value];t("domW").hidden=!e.tm,g.innerHTML="",e.tm&&(3===e.adim?[27,30,33,36,39,42,45]:[27,33,39,45]).forEach((t=>g.add(new Option(t+"°",String(t))))),e.tm&&3===e.adim&&(g.value="30"),t("kaL").textContent=e.tm?"Y (sağa)":"Enlem",t("kbL").textContent=e.tm?"X (yukarı)":"Boylam",t("ka").placeholder=e.tm?"418375,985":"40,990000",t("kb").placeholder=e.tm?"4539915,979":"29,030000"}function w(){const e=t("tb"),n=l.SYS[N.value],o=t("ka").value.trim(),r=t("kb").value.trim(),h=t=>{e.innerHTML='<tr><td class="empty" colspan="3">'+t+"</td></tr>"};if(E("kErr"),!o||!r)return h("Koordinat girin.");let y,x;if(n.tm){const t=a(o),e=a(r);if(isNaN(t)||isNaN(e))return E("kErr","Y ve X sayı olmalı."),h("—");if(t>1e6&&e<1e6)return E("kErr","Y ve X yer değiştirmiş görünüyor."),h("—");const n=l.donustur(t,e,N.value,+g.value,"geo",null);y=n.a,x=n.b}else if(y=l.dereceOku(o),x=l.dereceOku(r),isNaN(y)||isNaN(x))return E("kErr","Enlem ve boylam okunamadı. Örnek: 40,99 ve 29,03"),h("—");const b=function(t,e){const n=3600*t,o=3600*e,a=Math.floor((d-n)/1800),r=Math.floor((o-s)/1800);if(a<0||a>=18||r<12||r>58)return null;const l={W:s+1800*r,N:d-1800*a,w:1800,h:1800},u=i[a]+p(r),k=[[u,l]];let h=f(l,n,o);const y=m(l,h),v=u+"-"+c[h];k.push([v,y]),h=f(y,n,o),k.push([v+(h+1),m(y,h)]);const x=Math.min(4,Math.floor((o-y.W)/180)),E=Math.min(4,Math.floor((y.N-n)/180));let N={W:y.W+180*x,N:y.N-180*E,w:180,h:180},g=v+"-"+p(5*E+x+1);k.push([g,N]);for(let t=0;t<4;t++)h=f(N,n,o),N=m(N,h),g+="-"+(t%2==0?c[h]:h+1),k.push([g,N]);return k}(y,x);if(!b)return E("kErr","Nokta Türkiye pafta bölümlemesinin dışında."),h("—");e.innerHTML="",b.forEach((([n,o],a)=>{const r=document.createElement("tr");r.className="sec",r.tabIndex=0,[u[a],n,k(o)].forEach(((t,e)=>{const n=document.createElement("td");n.textContent=t,1!==e&&(n.style.fontFamily="var(--f-body)"),r.appendChild(n)}));const l=()=>{t("pad").value=n,E("pErr"),v(n,o,u[a])};r.addEventListener("click",l),r.addEventListener("keydown",(t=>{"Enter"===t.key&&l()})),e.appendChild(r)}));const w=b[4];t("pad").value=w[0],E("pErr"),v(w[0],w[1],u[4])}N.addEventListener("change",(()=>{b(),t("ka").value="",t("kb").value="",w()})),g.addEventListener("change",w),t("ka").addEventListener("input",w),t("kb").addEventListener("input",w),t("pad").addEventListener("input",(function(){const e=t("pad").value.trim();if(!e)return E("pErr"),x();const n=function(t){const e=t.trim().replace(/\s+/g,"").match(/^([A-Sa-s])(\d{2})(?:-([a-dA-D])(?:([1-4])|-(\d{2})(?:-([a-dA-D])(?:-([1-4])(?:-([a-dA-D])(?:-([1-4]))?)?)?)?)?)?$/);if(!e)return null;const n=i.indexOf(e[1].toUpperCase()),o=+e[2];if(n<0||o<12||o>58)return null;let a={W:s+1800*o,N:d-1800*n,w:1800,h:1800},r=0,l=i[n]+p(o);if(e[3]){const t=c.indexOf(e[3].toLowerCase());if(a=m(a,t),r=1,l+="-"+c[t],e[4])a=m(a,+e[4]-1),r=2,l+=e[4];else if(e[5]){const t=+e[5];if(t<1||t>25)return null;a={W:a.W+(t-1)%5*180,N:a.N-180*Math.floor((t-1)/5),w:180,h:180},r=3,l+="-"+e[5],[e[6],e[7],e[8],e[9]].every(((t,e)=>{if(!t)return!1;const n=e%2==0?c.indexOf(t.toLowerCase()):+t-1;return a=m(a,n),r=4+e,l+="-"+(e%2==0?c[n]:t),!0}))}}return{ad:l,c:a,olcek:u[r]}}(e);if(!n)return E("pErr","Pafta adı tanınmadı. Örnek: G22-a-01-a-1-a"),x();E("pErr"),v(n.ad,n.c,n.olcek)})),t("ornek").onclick=()=>{if(l.SYS[N.value].tm){const e=l.donustur(40.99,29.03,"geo",null,N.value,"itrf3"===N.value?"30":"27");g.value=String(e.dom),t("ka").value=e.a.toFixed(3).replace(".",","),t("kb").value=e.b.toFixed(3).replace(".",",")}else t("ka").value="40,990000",t("kb").value="29,030000";w()};const L=()=>!y.length&&(e("Önce bir pafta seçin."),!0);t("kop").onclick=()=>{L()||n(h+"\r\n"+y.map((t=>[t.kose,t.lat.toFixed(8),t.lon.toFixed(8),t.y.toFixed(3),t.x.toFixed(3)].join("\t"))).join("\r\n"))},t("ncn").onclick=()=>{L()||o(h+".ncn",r(y))},t("kml").onclick=()=>{if(L())return;const t=y.concat([y[0]]).map((t=>t.lon.toFixed(8)+","+t.lat.toFixed(8)+",0")).join(" ");o(h+".kml",'<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>'+h+"</name><Placemark><name>"+h+"</name><Style><LineStyle><color>ff00c2ff</color><width>2</width></LineStyle><PolyStyle><fill>0</fill></PolyStyle></Style><Polygon><outerBoundaryIs><LinearRing><coordinates>"+t+"</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark></Document></kml>\n","application/vnd.google-earth.kml+xml")},b(),w(),x()}();</script>
+</body>
+</html>

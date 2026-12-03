@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Temel Ödev Hesapları: Semt, Mesafe, Kestirme, Grad Derece Çevirici | Jalon</title>
+<meta name="description" content="1. ve 2. temel ödev hesabı, semt ve mesafe, semtlerle kestirme, grad derece dönüşümü. Harita ve ölçme hesapları için ücretsiz online araç.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Temel Ödev Hesapları: Semt, Mesafe, Kestirme, Grad Derece Çevirici">
+<meta property="og:description" content="1. ve 2. temel ödev hesabı, semt ve mesafe, semtlerle kestirme, grad derece dönüşümü. Harita ve ölçme hesapları için ücretsiz online araç.">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/jalon-ikon.png">
+<link rel="stylesheet" href="tema.css">
+<link rel="stylesheet" href="ortak.css">
+
+</head>
+<body>
+<header class="st">
+  <a class="st-brand" href="./"><img src="img/jalon-ikon.png" alt="" width="30" height="30">Jalon</a>
+  <nav class="st-nav" aria-label="Araçlar">
+    <a href="./">NCN ⇄ GSI</a><a href="koordinat.html">Koordinat</a><a href="alan.html">Alan</a><a href="donum.html">Dönüm</a><a href="temel-odev.html" aria-current="page">Temel ödev</a><a href="kml.html">KML</a><a href="pafta-bulucu.html">Pafta bulucu</a><a href="excel-ncn.html">Excel → NCN</a><span class="sep" aria-hidden="true"></span><a href="../pafta/"><img src="img/pafta-ikon.png" alt="" width="18" height="18">Pafta · NCZ görüntüleyici</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <h1>Temel Ödev Hesapları</h1>
+  <p class="lead">Semt, mesafe, yeni nokta koordinatı ve kestirme hesapları. Y = sağa (Doğu), X = yukarı (Kuzey).</p>
+
+  <div class="card" style="margin-bottom:12px">
+    <div class="row2" style="max-width:420px">
+      <div><label class="f" for="ab">Açı birimi</label><select id="ab"><option value="g">Grad (400ᵍ)</option><option value="d">Derece (360°)</option></select></div>
+    </div>
+  </div>
+  <div class="cards2">
+    <section class="card" aria-labelledby="t2H">
+      <h2 id="t2H">2. temel ödev: iki noktadan semt ve mesafe</h2>
+      <div class="row2">
+        <div><label class="f" for="t2ya">A noktası Y</label><input type="text" id="t2ya" inputmode="decimal" autocomplete="off"></div>
+        <div><label class="f" for="t2xa">A noktası X</label><input type="text" id="t2xa" inputmode="decimal" autocomplete="off"></div>
+        <div><label class="f" for="t2yb">B noktası Y</label><input type="text" id="t2yb" inputmode="decimal" autocomplete="off"></div>
+        <div><label class="f" for="t2xb">B noktası X</label><input type="text" id="t2xb" inputmode="decimal" autocomplete="off"></div>
+      </div>
+      <div class="sonuc bos" id="t2s">A ve B koordinatlarını girin.</div>
+    </section>
+
+    <section class="card" aria-labelledby="t1H">
+      <h2 id="t1H">1. temel ödev: semt ve mesafeden yeni nokta</h2>
+      <div class="row2">
+        <div><label class="f" for="t1y">A noktası Y</label><input type="text" id="t1y" inputmode="decimal" autocomplete="off"></div>
+        <div><label class="f" for="t1x">A noktası X</label><input type="text" id="t1x" inputmode="decimal" autocomplete="off"></div>
+        <div><label class="f" for="t1t">Semt (A → B)</label><input type="text" id="t1t" inputmode="decimal" autocomplete="off"></div>
+        <div><label class="f" for="t1s">Yatay mesafe (m)</label><input type="text" id="t1s" inputmode="decimal" autocomplete="off"></div>
+      </div>
+      <div class="sonuc bos" id="t1o">A noktasını, semti ve mesafeyi girin.</div>
+    </section>
+
+    <section class="card" aria-labelledby="kH">
+      <h2 id="kH">Semtlerle kestirme</h2>
+      <div class="row3">
+        <div><label class="f" for="kya">A noktası Y</label><input type="text" id="kya" inputmode="decimal" autocomplete="off"></div>
+        <div><label class="f" for="kxa">A noktası X</label><input type="text" id="kxa" inputmode="decimal" autocomplete="off"></div>
+        <div><label class="f" for="kta">Semt A → P</label><input type="text" id="kta" inputmode="decimal" autocomplete="off"></div>
+        <div><label class="f" for="kyb">B noktası Y</label><input type="text" id="kyb" inputmode="decimal" autocomplete="off"></div>
+        <div><label class="f" for="kxb">B noktası X</label><input type="text" id="kxb" inputmode="decimal" autocomplete="off"></div>
+        <div><label class="f" for="ktb">Semt B → P</label><input type="text" id="ktb" inputmode="decimal" autocomplete="off"></div>
+      </div>
+      <div class="sonuc bos" id="ko">İki noktayı ve P'ye giden semtleri girin.</div>
+    </section>
+
+    <section class="card" aria-labelledby="aH">
+      <h2 id="aH">Açı çevirici</h2>
+      <div class="row2">
+        <div><label class="f" for="av">Açı</label><input type="text" id="av" autocomplete="off" placeholder="ör. 95,2540"></div>
+        <div><label class="f" for="au">Birimi</label><select id="au"><option value="g">Grad</option><option value="d">Derece (ondalık)</option><option value="dms">Derece dakika saniye</option><option value="r">Radyan</option></select></div>
+      </div>
+      <p class="hint">Derece dakika saniye için: 85 43 42,96 ya da 85°43'42.96"</p>
+      <div class="sonuc bos" id="ao">Bir açı yazın.</div>
+    </section>
+  </div>
+  <div class="btns"><button class="btn" id="ornek" type="button">Örnek değerlerle doldur</button><button class="btn" id="temizle" type="button">Temizle</button></div>
+
+  <aside class="apps" aria-label="Mobil uygulamalar">
+    <div class="app"><img src="img/jalon-ikon.png" alt="" width="48" height="48"><div><b>Jalon</b><span>NCN ve GSI dosyalarını sahada telefonda birleştir, dönüştür.</span></div><a href="https://play.google.com/store/apps/details?id=com.egemen.jalon" rel="noopener">Google Play</a></div>
+    <div class="app"><img src="img/pafta-ikon.png" alt="" width="48" height="48"><div><b>Pafta</b><span>Netcad NCZ çizimlerini telefonda aç, ölç, koordinat oku.</span></div><div class="lnk"><a href="https://play.google.com/store/apps/details?id=com.egemen.pafta" rel="noopener">Google Play</a><a href="https://apps.apple.com/app/id6821247449" rel="noopener">App Store</a></div></div>
+  </aside>
+  <div class="reklam" id="reklam"></div>
+
+  <section class="seo">
+<h2>1. ve 2. temel ödev nedir?</h2>
+    <p>Ölçme bilgisinin iki temel hesabıdır. 2. temel ödevde koordinatı bilinen iki nokta arasındaki semt (açıklık açısı) ve yatay mesafe bulunur. 1. temel ödevde ise bir noktanın koordinatı, o noktadan çıkan semt ve mesafe bilinirken ikinci noktanın koordinatı hesaplanır: Y<sub>B</sub> = Y<sub>A</sub> + S · sin t, X<sub>B</sub> = X<sub>A</sub> + S · cos t.</p>
+    <h2>Semt nasıl hesaplanır?</h2>
+    <p>Semt, kuzey (X) ekseninden saat yönünde ölçülen açıdır. ΔY ve ΔX farklarından arctan(ΔY / ΔX) ile bulunur ve noktanın hangi bölgede olduğuna göre 0 ile 400 grad arasına taşınır. Bu araç bölge düzeltmesini kendisi yapar.</p>
+    <h2>Grad ile derece arasındaki fark</h2>
+    <p>Tam daire 400 grad ya da 360 derecedir; 1 grad 0,9 dereceye eşittir. Türkiye'de harita ve kadastro işlerinde çoğunlukla grad kullanılır. Açı çevirici grad, ondalık derece, derece-dakika-saniye ve radyan arasında dönüşüm yapar.</p>
+  </section>
+
+  <nav class="araclar" aria-label="Diğer araçlar">
+    <h2>Diğer araçlar</h2>
+    <div><a href="./"><b>NCN ⇄ GSI dönüştürücü</b><span>Netcad NCN ve Leica GSI dosyalarını birleştir, dönüştür.</span></a><a href="koordinat.html"><b>Koordinat dönüştürücü</b><span>ITRF96, ED50, UTM ve WGS84 arasında toplu dönüşüm.</span></a><a href="alan.html"><b>Koordinattan alan hesabı</b><span>Köşe koordinatlarından alan, çevre ve kenarlar.</span></a><a href="donum.html"><b>Dönüm hesaplama</b><span>m², dönüm, dekar, hektar ve evlek çevirici.</span></a><a href="kml.html"><b>KML ⇄ NCN / DXF</b><span>Google Earth dosyalarını Netcad'e, Netcad noktalarını Google Earth'e aktar.</span></a><a href="pafta-bulucu.html"><b>Pafta bulucu</b><span>Koordinattan pafta adı, pafta adından köşe koordinatları.</span></a><a href="excel-ncn.html"><b>Excel → NCN</b><span>Excel ya da CSV nokta listesini Netcad NCN dosyasına çevir.</span></a><a href="../pafta/"><b>Pafta NCZ görüntüleyici</b><span>Netcad NCZ çizimlerini tarayıcıda aç, ölç, koordinat oku.</span></a></div>
+  </nav>
+  <footer class="foot">© 2026 Egemen Çalıkoğlu · <a href="gizlilik.html">Gizlilik</a> · <a href="/destek.html">Destek</a></footer>
+</main>
+
+<script src="ortak.js"></script>
+
+<script>!function(){"use strict";const{$:t,sayi:e}=J,a=Math.PI,n=t("ab"),o=t=>t.toFixed(3),s=()=>"g"===n.value?400:360,r=t=>2*t*a/s(),i=t=>(t=>{let e=t*s()/(2*a)%s();return e<0&&(e+=s()),e})(t).toFixed(4)+("g"===n.value?"ᵍ":"°");function c(t){let e=Math.abs(t),a=Math.floor(e),n=Math.floor(60*(e-a)),o=60*(60*(e-a)-n);return o>=59.99995&&(o=0,n++),n>=60&&(n=0,a++),(t<0?"-":"")+a+"° "+String(n).padStart(2,"0")+"′ "+o.toFixed(4).padStart(7,"0")+"″"}function l(e,a){const n=t(e);n.className="sonuc",n.innerHTML="";for(const[t,e]of a){const a=document.createElement("div");a.className="kv";const o=document.createElement("span"),s=document.createElement("b");o.textContent=t,s.textContent=e,a.append(o,s),n.appendChild(a)}}function m(e,a,n){const o=t(e);o.className="sonuc bos",o.textContent=a,o.style.color=n?"var(--err)":""}const u=(...a)=>a.map((a=>e(t(a).value))),d=(...e)=>e.every((e=>""!==t(e).value.trim()));function k(){const n=t("av").value.trim(),o=t("au").value;if(!n)return m("ao","Bir açı yazın.");let s;if("dms"===o){const t=n.replace(/,/g,".").match(/^(-)?\s*(\d+)[°\s]+(\d+)['′\s]+(\d+(?:\.\d+)?)["″]?$/);if(!t)return m("ao","Derece dakika saniye biçimi: 85 43 42,96",1);s=(+t[2]+t[3]/60+t[4]/3600)*(t[1]?-1:1)}else{const t=e(n);if(isNaN(t))return m("ao","Açı sayı olmalı.",1);s="g"===o?.9*t:"d"===o?t:180*t/a}l("ao",[["Grad",(s/.9).toFixed(4)+"ᵍ"],["Derece (ondalık)",s.toFixed(6)+"°"],["Derece dakika saniye",c(s)],["Radyan",(s*a/180).toFixed(8)]])}const y=()=>{!function(){if(!d("t2ya","t2xa","t2yb","t2xb"))return m("t2s","A ve B koordinatlarını girin.");const[t,e,n,s]=u("t2ya","t2xa","t2yb","t2xb");if([t,e,n,s].some(isNaN))return m("t2s","Koordinatlar sayı olmalı.",1);const r=n-t,c=s-e,k=Math.hypot(r,c);if(0===k)return m("t2s","A ve B aynı nokta.",1);const y=Math.atan2(r,c);l("t2s",[["Semt A → B",i(y)],["Semt B → A",i(y+a)],["Yatay mesafe",o(k)+" m"],["ΔY",o(r)+" m"],["ΔX",o(c)+" m"]])}(),function(){if(!d("t1y","t1x","t1t","t1s"))return m("t1o","A noktasını, semti ve mesafeyi girin.");const[t,e,a,n]=u("t1y","t1x","t1t","t1s");if([t,e,a,n].some(isNaN))return m("t1o","Değerler sayı olmalı.",1);const s=r(a),i=n*Math.sin(s),c=n*Math.cos(s);l("t1o",[["B noktası Y",o(t+i)],["B noktası X",o(e+c)],["ΔY",o(i)+" m"],["ΔX",o(c)+" m"]])}(),function(){if(!d("kya","kxa","kta","kyb","kxb","ktb"))return m("ko","İki noktayı ve P'ye giden semtleri girin.");const[e,a,n,s,c,k]=u("kya","kxa","kta","kyb","kxb","ktb");if([e,a,n,s,c,k].some(isNaN))return m("ko","Değerler sayı olmalı.",1);const y=r(n),f=r(k),h=Math.sin(f-y);if(Math.abs(h)<1e-9)return m("ko","Semtler paralel; doğrular kesişmiyor.",1);const x=s-e,b=c-a,v=(b*Math.sin(f)-x*Math.cos(f))/h,M=(b*Math.sin(y)-x*Math.cos(y))/h;if(l("ko",[["P noktası Y",o(e+v*Math.sin(y))],["P noktası X",o(a+v*Math.cos(y))],["A → P mesafe",o(Math.abs(v))+" m"],["B → P mesafe",o(Math.abs(M))+" m"],["Kestirme açısı",i(Math.abs(Math.asin(h)))]]),v<0||M<0){const e=document.createElement("p");e.className="err",e.textContent="Uyarı: kesişim noktası verilen semtlerin ters yönünde kalıyor; semtleri kontrol edin.",t("ko").appendChild(e)}}(),k()};document.querySelectorAll(".cards2 input").forEach((t=>t.addEventListener("input",y))),n.addEventListener("change",y),t("au").addEventListener("change",k),t("ornek").onclick=()=>{const e="g"===n.value,a={t2ya:"418400,000",t2xa:"4540100,000",t2yb:"418452,350",t2xb:"4540104,120",t1y:"418400,000",t1x:"4540100,000",t1t:e?"95,0000":"85,5000",t1s:"52,512",kya:"418400,000",kxa:"4540100,000",kta:e?"50,0000":"45,0000",kyb:"418500,000",kxb:"4540100,000",ktb:e?"350,0000":"315,0000",av:e?"95,2540":"85,7286"};for(const e in a)t(e).value=a[e];t("au").value=e?"g":"d",y()},t("temizle").onclick=()=>{document.querySelectorAll(".cards2 input").forEach((t=>t.value="")),y()},y()}();</script>
+</body>
+</html>

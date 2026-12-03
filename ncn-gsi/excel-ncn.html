@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Excel'den NCN'ye Dönüştürme: Excel ve CSV Nokta Listesini Netcad'e Aktar | Jalon</title>
+<meta name="description" content="Excel ya da CSV dosyasındaki nokta listesini Netcad NCN dosyasına çevirin. Excel'den kopyalayıp yapıştırın ya da .xlsx dosyası yükleyin. Ücretsiz, kurulum yok.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Excel'den NCN'ye Dönüştürme: Excel ve CSV Nokta Listesini Netcad'e Aktar">
+<meta property="og:description" content="Excel ya da CSV dosyasındaki nokta listesini Netcad NCN dosyasına çevirin. Excel'den kopyalayıp yapıştırın ya da .xlsx dosyası yükleyin. Ücretsiz, kurulum yok.">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/jalon-ikon.png">
+<link rel="stylesheet" href="tema.css">
+<link rel="stylesheet" href="ortak.css">
+
+</head>
+<body>
+<header class="st">
+  <a class="st-brand" href="./"><img src="img/jalon-ikon.png" alt="" width="30" height="30">Jalon</a>
+  <nav class="st-nav" aria-label="Araçlar">
+    <a href="./">NCN ⇄ GSI</a><a href="koordinat.html">Koordinat</a><a href="alan.html">Alan</a><a href="donum.html">Dönüm</a><a href="temel-odev.html">Temel ödev</a><a href="kml.html">KML</a><a href="pafta-bulucu.html">Pafta bulucu</a><a href="excel-ncn.html" aria-current="page">Excel → NCN</a><span class="sep" aria-hidden="true"></span><a href="../pafta/"><img src="img/pafta-ikon.png" alt="" width="18" height="18">Pafta · NCZ görüntüleyici</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <h1>Excel → NCN Dönüştürücü</h1>
+  <p class="lead">Excel'deki nokta listesini Netcad'in açtığı NCN dosyasına çevirin. Hücreleri kopyalayıp yapıştırın ya da dosyayı yükleyin; dosyanız cihazınızdan çıkmaz.</p>
+
+  <div class="grid">
+    <div class="col">
+      <section class="card" aria-labelledby="gH">
+        <h2 id="gH">Nokta listesi</h2>
+        <textarea id="gir" spellcheck="false" placeholder="Excel'de hücreleri seçip kopyalayın, buraya yapıştırın.&#10;&#10;Nokta&#9;Y&#9;X&#9;Z&#10;P1&#9;418400,000&#9;4540100,000&#9;12,50"></textarea>
+        <div class="btns">
+          <label class="btn" for="dosya">Excel / CSV yükle</label>
+          <input type="file" id="dosya" accept=".xlsx,.csv,.txt" hidden>
+          <button class="btn" id="ornek" type="button">Örnek koy</button>
+          <button class="btn" id="temizle" type="button">Temizle</button>
+        </div>
+        <p class="hint">.xlsx, .csv ve .txt dosyaları açılır. Eski .xls dosyalarını Excel'de .xlsx olarak kaydedin ya da hücreleri kopyalayıp yapıştırın.</p>
+      </section>
+      <section class="card" aria-labelledby="sH">
+        <h2 id="sH">Sütunlar</h2>
+        <div class="row2">
+          <div><label class="f" for="cAd">Nokta adı</label><select id="cAd"></select></div>
+          <div><label class="f" for="cZ">Z (kot)</label><select id="cZ"></select></div>
+          <div><label class="f" for="cY">Y (sağa)</label><select id="cY"></select></div>
+          <div><label class="f" for="cX">X (yukarı)</label><select id="cX"></select></div>
+        </div>
+        <label class="chk"><input type="checkbox" id="baslik"> <span>İlk satır başlık</span></label>
+        <p class="hint">Sütunlar kendiliğinden tanınır; yanlışsa buradan değiştirin.</p>
+        <p class="warn" id="uyari" hidden></p>
+      </section>
+    </div>
+    <div class="col">
+      <section class="card" aria-labelledby="oH">
+        <h2 id="oH">NCN çıktısı <span class="hint" id="say" style="font-weight:500"></span></h2>
+        <div class="tblwrap"><table><thead><tr><th>Nokta</th><th>Y (sağa)</th><th>X (yukarı)</th><th>Z</th></tr></thead><tbody id="tb"></tbody></table></div>
+        <div class="row2" style="max-width:360px"><div><label class="f" for="dAd">Dosya adı</label><input type="text" id="dAd" value="noktalar" autocomplete="off"></div></div>
+        <div class="btns">
+          <button class="btn primary" id="ncn" type="button">NCN indir</button>
+          <button class="btn" id="kop" type="button">Kopyala</button>
+          <button class="btn" id="dxf" type="button">DXF indir</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <aside class="apps" aria-label="Mobil uygulamalar">
+    <div class="app"><img src="img/jalon-ikon.png" alt="" width="48" height="48"><div><b>Jalon</b><span>NCN ve GSI dosyalarını sahada telefonda birleştir, dönüştür.</span></div><a href="https://play.google.com/store/apps/details?id=com.egemen.jalon" rel="noopener">Google Play</a></div>
+    <div class="app"><img src="img/pafta-ikon.png" alt="" width="48" height="48"><div><b>Pafta</b><span>Netcad NCZ çizimlerini telefonda aç, ölç, koordinat oku.</span></div><div class="lnk"><a href="https://play.google.com/store/apps/details?id=com.egemen.pafta" rel="noopener">Google Play</a><a href="https://apps.apple.com/app/id6821247449" rel="noopener">App Store</a></div></div>
+  </aside>
+  <div class="reklam" id="reklam"></div>
+
+  <section class="seo">
+<h2>Excel'deki noktalar Netcad'e nasıl aktarılır?</h2>
+    <p>Netcad nokta dosyası (NCN) düz bir metin dosyasıdır; her satırda nokta adı, Y (sağa), X (yukarı) ve Z (kot) değerleri boşlukla ayrılmış olarak bulunur. Bu araç Excel'deki tabloyu bu biçime çevirir. Oluşan .ncn dosyasını Netcad'de nokta dosyası olarak açabilirsiniz.</p>
+    <h2>Sütun sırası önemli mi?</h2>
+    <p>Değil. Başlık satırı varsa (Nokta, Y, X, Z gibi) sütunlar başlıktan tanınır. Başlık yoksa değer aralıklarına bakılır: Türkiye'de Y değerleri altı haneli, X değerleri yedi hanelidir. Yanlış tanınan sütunu "Sütunlar" bölümünden elle seçebilirsiniz.</p>
+    <h2>Virgüllü sayılar sorun olur mu?</h2>
+    <p>Olmaz. Türkçe Excel'in virgüllü ondalıkları (418400,25) ve binlik ayraçlı yazımı (4.540.100,25) doğru okunur; NCN dosyasına Netcad'in beklediği noktalı ondalıkla yazılır.</p>
+  </section>
+
+  <nav class="araclar" aria-label="Diğer araçlar">
+    <h2>Diğer araçlar</h2>
+    <div><a href="./"><b>NCN ⇄ GSI dönüştürücü</b><span>Netcad NCN ve Leica GSI dosyalarını birleştir, dönüştür.</span></a><a href="koordinat.html"><b>Koordinat dönüştürücü</b><span>ITRF96, ED50, UTM ve WGS84 arasında toplu dönüşüm.</span></a><a href="alan.html"><b>Koordinattan alan hesabı</b><span>Köşe koordinatlarından alan, çevre ve kenarlar.</span></a><a href="donum.html"><b>Dönüm hesaplama</b><span>m², dönüm, dekar, hektar ve evlek çevirici.</span></a><a href="temel-odev.html"><b>Temel ödev hesapları</b><span>Semt, mesafe, kestirme ve grad-derece çevirici.</span></a><a href="kml.html"><b>KML ⇄ NCN / DXF</b><span>Google Earth dosyalarını Netcad'e, Netcad noktalarını Google Earth'e aktar.</span></a><a href="pafta-bulucu.html"><b>Pafta bulucu</b><span>Koordinattan pafta adı, pafta adından köşe koordinatları.</span></a><a href="../pafta/"><b>Pafta NCZ görüntüleyici</b><span>Netcad NCZ çizimlerini tarayıcıda aç, ölç, koordinat oku.</span></a></div>
+  </nav>
+  <footer class="foot">© 2026 Egemen Çalıkoğlu · <a href="gizlilik.html">Gizlilik</a> · <a href="/destek.html">Destek</a></footer>
+</main>
+
+<script src="ortak.js"></script>
+
+<script>!function(){"use strict";const{$:t,toast:e,kopyala:n,indir:a,sayi:i,dosyaOkuBuf:o,metinCoz:s,zipOku:r,ncnYaz:l,dxfYaz:c}=J,d=t("gir"),u={ad:t("cAd"),y:t("cY"),x:t("cX"),z:t("cZ")};let y=[],m=[];function h(t){const e=t.split(/\r?\n/).filter((t=>""!==t.trim())),n=e.some((t=>t.includes("\t")))?/\t/:e.some((t=>t.includes(";")))?/;/:null;return e.map((t=>{if(n)return t.split(n).map((t=>t.trim()));const e=t.trim().split(/\s+/);return 1===e.length&&t.includes(",")?t.split(",").map((t=>t.trim())):e}))}const g=t=>{let e="";for(t++;t>0;)e=String.fromCharCode(65+(t-1)%26)+e,t=Math.floor((t-1)/26);return e};function k(){const e=t("baslik").checked?1:0,n=+u.ad.value,a=+u.y.value,o=+u.x.value,s=+u.z.value,r=t("tb");m=[];let l=0;const c=[];y.length&&(a<0||o<0)?c.push("Y ve X sütunları seçilmeli."):y.slice(e).forEach(((t,e)=>{const r=i(t[a]??""),c=i(t[o]??"");if(isNaN(r)||isNaN(c))return void l++;const d=s>=0?i(t[s]??""):0,u=n>=0&&String(t[n]??"").trim()?String(t[n]).trim().replace(/\s+/g,"_"):String(e+1);m.push({ad:u,y:r,x:c,z:isNaN(d)?0:d})})),l&&c.push(l+" satır sayı içermediği için atlandı."),m.length&&m.every((t=>t.y>1e6&&t.x<1e6))&&c.push("Y ve X yer değiştirmiş görünüyor; sütunları kontrol edin.");const d=new Set(m.map((t=>t.ad)));if(d.size<m.length&&c.push(m.length-d.size+" nokta adı tekrar ediyor."),t("uyari").hidden=!c.length,t("uyari").textContent=c.join(" "),r.innerHTML="",t("say").textContent=m.length?"· "+m.length+" nokta":"",!m.length)return void(r.innerHTML='<tr><td class="empty" colspan="4">'+(y.length?"Okunabilen nokta yok.":"Listeyi yapıştırın ya da dosya yükleyin.")+"</td></tr>");const h=document.createDocumentFragment();if(m.slice(0,500).forEach((t=>{const e=document.createElement("tr");[t.ad,t.y.toFixed(3),t.x.toFixed(3),t.z.toFixed(3)].forEach((t=>{const n=document.createElement("td");n.textContent=t,e.appendChild(n)})),h.appendChild(e)})),r.appendChild(h),m.length>500){const t=document.createElement("tr");t.innerHTML='<td class="empty" colspan="4">… ve '+(m.length-500)+" nokta daha (dosyada hepsi yer alır)</td>",r.appendChild(t)}}function p(e){y=e,function(){const e=Math.max(0,...y.map((t=>t.length))),n=y[0]||[],a=n.length>1&&n.filter((t=>""!==t)).every(((t,e)=>0===e||isNaN(i(t))))&&n.slice(1).some((t=>""!==t));t("baslik").checked=a;const o=y.slice(a?1:0,a?41:40),s={ad:-1,y:-1,x:-1,z:-1};a&&n.forEach(((t,e)=>{const n=t.toLocaleLowerCase("tr").trim();s.y<0&&/^(y|e|sağa|saga|doğu|dogu|east|easting|y \(sağa\))$/.test(n)?s.y=e:s.x<0&&/^(x|n|yukarı|yukari|kuzey|north|northing|x \(yukarı\))$/.test(n)?s.x=e:s.z<0&&/^(z|h|kot|yükseklik|yukseklik|elev|elevation|z \(kot\))$/.test(n)?s.z=e:s.ad<0&&/nokta|^ad|^no$|name|^pt|^id$|^nn$/.test(n)&&(s.ad=e)}));const r=Array.from({length:e},((t,e)=>(t=>{const e=o.map((e=>i(e[t]??""))).filter((t=>!isNaN(t)));return e.length>=.8*o.length&&e.length?e.reduce(((t,e)=>t+e),0)/e.length:NaN})(e)));s.y<0&&(s.y=r.findIndex(((t,e)=>t>=1e5&&t<1e6&&e!==s.x&&e!==s.z))),s.x<0&&(s.x=r.findIndex(((t,e)=>t>=3e6&&t<6e6&&e!==s.y&&e!==s.z))),s.ad<0&&(s.ad=r.findIndex(((t,e)=>e!==s.y&&e!==s.x&&e!==s.z&&(isNaN(t)||0===e)))),s.z<0&&(s.z=r.findIndex(((t,e)=>!isNaN(t)&&e!==s.y&&e!==s.x&&e!==s.ad&&Math.abs(t)<1e4)));for(const t in u){const i=u[t];i.innerHTML="",i.add(new Option("ad"===t?"Yok (sıra numarası ver)":"z"===t?"Yok (0 yaz)":"Seçin","-1"));for(let t=0;t<e;t++){const e=a&&n[t]?n[t]:o[0]&&o[0][t]||"";i.add(new Option(g(t)+(e?": "+String(e).slice(0,18):""),String(t)))}i.value=String(s[t])}}(),k()}let f;d.addEventListener("input",(()=>{clearTimeout(f),f=setTimeout((()=>p(h(d.value))),150)})),Object.values(u).forEach((t=>t.addEventListener("change",k))),t("baslik").addEventListener("change",k),o(t("dosya"),(async(n,a)=>{try{if(/\.xlsx$/i.test(a)){const t=await async function(t){const e=r(t),n=async t=>e.has(t)?(new TextDecoder).decode(await e.get(t)()):null,a=t=>(new DOMParser).parseFromString(t,"application/xml"),i=[],o=await n("xl/sharedStrings.xml");if(o)for(const t of a(o).getElementsByTagNameNS("*","si"))i.push([...t.getElementsByTagNameNS("*","t")].map((t=>t.textContent)).join(""));const s=[...e.keys()].filter((t=>/^xl\/worksheets\/sheet\d+\.xml$/.test(t))).sort(((t,e)=>t.match(/\d+/)[0]-e.match(/\d+/)[0]))[0];if(!s)throw new Error("sayfa yok");const l=[];for(const t of a(await n(s)).getElementsByTagNameNS("*","row")){const e=[];for(const n of t.getElementsByTagNameNS("*","c")){const t=(n.getAttribute("r")||"").replace(/\d+/g,"");let a=0;for(const e of t)a=26*a+e.charCodeAt(0)-64;const o=n.getAttribute("t"),s=n.getElementsByTagNameNS("*","v")[0];e[a?a-1:e.length]="s"===o?i[+(s&&s.textContent)]||"":"inlineStr"===o?[...n.getElementsByTagNameNS("*","t")].map((t=>t.textContent)).join(""):s?s.textContent:""}e.some((t=>void 0!==t&&""!==String(t).trim()))&&l.push(Array.from(e,(t=>void 0===t?"":String(t))))}return l}(n);d.value=t.map((t=>t.join("\t"))).join("\n"),p(t)}else{if(/\.xls$/i.test(a))return void e("Eski .xls açılamıyor; .xlsx olarak kaydedin ya da yapıştırın.");d.value=s(n),p(h(d.value))}t("dAd").value=a.replace(/\.[^.]+$/,""),e("Dosya yüklendi.")}catch(t){e("Dosya okunamadı.")}})),t("ornek").onclick=()=>{d.value="Nokta\tY\tX\tZ\nP1\t418400,000\t4540100,000\t12,50\nP2\t418452,350\t4540104,120\t12,84\nP3\t418461,800\t4540051,700\t13,10\nP4\t418421,450\t4540038,900\t12,95",p(h(d.value))},t("temizle").onclick=()=>{d.value="",p([]),d.focus()};const x=()=>!m.length&&(e("Dönüştürülecek nokta yok."),!0),v=()=>(t("dAd").value.trim()||"noktalar").replace(/[\\/:*?"<>|]/g,"_");t("ncn").onclick=()=>{x()||a(v()+".ncn",l(m))},t("kop").onclick=()=>{x()||n(l(m))},t("dxf").onclick=()=>{x()||a(v()+".dxf",c(m,[],1),"application/dxf")},p([])}();</script>
+</body>
+</html>
