@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://maelstoorm.github.io/</loc></url>
   <url><loc>https://maelstoorm.github.io/ncn-gsi/</loc></url>
   <url><loc>https://maelstoorm.github.io/ncn-gsi/koordinat.html</loc></url>
   <url><loc>https://maelstoorm.github.io/ncn-gsi/alan.html</loc></url>
@@ -10,4 +11,10 @@
   <url><loc>https://maelstoorm.github.io/ncn-gsi/excel-ncn.html</loc></url>
   <url><loc>https://maelstoorm.github.io/pafta/</loc></url>
   <url><loc>https://maelstoorm.github.io/gizlilik.html</loc></url>
+  <url><loc>https://maelstoorm.github.io/ncn-gsi/poligon.html</loc></url>
+  <url><loc>https://maelstoorm.github.io/ncn-gsi/kubaj.html</loc></url>
+  <url><loc>https://maelstoorm.github.io/ncn-gsi/harita-alan.html</loc></url>
+  <url><loc>https://maelstoorm.github.io/ncn-gsi/en/coordinates.html</loc></url>
+  <url><loc>https://maelstoorm.github.io/ncn-gsi/en/area.html</loc></url>
+  <url><loc>https://maelstoorm.github.io/ncn-gsi/en/kml.html</loc></url>
 </urlset>
