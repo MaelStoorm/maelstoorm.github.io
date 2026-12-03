@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Convert KML and KMZ to NCN and DXF, NCN to KML | Jalon</title>
+<meta name="description" content="Convert Google Earth KML and KMZ files to Netcad NCN and DXF, and turn NCN and DXF files into KML for Google Earth. Supports ITRF96, ED50, UTM and WGS84. Free.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Convert KML and KMZ to NCN and DXF, NCN to KML">
+<meta property="og:description" content="Convert Google Earth KML and KMZ files to Netcad NCN and DXF, and turn NCN and DXF files into KML for Google Earth. Supports ITRF96, ED50, UTM and WGS84. Free.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://maelstoorm.github.io/ncn-gsi/en/kml.html">
+<link rel="alternate" hreflang="tr" href="https://maelstoorm.github.io/ncn-gsi/kml.html">
+<link rel="alternate" hreflang="en" href="https://maelstoorm.github.io/ncn-gsi/en/kml.html">
+<link rel="icon" href="../img/jalon-ikon.png">
+<link rel="stylesheet" href="../tema.css">
+<link rel="stylesheet" href="../ortak.css">
+
+</head>
+<body>
+<header class="st">
+  <a class="st-brand" href="../"><img src="../img/jalon-ikon.png" alt="" width="30" height="30">Jalon</a>
+  <nav class="st-nav" aria-label="Tools">
+    <a href="coordinates.html">Coordinates</a><a href="area.html">Area</a><a href="kml.html" aria-current="page">KML</a><span class="sep" aria-hidden="true"></span><a href="../kml.html" lang="tr" hreflang="tr">Türkçe</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <h1>KML ⇄ NCN / DXF Converter</h1>
+  <p class="lead">Bring what you drew in Google Earth into Netcad or CAD, and send your Netcad points to Google Earth. Your file is processed on your device and is never uploaded.</p>
+
+  <div class="grid">
+    <div class="col">
+      <section class="card" aria-labelledby="dH">
+        <h2 id="dH">File</h2>
+        <label class="drop" id="drop" for="dosya">
+          <strong>Choose a file</strong>
+          <span>KML, KMZ → NCN and DXF</span>
+          <span>NCN, TXT, CSV, DXF → KML</span>
+        </label>
+        <input type="file" id="dosya" accept=".kml,.kmz,.ncn,.txt,.csv,.dxf" hidden>
+        <div class="btns"><button class="btn" id="ornek" type="button">Try with a sample KML</button></div>
+        <p class="err" id="hata" hidden></p>
+      </section>
+      <section class="card" aria-labelledby="sH">
+        <h2 id="sH">Coordinate system</h2>
+        <label class="f" for="sys">Grid system on the Netcad / CAD side</label>
+        <select id="sys"></select>
+        <label class="f" for="dom">Zone central meridian</label>
+        <select id="dom"></select>
+        <label class="chk" id="koseW"><input type="checkbox" id="kose" checked> <span>Also write line and polygon vertices as points</span></label>
+        <p class="hint">Google Earth coordinates are WGS84 latitude/longitude; the Netcad side is calculated in the system you choose here. In NCN, TXT and CSV files, numbers may be written as 1234.56 or 1,234.56.</p>
+        <p class="warn" id="edWarn" hidden>ED50 conversion uses average parameters and can be off by a few metres. For official work, use the regional transformation parameters.</p>
+      </section>
+    </div>
+    <div class="col">
+      <section class="card" aria-labelledby="oH">
+        <h2 id="oH">Result <span class="hint" id="say" style="font-weight:500"></span></h2>
+        <div class="tblwrap"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+        <div class="btns" id="btnTM">
+          <button class="btn primary" id="bNcn" type="button">Download NCN</button>
+          <button class="btn" id="bDxf" type="button">Download DXF</button>
+          <button class="btn" id="bCsv" type="button">Download CSV</button>
+        </div>
+        <div class="btns" id="btnKML" hidden>
+          <button class="btn primary" id="bKml" type="button">Download KML (Google Earth)</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <aside class="apps" aria-label="Mobile apps">
+    <div class="app"><img src="../img/jalon-ikon.png" alt="" width="48" height="48"><div><b>Jalon</b><span>Merge and convert NCN and GSI point files on your phone in the field.</span></div><a href="https://play.google.com/store/apps/details?id=com.egemen.jalon" rel="noopener">Google Play</a></div>
+    <div class="app"><img src="../img/pafta-ikon.png" alt="" width="48" height="48"><div><b>Pafta</b><span>Open Netcad NCZ drawings on your phone, measure and read coordinates.</span></div><div class="lnk"><a href="https://play.google.com/store/apps/details?id=com.egemen.pafta" rel="noopener">Google Play</a><a href="https://apps.apple.com/app/id6821247449" rel="noopener">App Store</a></div></div>
+  </aside>
+  <div class="reklam" id="reklam"></div>
+
+  <section class="seo">
+    <h2>How do I import a KML file into Netcad or CAD?</h2>
+    <p>Save your Google Earth placemarks, paths and polygons as KML or KMZ and load the file here. The tool projects the WGS84 latitude/longitude values into the grid system you pick: ITRF96 3° zones, ED50, or UTM on ED50 or WGS84. Download the points as NCN, or everything including lines and polygons as DXF, and open it in Netcad, AutoCAD or any other CAD package.</p>
+    <h2>How do I open an NCN or DXF file in Google Earth?</h2>
+    <p>Load your NCN, TXT, CSV or DXF file and choose the coordinate system and zone the coordinates are in. Double-click the downloaded KML and Google Earth shows the points and lines in place. A wrong zone moves the points by hundreds of kilometres; reading ED50 coordinates as ITRF96 shifts them by roughly 150–200 metres.</p>
+    <h2>Which DXF entities are supported?</h2>
+    <p>POINT, LINE and polyline (POLYLINE, LWPOLYLINE) entities are read. Text, blocks and arcs are not converted. Save DWG drawings as DXF in AutoCAD or Netcad first.</p>
+  </section>
+
+  <nav class="araclar" aria-label="Other tools">
+    <h2>Other tools</h2>
+    <div><a href="coordinates.html"><b>Coordinate converter</b><span>Batch convert between ITRF96, ED50, UTM and WGS84.</span></a><a href="area.html"><b>Area from coordinates</b><span>Area, perimeter and sides from corner coordinates.</span></a><a href="../" lang="tr"><b>Türkçe araçlar</b><span>All tools in Turkish: NCN ⇄ GSI, polygon, volume, map area and more.</span></a></div>
+  </nav>
+  <footer class="foot">© 2026 Egemen Çalıkoğlu · <a href="/gizlilik.html">Privacy</a> · <a href="/destek.html">Support</a></footer>
+</main>
+
+<script src="../ortak.js"></script>
+<script src="../projeksiyon.js"></script>
+<script>!function(){"use strict";const{$:t,toast:n,indir:e,dosyaOkuBuf:o,metinCoz:a,zipOku:i,ncnYaz:l,dxfYaz:s}=J,r=Proj,c=/^[-+]?\d{1,3}(,\d{3})+(\.\d+)?$/,d=t=>(t=String(t).trim(),J.sayi(c.test(t)?t.replace(/,/g,""):t)),p=t=>{const n=String(t).trim();if(!n)return[];if(n.includes(";")||n.includes("\t"))return J.parcala(n);const e=n.split(/\s+/);return 1===e.length?J.parcala(n):e.flatMap((t=>c.test(t)?[t]:/^[^,]+,[^,]+,/.test(t)?t.split(","):[t])).filter(Boolean)},m={itrf3:"ITRF96 (TUREF) · 3° zone",ed3:"ED50 · 3° zone",ed6:"ED50 · UTM 6° zone",wgs6:"WGS84 · UTM 6° zone"},u=t("sys"),h=t("dom");let g=null,f=null,y="points";for(const[t,n]of Object.entries(r.SYS))n.tm&&u.add(new Option(m[t]||n.ad,t));function k(){const n=r.SYS[u.value],e=!g||"tm"===g.yon,o=h.value;h.innerHTML="",e&&h.add(new Option("Automatic (by longitude)","oto")),(3===n.adim?[27,30,33,36,39,42,45]:[27,33,39,45]).forEach((t=>h.add(new Option(t+"°"+(6===n.adim?" (UTM "+(t+183)/6+")":""),String(t))))),[...h.options].some((t=>t.value===o))?h.value=o:h.value=e?"oto":3===n.adim?"30":"27",t("edWarn").hidden=!n.ed50}const x=t=>String(t||"").trim().replace(/\s+/g,"_").replace(/["']/g,"");function L(t){const n=(new DOMParser).parseFromString(t,"application/xml");if(n.getElementsByTagName("parsererror").length)throw new Error("invalid KML");const e=(t,n)=>t.getElementsByTagNameNS("*",n),o=[],a=[],i=t=>{const n=e(t,"coordinates")[0];return n?n.textContent.trim().split(/\s+/).map((t=>t.split(",").map(Number))).filter((t=>t.length>=2&&!isNaN(t[0])&&!isNaN(t[1]))):[]};let l=0;for(const t of e(n,"Placemark")){const n=[...t.children].find((t=>"name"===t.localName)),s=x(n&&n.textContent);for(const n of e(t,"Point"))for(const t of i(n))o.push({ad:s||"N"+ ++l,lat:t[1],lon:t[0],z:t[2]||0});for(const n of e(t,"LineString")){const t=i(n);t.length>1&&a.push({ad:s||"C"+(a.length+1),kapali:!1,pts:t.map((t=>({lat:t[1],lon:t[0]})))})}for(const n of e(t,"Polygon")){const t=e(n,"LinearRing")[0];if(!t)continue;const o=i(t);if(o.length>2){const t=o[0],n=o[o.length-1];t[0]===n[0]&&t[1]===n[1]&&o.pop(),a.push({ad:s||"A"+(a.length+1),kapali:!0,pts:o.map((t=>({lat:t[1],lon:t[0]})))})}}}return{yon:"tm",noktalar:o,cizgiler:a}}const v=(t,n,e)=>1===t?n:e;function E(){const n=t("tb"),e=t("th");if(f=null,N(),t("btnTM").hidden=!!g&&"kml"===g.yon,t("btnKML").hidden=!g||"tm"===g.yon,t("koseW").hidden=!!g&&"kml"===g.yon,!g)return e.innerHTML="",n.innerHTML='<tr><td class="empty">Choose a file.</td></tr>',void(t("say").textContent="");const o=u.value;let a;if("tm"===g.yon){const i=g.noktalar[0]||g.cizgiler[0]&&g.cizgiler[0].pts[0];if(!i)return e.innerHTML="",n.innerHTML='<tr><td class="empty">No points, lines or polygons found in the file.</td></tr>',void(t("say").textContent="");let l=h.value;if("oto"===l){const t=r.SYS[o].ed50?r.wgsToEd50(i.lat,i.lon):[i.lat,i.lon];l=String(r.otoDom(t[1],r.SYS[o].adim))}const s=t=>{const n=r.donustur(t.lat,t.lon,"geo",null,o,l);return{y:n.a,x:n.b}},c=g.noktalar.map((t=>({ad:t.ad,z:t.z,...s(t)}))),d=g.cizgiler.map((t=>({ad:t.ad,kapali:t.kapali,pts:t.pts.map(s)}))),p=c.slice();t("kose").checked&&d.forEach((t=>t.pts.forEach(((n,e)=>p.push({ad:t.ad+"_"+(e+1),y:n.y,x:n.x,z:0}))))),f={pts:p,dxfPts:c,cz:d,dom:l},e.innerHTML="<tr><th>Point</th><th>Y (easting)</th><th>X (northing)</th><th>Z</th></tr>",a=p.map((t=>[t.ad,t.y.toFixed(3),t.x.toFixed(3),(t.z||0).toFixed(3)]));const m=g.noktalar.length,u=g.cizgiler.length;t("say").textContent="· "+m+v(m," point"," points")+" · "+u+v(u," line/polygon"," lines/polygons")+" · zone "+l+"°"}else{const n=+h.value,i=t=>{const e=r.donustur(t.y,t.x,o,n,"geo",null);return{lat:e.a,lon:e.b}},l=g.noktalar.map((t=>({ad:t.ad,z:t.z,...i(t)}))),s=g.cizgiler.map((t=>({ad:t.ad,kapali:t.kapali,pts:t.pts.map(i)})));f={pts:l,cz:s},e.innerHTML="<tr><th>Point</th><th>Latitude</th><th>Longitude</th></tr>",a=l.map((t=>[t.ad,t.lat.toFixed(7),t.lon.toFixed(7)])),t("say").textContent="· "+l.length+v(l.length," point"," points")+" · "+s.length+v(s.length," line"," lines");const c=l[0]||s[0]&&s[0].pts[0];c&&(c.lat<34||c.lat>44||c.lon<24||c.lon>46)&&N("The result falls outside Turkey; the system or zone may be set wrong.")}if(n.innerHTML="",!a.length)return void(n.innerHTML='<tr><td class="empty" colspan="4">No points; lines are written to the '+("tm"===g.yon?"DXF":"KML")+" file.</td></tr>");const i=document.createDocumentFragment();if(a.slice(0,300).forEach((t=>{const n=document.createElement("tr");t.forEach((t=>{const e=document.createElement("td");e.textContent=t,n.appendChild(e)})),i.appendChild(n)})),n.appendChild(i),a.length>300){const t=document.createElement("tr");t.innerHTML='<td class="empty" colspan="4">… and '+(a.length-300)+" more points (all of them are in the file)</td>",n.appendChild(t)}}function N(n){const e=t("hata");e.hidden=!n,e.textContent=n||""}function z(t,n){g=t,y=(n||"points").replace(/\.[^.]+$/,""),k(),E()}async function P(t,e){try{if(/\.kmz$/i.test(e)){const n=i(t),o=[...n.keys()].find((t=>/\.kml$/i.test(t)));if(!o)throw new Error("no KML inside the KMZ");z(L((new TextDecoder).decode(await n.get(o)())),e)}else/\.kml$/i.test(e)?z(L(a(t)),e):/\.dxf$/i.test(e)?z(function(t){const n=t.split(/\r?\n/),e=[],o=[];let a=0,i=!/\bSECTION\b/.test(t),l=null,s=null;const r=()=>{l&&("POINT"===l.t&&null!=l.y?e.push({ad:"N"+(e.length+1),y:l.y,x:l.x,z:l.z||0}):"LINE"===l.t&&null!=l.y&&null!=l.y2?o.push({ad:"C"+(o.length+1),kapali:!1,pts:[{y:l.y,x:l.x},{y:l.y2,x:l.x2}]}):"LWPOLYLINE"===l.t&&l.v.length>1?o.push({ad:"C"+(o.length+1),kapali:!!(1&l.f),pts:l.v}):"VERTEX"===l.t&&s&&null!=l.y&&s.v.push({y:l.y,x:l.x}),l=null)};for(;a+1<n.length;a+=2){const t=parseInt(n[a],10),e=n[a+1].trim();if(0===t){if(r(),"SECTION"===e){i=!1;continue}if("ENDSEC"===e){i=!1;continue}if(!i)continue;"POLYLINE"===e?(s={v:[],f:0},l={t:"POLYLINE"}):"SEQEND"===e?(s&&s.v.length>1&&o.push({ad:"C"+(o.length+1),kapali:!!(1&s.f),pts:s.v}),s=null):l={t:e,v:[]}}else if(2!==t||i||"ENTITIES"!==e){if(l){const n=parseFloat(e);"LWPOLYLINE"===l.t?10===t?l.v.push({y:n,x:0}):20===t&&l.v.length?l.v[l.v.length-1].x=n:70===t&&(l.f=n):"POLYLINE"===l.t?70===t&&s&&(s.f=n):10===t?l.y=n:20===t?l.x=n:30===t?l.z=n:11===t?l.y2=n:21===t&&(l.x2=n)}}else i=!0}return r(),{yon:"kml",noktalar:e,cizgiler:o}}(a(t)),e):z(function(t){const n=[];let e=0;for(const o of t.split(/\r?\n/)){const t=p(o);if(t.length<2)continue;let a,i;e++,isNaN(d(t[0]))||t.length>=3?(a=x(t[0]),i=t.slice(1)):(a="N"+e,i=t);const l=d(i[0]),s=d(i[1]),r=d(i[2]??"");isNaN(l)||isNaN(s)||n.push({ad:a,y:l,x:s,z:isNaN(r)?0:r})}return{yon:"kml",noktalar:n,cizgiler:[]}}(a(t)),e);n("File loaded.")}catch(t){g=null,k(),E(),N("Could not read the file: "+("zip değil"===t.message?"not a valid KMZ (zip) file":t.message))}}o(t("dosya"),P);const T=t("drop");["dragenter","dragover"].forEach((t=>T.addEventListener(t,(t=>{t.preventDefault(),T.classList.add("over")})))),["dragleave","drop"].forEach((t=>T.addEventListener(t,(t=>{t.preventDefault(),T.classList.remove("over")})))),T.addEventListener("drop",(async t=>{const n=t.dataTransfer.files[0];n&&P(await n.arrayBuffer(),n.name)})),u.addEventListener("change",(()=>{k(),E()})),h.addEventListener("change",E),t("kose").addEventListener("change",E),t("ornek").onclick=()=>z(L('<kml xmlns="http://www.opengis.net/kml/2.2"><Document><Placemark><name>NK1</name><Point><coordinates>29.0300,40.9900,12</coordinates></Point></Placemark><Placemark><name>NK2</name><Point><coordinates>29.0316,40.9907,14</coordinates></Point></Placemark><Placemark><name>ROAD</name><LineString><coordinates>29.0295,40.9896 29.0308,40.9899 29.0322,40.9903</coordinates></LineString></Placemark><Placemark><name>PARCEL</name><Polygon><outerBoundaryIs><LinearRing><coordinates>29.0302,40.9903 29.0309,40.9904 29.0310,40.9900 29.0303,40.9899 29.0302,40.9903</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark></Document></kml>'),"sample.kml");const S=()=>!f&&(n("Choose a file first."),!0);t("bNcn").onclick=()=>{S()||(f.pts.length?e(y+".ncn",l(f.pts)):n("No points; download the DXF instead."))},t("bDxf").onclick=()=>{S()||e(y+".dxf",s(f.dxfPts,f.cz,1),"application/dxf")},t("bCsv").onclick=()=>{S()||e(y+".csv","\ufeffPoint,Y,X,Z\r\n"+f.pts.map((t=>{return[(n=t.ad,/[",]/.test(n)?'"'+String(n).replace(/"/g,'""')+'"':n),t.y.toFixed(3),t.x.toFixed(3),(t.z||0).toFixed(3)].join(",");var n})).join("\r\n")+"\r\n","text/csv;charset=utf-8")},t("bKml").onclick=()=>{if(S())return;const t=t=>String(t).replace(/[&<>"]/g,(t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[t]))),n=t=>t.lon.toFixed(8)+","+t.lat.toFixed(8)+",0",o=f.pts.map((e=>"<Placemark><name>"+t(e.ad)+"</name><Point><coordinates>"+n(e)+"</coordinates></Point></Placemark>")).concat(f.cz.map((e=>"<Placemark><name>"+t(e.ad)+"</name><LineString><tessellate>1</tessellate><coordinates>"+e.pts.concat(e.kapali?[e.pts[0]]:[]).map(n).join(" ")+"</coordinates></LineString></Placemark>")));e(y+".kml",'<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>'+t(y)+"</name>\n"+o.join("\n")+"\n</Document></kml>\n","application/vnd.google-earth.kml+xml")},k(),E()}();</script>
+</body>
+</html>

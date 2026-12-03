@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kübaj Hesabı: Enkesit ve Kare Ağ ile Kazı Dolgu Hacmi | Jalon</title>
+<meta name="description" content="Online kübaj hesabı: enkesit (ortalama alanlar) yöntemiyle ve kare ağ (grid) yöntemiyle kazı ve dolgu hacmi. Excel'den yapıştırın, kazı, dolgu ve fark m³ olarak anında hesaplansın.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Kübaj Hesabı: Enkesit ve Kare Ağ ile Kazı Dolgu Hacmi">
+<meta property="og:description" content="Enkesit alanlarından ya da kare ağ arazi kotlarından kazı ve dolgu hacmi hesabı. Ücretsiz, kurulum yok.">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/jalon-ikon.png">
+<link rel="stylesheet" href="tema.css">
+<link rel="stylesheet" href="ortak.css">
+<style>
+.bolum{font-size:19px;font-weight:800;margin:26px 0 10px}
+.atla{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}
+.atla a{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:7px 12px;font-weight:700;font-size:14px;color:var(--ink);text-decoration:none}
+.atla a:hover{border-color:var(--ink)}
+td.k{color:var(--s2)}
+td.d{color:var(--s3)}
+</style>
+</head>
+<body>
+<header class="st">
+  <a class="st-brand" href="./"><img src="img/jalon-ikon.png" alt="" width="30" height="30">Jalon</a>
+  <nav class="st-nav" aria-label="Araçlar">
+    <a href="./">NCN ⇄ GSI</a><a href="koordinat.html">Koordinat</a><a href="alan.html">Alan</a><a href="donum.html">Dönüm</a><a href="temel-odev.html">Temel ödev</a><a href="kml.html">KML</a><a href="pafta-bulucu.html">Pafta bulucu</a><a href="excel-ncn.html">Excel → NCN</a><a href="poligon.html">Poligon</a><a href="kubaj.html" aria-current="page">Kübaj</a><a href="harita-alan.html">Haritada alan</a><span class="sep" aria-hidden="true"></span><a href="../pafta/"><img src="img/pafta-ikon.png" alt="" width="18" height="18">Pafta · NCZ görüntüleyici</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <h1>Kübaj Hesabı</h1>
+  <p class="lead">Kazı ve dolgu hacmini iki yöntemle hesaplayın: yol ve kanal işleri için enkesit (ortalama alanlar) yöntemi, arazi düzenlemesi için kare ağ yöntemi. Excel'den sekmeli yapıştırabilirsiniz; hesap tarayıcınızda yapılır.</p>
+  <nav class="atla" aria-label="Yöntemler"><a href="#enkesit">Enkesit yöntemi</a><a href="#kare-ag">Kare ağ yöntemi</a></nav>
+
+  <h2 class="bolum" id="enkesit">Enkesit yöntemi (ortalama alanlar)</h2>
+  <div class="grid">
+    <div class="col">
+      <section class="card" aria-labelledby="eGH">
+        <h2 id="eGH">Enkesitler</h2>
+        <textarea id="eGir" spellcheck="false" placeholder="0+000 12.40 0.00&#10;0+020 15.80 0.00&#10;0+040 9.60 2.30"></textarea>
+        <p class="hint">Her satıra: istasyon (0+020 ya da 20), kazı alanı (m²), dolgu alanı (m²). İstasyonlar artan sırada olmalı. Excel'den üç sütunu kopyalayıp yapıştırabilirsiniz; boş hücre 0 sayılır.</p>
+        <div class="btns">
+          <button class="btn" id="eOrnek" type="button">Örnek koy</button>
+          <button class="btn" id="eTemizle" type="button">Temizle</button>
+        </div>
+        <p class="warn" id="eUyari" hidden></p>
+      </section>
+    </div>
+    <div class="col">
+      <section class="card" aria-labelledby="eSH">
+        <h2 id="eSH">Hacimler</h2>
+        <div class="stats">
+          <div class="stat"><small>Toplam kazı</small><b id="eK">—</b></div>
+          <div class="stat"><small>Toplam dolgu</small><b id="eD">—</b></div>
+          <div class="stat"><small>Fark (kazı − dolgu)</small><b id="eF">—</b></div>
+          <div class="stat"><small>Toplam uzunluk</small><b id="eL">—</b></div>
+        </div>
+        <div class="tblwrap"><table><thead><tr><th>İstasyon</th><th>Kazı alanı (m²)</th><th>Dolgu alanı (m²)</th><th>Ara mesafe (m)</th><th>Kazı (m³)</th><th>Dolgu (m³)</th><th>Σ kazı (m³)</th><th>Σ dolgu (m³)</th><th>Σ fark (m³)</th></tr></thead><tbody id="eTb"></tbody></table></div>
+        <p class="hint">İki enkesit arasındaki hacim V = (A₁ + A₂) / 2 × L; satırdaki hacim bir önceki enkesitten o enkesite kadardır.</p>
+        <div class="btns"><button class="btn primary" id="eKop" type="button">Sonucu kopyala</button></div>
+      </section>
+    </div>
+  </div>
+
+  <h2 class="bolum" id="kare-ag">Kare ağ (grid) yöntemi</h2>
+  <div class="grid">
+    <div class="col">
+      <section class="card" aria-labelledby="gGH">
+        <h2 id="gGH">Kare ağ</h2>
+        <div class="row2">
+          <div><label class="f" for="ga">Hücre genişliği (sütunlar arası, m)</label><input type="text" id="ga" inputmode="decimal" autocomplete="off"></div>
+          <div><label class="f" for="gb">Hücre yüksekliği (satırlar arası, m)</label><input type="text" id="gb" inputmode="decimal" autocomplete="off"></div>
+        </div>
+        <label class="f" for="gh">Proje kotu (m)</label><input type="text" id="gh" inputmode="decimal" autocomplete="off">
+        <label class="f" for="gGir">Arazi kotları (satır × sütun)</label>
+        <textarea id="gGir" spellcheck="false" placeholder="101.20 100.85 100.40&#10;101.05 100.60 100.10&#10;100.80 100.30 99.85"></textarea>
+        <p class="hint">Ağ köşelerindeki arazi kotlarını, ağın planda göründüğü gibi satır satır yazın ya da Excel'den yapıştırın. Ölçülmemiş köşe için hücreyi boş bırakın ya da - yazın; o köşeye değen kareler hesaba girmez.</p>
+        <div class="btns">
+          <button class="btn" id="gOrnek" type="button">Örnek koy</button>
+          <button class="btn" id="gTemizle" type="button">Temizle</button>
+        </div>
+        <p class="warn" id="gUyari" hidden></p>
+      </section>
+    </div>
+    <div class="col">
+      <section class="card" aria-labelledby="gSH">
+        <h2 id="gSH">Hacimler</h2>
+        <div class="stats">
+          <div class="stat"><small>Toplam kazı</small><b id="gK">—</b></div>
+          <div class="stat"><small>Toplam dolgu</small><b id="gD">—</b></div>
+          <div class="stat"><small>Fark (kazı − dolgu)</small><b id="gF">—</b></div>
+          <div class="stat"><small>Alan</small><b id="gA">—</b></div>
+          <div class="stat"><small>Denge kotu</small><b id="gDk">—</b></div>
+          <div class="stat"><small>Kare sayısı</small><b id="gN">—</b></div>
+        </div>
+        <div class="tblwrap"><table><thead><tr><th>Kare (satır-sütun)</th><th>Köşe kotları ort. (m)</th><th>Ort. derinlik (m)</th><th>Kazı (m³)</th><th>Dolgu (m³)</th></tr></thead><tbody id="gTb"></tbody></table></div>
+        <p class="hint">Ortalama derinlik + ise kazı, − ise dolgudur. Denge kotu, kazı ile dolgunun eşit çıktığı proje kotudur.</p>
+        <div class="btns"><button class="btn primary" id="gKop" type="button">Sonucu kopyala</button></div>
+      </section>
+    </div>
+  </div>
+
+  <aside class="apps" aria-label="Mobil uygulamalar">
+    <div class="app"><img src="img/jalon-ikon.png" alt="" width="48" height="48"><div><b>Jalon</b><span>NCN ve GSI dosyalarını sahada telefonda birleştir, dönüştür.</span></div><a href="https://play.google.com/store/apps/details?id=com.egemen.jalon" rel="noopener">Google Play</a></div>
+    <div class="app"><img src="img/pafta-ikon.png" alt="" width="48" height="48"><div><b>Pafta</b><span>Netcad NCZ çizimlerini telefonda aç, ölç, koordinat oku.</span></div><div class="lnk"><a href="https://play.google.com/store/apps/details?id=com.egemen.pafta" rel="noopener">Google Play</a><a href="https://apps.apple.com/app/id6821247449" rel="noopener">App Store</a></div></div>
+  </aside>
+  <div class="reklam" id="reklam"></div>
+
+  <section class="seo">
+    <h2>Kübaj nedir?</h2>
+    <p>Kübaj, bir arazide yapılacak kazı ve dolgu işinin hacim hesabıdır. Sonuç metreküp (m³) olarak verilir ve hak ediş, nakliye ve iş programı için kullanılır. Kazı ile dolgu arasındaki fark, sahadan atılacak ya da sahaya getirilecek malzeme miktarını gösterir.</p>
+    <h2>Enkesit yöntemiyle hacim hesabı</h2>
+    <p>Yol, kanal ve boru hattı gibi uzun işlerde, eksen boyunca belirli aralıklarla alınan enkesitlerin kazı ve dolgu alanları hesaplanır. Ardışık iki enkesit arasındaki hacim ortalama alanlar formülüyle bulunur: V = (A₁ + A₂) / 2 × L. Burada A₁ ve A₂ iki enkesitin alanı, L aralarındaki mesafedir. Bütün aralıkların toplamı toplam kazı ve dolgu hacmini verir; birikimli fark kütle (Brückner) eğrisinin ordinatlarıdır.</p>
+    <h2>Kare ağ yöntemiyle hacim hesabı</h2>
+    <p>Düzenlenecek alan eşit karelere bölünür ve köşelerin arazi kotları ölçülür. Her köşede derinlik h = arazi kotu − proje kotu bulunur. Tamamı kazıda ya da dolguda kalan bir karenin hacmi alanı ile dört köşe derinliğinin ortalamasının çarpımıdır: V = a · b · (h₁ + h₂ + h₃ + h₄) / 4. Proje kotu bir karenin içinden geçiyorsa kare, köşe ortalamasını taşıyan orta noktasıyla dört üçgene bölünür; her üçgende sıfır çizgisi kenarlar boyunca doğrusal enterpolasyonla bulunur ve kazı ile dolgu ayrı ayrı hesaplanır. Böylece karenin net hacmi dört köşe ortalaması yöntemiyle aynı kalır, kazı ve dolgu ise doğru ayrılır.</p>
+  </section>
+
+  <nav class="araclar" aria-label="Diğer araçlar">
+    <h2>Diğer araçlar</h2>
+    <div><a href="./"><b>NCN ⇄ GSI dönüştürücü</b><span>Netcad NCN ve Leica GSI dosyalarını birleştir, dönüştür.</span></a><a href="koordinat.html"><b>Koordinat dönüştürücü</b><span>ITRF96, ED50, UTM ve WGS84 arasında toplu dönüşüm.</span></a><a href="alan.html"><b>Koordinattan alan hesabı</b><span>Köşe koordinatlarından alan, çevre ve kenarlar.</span></a><a href="donum.html"><b>Dönüm hesaplama</b><span>m², dönüm, dekar, hektar ve evlek çevirici.</span></a><a href="temel-odev.html"><b>Temel ödev hesapları</b><span>Semt, mesafe, kestirme ve grad-derece çevirici.</span></a><a href="kml.html"><b>KML ⇄ NCN / DXF</b><span>Google Earth dosyalarını Netcad'e, Netcad noktalarını Google Earth'e aktar.</span></a><a href="pafta-bulucu.html"><b>Pafta bulucu</b><span>Koordinattan pafta adı, pafta adından köşe koordinatları.</span></a><a href="excel-ncn.html"><b>Excel → NCN</b><span>Excel ya da CSV nokta listesini Netcad NCN dosyasına çevir.</span></a><a href="poligon.html"><b>Poligon hesabı</b><span>Kapalı ve dayalı poligon: açı ve koordinat kapanması, dengeleme.</span></a><a href="harita-alan.html"><b>Haritada alan ölçme</b><span>Uydu görüntüsünde çizerek arsa ve tarla alanı, mesafe ölç.</span></a><a href="../pafta/"><b>Pafta NCZ görüntüleyici</b><span>Netcad NCZ çizimlerini tarayıcıda aç, ölç, koordinat oku.</span></a></div>
+  </nav>
+  <footer class="foot">© 2026 Egemen Çalıkoğlu · <a href="/gizlilik.html">Gizlilik</a> · <a href="/destek.html">Destek</a></footer>
+</main>
+
+<script src="ortak.js"></script>
+
+<script>!function(){"use strict";const{$:t,toast:e,kopyala:n,sayi:a,parcala:i}=J;function r(t,e){const n=e*(t[0]+t[1]+t[2])/3,a=t.filter((t=>t>0)).length;if(!t.filter((t=>t<0)).length)return{k:n,d:0};if(!a)return{k:0,d:-n};if(1===a){const a=t.findIndex((t=>t>0)),i=t[a],r=t.filter(((t,e)=>e!==a)),l=e*i*i*i/(3*(i-r[0])*(i-r[1]));return{k:l,d:l-n}}const i=t.findIndex((t=>t<0)),r=-t[i],l=t.filter(((t,e)=>e!==i)).map((t=>-t)),o=e*r*r*r/(3*(r-l[0])*(r-l[1]));return{k:n+o,d:o}}const l=(t,e)=>t.toLocaleString("tr-TR",{minimumFractionDigits:e,maximumFractionDigits:e}),o=t=>l(t,2)+" m³",u=t=>{const e=t<0?"-":"",n=Math.abs(t),a=Math.floor(n/1e3+1e-9),i=n-1e3*a;return e+a+"+"+(Math.abs(i)<.005?0:i).toFixed(2).padStart(6,"0")};function s(t){return t.includes("\t")?t.split("\t").map((t=>t.trim())):t.includes(";")?t.split(";").map((t=>t.trim())):i(t)}function k(e,n){t(e).hidden=!n.length,t(e).textContent=n.join(" ")}function c(t,e,n,a,i){if(t.innerHTML="",e)for(const n of e){const e=document.createElement("tr");n.forEach(((t,n)=>{const a=document.createElement("td");a.textContent=t,i&&i[n]&&(a.className=i[n]),e.appendChild(a)})),t.appendChild(e)}else t.innerHTML='<tr><td class="empty" colspan="'+n+'">'+a+"</td></tr>"}let m,d=null;function g(){return d.sat.map((t=>[u(t.km),t.k.toFixed(2),t.d.toFixed(2),null==t.L?"":t.L.toFixed(2),null==t.vk?"":t.vk.toFixed(2),null==t.vd?"":t.vd.toFixed(2),t.ck.toFixed(2),t.cd.toFixed(2),(t.ck-t.cd).toFixed(2)]))}function h(){const e=[],n=[],i=[];t("eGir").value.split(/\r?\n/).forEach(((t,i)=>{const r=s(t);if(!r.length||r.every((t=>!t)))return;const l=function(t){const e=String(t).trim().match(/^(?:km\s*)?(\d+)\s*\+\s*(\d+(?:[.,]\d+)?)$/i);return e?1e3*+e[1]+a(e[2]):a(t)}(r[0]),o=r[1]?a(r[1]):0,u=r[2]?a(r[2]):0;isNaN(l)||isNaN(o)||isNaN(u)?(e.length||n.length||!isNaN(l))&&n.push(i+1):o<0||u<0?n.push(i+1):e.push({km:l,k:o,d:u})})),n.length&&i.push(n.length+" satır okunamadı (satır "+n.slice(0,4).join(", ")+(n.length>4?"…":"")+").");const r=e.length?function(t){if(t.length<2)return{hata:"En az iki enkesit gerekir."};for(let e=1;e<t.length;e++)if(!(t[e].km>t[e-1].km))return{hata:"İstasyonlar artan sırada olmalı ("+(e+1)+". satır)."};let e=0,n=0;const a=[];return t.forEach(((i,r)=>{const l={km:i.km,k:i.k,d:i.d,L:null,vk:null,vd:null};if(r){const a=t[r-1],o=i.km-a.km;l.L=o,l.vk=(a.k+i.k)/2*o,l.vd=(a.d+i.d)/2*o,e+=l.vk,n+=l.vd}l.ck=e,l.cd=n,a.push(l)})),{sat:a,tk:e,td:n,fark:e-n,uzunluk:t[t.length-1].km-t[0].km}}(e):{hata:"Enkesitleri girin."};r.hata?(d=null,e.length&&i.push(r.hata)):d=r,k("eUyari",i);const u=(e,n)=>{t(e).textContent=n};u("eK",d?o(d.tk):"—"),u("eD",d?o(d.td):"—"),u("eF",d?o(d.fark):"—"),u("eL",d?l(d.uzunluk,2)+" m":"—"),c(t("eTb"),d&&g(),9,"En az iki enkesit girin.",[0,0,0,0,"k","d"])}t("eKop").onclick=()=>{d?n(["Kübaj hesabı, enkesit yöntemi (ortalama alanlar)","Toplam kazı: "+o(d.tk),"Toplam dolgu: "+o(d.td),"Fark (kazı − dolgu): "+o(d.fark),"",["İstasyon","Kazı alanı (m²)","Dolgu alanı (m²)","Ara mesafe (m)","Kazı (m³)","Dolgu (m³)","Σ kazı (m³)","Σ dolgu (m³)","Σ fark (m³)"].join("\t"),...g().map((t=>t.join("\t")))].join("\r\n")):e("Önce enkesitleri girin.")},t("eOrnek").onclick=()=>{t("eGir").value=["0+000\t12,40\t0,00","0+020\t15,80\t0,00","0+040\t9,60\t2,30","0+060\t3,20\t7,80","0+080\t0,00\t14,50","0+100\t0,00\t11,20","0+112,50\t4,10\t3,60"].join("\n"),h()},t("eTemizle").onclick=()=>{t("eGir").value="",h(),t("eGir").focus()},t("eGir").addEventListener("input",(()=>{clearTimeout(m),m=setTimeout(h,150)}));let f,p=null;function v(){return p.hucre.map((t=>[t.i+1+"-"+(t.j+1),t.ort.toFixed(3),(t.hc>=0?"+":"")+t.hc.toFixed(3),t.k.toFixed(2),t.d.toFixed(2)]))}function x(){const e=[],n=[],i=[];t("gGir").value.split(/\r?\n/).forEach(((t,e)=>{if(!t.trim())return;const r=s(t).map((t=>{if(""===t||"-"===t||/^x$/i.test(t))return NaN;const n=a(t);return isNaN(n)&&i.push(e+1),n}));n.push(r)}));const u=Math.max(0,...n.map((t=>t.length)));n.some((t=>t.length!==u))&&e.push("Satırların sütun sayısı eşit değil; eksik köşeler ölçülmemiş sayıldı."),i.length&&e.push("Sayı olmayan değerler var (satır "+[...new Set(i)].slice(0,4).join(", ")+"); bu köşeler ölçülmemiş sayıldı.");const m=a(t("ga").value),d=t("gb").value.trim(),g=d?a(d):m,h=a(t("gh").value);let f=null;if(m>0&&g>0?isNaN(h)?f="Proje kotunu girin.":n.length||(f="Arazi kotlarını girin."):f="Hücre boyutlarını girin.",p=null,!f){const t=function(t,e,n,a){const i=t.length,l=Math.max(0,...t.map((t=>t.length))),o=e*n,u=[];let s=0,k=0,c=0,m=0;for(let e=0;e<i-1;e++)for(let n=0;n<l-1;n++){const i=[t[e][n],t[e][n+1],t[e+1][n+1],t[e+1][n]];if(i.some((t=>!isFinite(t)))){m++;continue}const l=i.map((t=>t-a)),d=(l[0]+l[1]+l[2]+l[3])/4;let g=0,h=0;if(l.every((t=>t>=0)))g=o*d;else if(l.every((t=>t<=0)))h=-o*d;else for(let t=0;t<4;t++){const e=r([l[t],l[(t+1)%4],d],o/4);g+=e.k,h+=e.d}u.push({i:e,j:n,ort:a+d,hc:d,k:g,d:h}),s+=g,k+=h,c+=o}return u.length?{hucre:u,tk:s,td:k,fark:s-k,alan:c,dengeKotu:a+(s-k)/c,atlanan:m}:{hata:"Hesaplanacak kare yok; en az 2 satır ve 2 sütun tam kot gerekir."}}(n,m,g,h);t.hata?f=t.hata:p=t}p&&p.atlanan&&e.push(p.atlanan+" kare eksik köşe kotu nedeniyle hesaba girmedi."),f&&(n.length||t("ga").value||t("gh").value)&&e.push(f),k("gUyari",e);const x=(e,n)=>{t(e).textContent=n};x("gK",p?o(p.tk):"—"),x("gD",p?o(p.td):"—"),x("gF",p?o(p.fark):"—"),x("gA",p?l(p.alan,2)+" m²":"—"),x("gDk",p?l(p.dengeKotu,3)+" m":"—"),x("gN",p?String(p.hucre.length):"—"),c(t("gTb"),p&&v(),5,"Hücre boyutunu, proje kotunu ve en az 2 × 2 kot girin.",[0,0,0,"k","d"])}t("gKop").onclick=()=>{p?n(["Kübaj hesabı, kare ağ yöntemi","Proje kotu: "+t("gh").value.trim()+" m","Toplam kazı: "+o(p.tk),"Toplam dolgu: "+o(p.td),"Fark (kazı − dolgu): "+o(p.fark),"Alan: "+l(p.alan,2)+" m²","Denge kotu: "+l(p.dengeKotu,3)+" m","",["Kare","Köşe ort. kotu (m)","Ort. derinlik (m)","Kazı (m³)","Dolgu (m³)"].join("\t"),...v().map((t=>t.join("\t")))].join("\r\n")):e("Önce kare ağ verilerini girin.")},t("gOrnek").onclick=()=>{t("ga").value="10",t("gb").value="10",t("gh").value="100,00",t("gGir").value=["101,20\t100,85\t100,40\t99,95\t99,60","101,05\t100,60\t100,10\t99,70\t99,30","100,80\t100,30\t99,85\t99,40\t99,10","100,50\t100,05\t99,60\t99,20\t98,85"].join("\n"),x()},t("gTemizle").onclick=()=>{["ga","gb","gh","gGir"].forEach((e=>t(e).value="")),x(),t("gGir").focus()},["ga","gb","gh"].forEach((e=>t(e).addEventListener("input",x))),t("gGir").addEventListener("input",(()=>{clearTimeout(f),f=setTimeout(x,150)})),t("eOrnek").click(),t("gOrnek").click()}();</script>
+</body>
+</html>

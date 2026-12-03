@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Poligon Hesabı Online: Kapalı ve Dayalı Poligon Dengeleme | Jalon</title>
+<meta name="description" content="Kapalı ve dayalı (bağlı) poligon hesabı: açı kapanma hatası, açı düzeltmesi, semtler, ΔY ΔX, fy fx fs koordinat kapanma hataları ve kenar uzunluklarıyla orantılı dengeleme. Grad ya da derece, sol ya da sağ açı. Sonucu NCN olarak indirin.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Poligon Hesabı Online: Kapalı ve Dayalı Poligon Dengeleme">
+<meta property="og:description" content="Kırılma açıları ve kenar uzunluklarından poligon hesabı: açı ve koordinat kapanma hataları, dengelenmiş koordinatlar. Ücretsiz, kurulum yok.">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/jalon-ikon.png">
+<link rel="stylesheet" href="tema.css">
+<link rel="stylesheet" href="ortak.css">
+
+</head>
+<body>
+<header class="st">
+  <a class="st-brand" href="./"><img src="img/jalon-ikon.png" alt="" width="30" height="30">Jalon</a>
+  <nav class="st-nav" aria-label="Araçlar">
+    <a href="./">NCN ⇄ GSI</a><a href="koordinat.html">Koordinat</a><a href="alan.html">Alan</a><a href="donum.html">Dönüm</a><a href="temel-odev.html">Temel ödev</a><a href="kml.html">KML</a><a href="pafta-bulucu.html">Pafta bulucu</a><a href="excel-ncn.html">Excel → NCN</a><a href="poligon.html" aria-current="page">Poligon</a><a href="kubaj.html">Kübaj</a><a href="harita-alan.html">Haritada alan</a><span class="sep" aria-hidden="true"></span><a href="../pafta/"><img src="img/pafta-ikon.png" alt="" width="18" height="18">Pafta · NCZ görüntüleyici</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <h1>Poligon Hesabı</h1>
+  <p class="lead">Kapalı ya da dayalı poligonun kırılma açılarını ve kenar uzunluklarını girin; açı kapanma hatası, semtler, koordinat kapanma hataları ve dengelenmiş koordinatlar anında hesaplanır. Y = sağa (Doğu), X = yukarı (Kuzey), semt kuzeyden saat yönünde. Hesap tarayıcınızda yapılır.</p>
+
+  <div class="grid">
+    <div class="col">
+      <section class="card" aria-labelledby="pH">
+        <h2 id="pH">Poligon</h2>
+        <label class="f" for="tur">Poligon türü</label>
+        <select id="tur">
+          <option value="kapali">Kapalı poligon (başladığı noktada biter)</option>
+          <option value="dayali">Dayalı (bağlı) poligon (iki bilinen nokta arası)</option>
+        </select>
+        <div class="row2">
+          <div><label class="f" for="ab">Açı birimi</label><select id="ab"><option value="g">Grad (400ᵍ)</option><option value="d">Derece (360°)</option></select></div>
+          <div><label class="f" for="yon">Kırılma açısı</label><select id="yon"><option value="sol">Sol açı</option><option value="sag">Sağ açı</option></select></div>
+        </div>
+        <p class="hint">Sol açı: gidiş yönüne göre solda kalan açı, geri noktadan ileri noktaya saat yönünde ölçülür (ileri okuma − geri okuma). Sağ açı bunun tersidir.</p>
+      </section>
+
+      <section class="card" aria-labelledby="bH">
+        <h2 id="bH">Başlangıç noktası</h2>
+        <div class="row2">
+          <div><label class="f" for="ay">Y</label><input type="text" id="ay" inputmode="decimal" autocomplete="off"></div>
+          <div><label class="f" for="ax">X</label><input type="text" id="ax" inputmode="decimal" autocomplete="off"></div>
+        </div>
+        <label class="f" for="yb">Yöneltme</label>
+        <select id="yb">
+          <option value="semt">Semt değeri gir</option>
+          <option value="nokta">Geri bakış noktasının koordinatı</option>
+        </select>
+        <div id="ybSemt">
+          <label class="f" for="t0" id="t0L">İlk kenarın semti</label><input type="text" id="t0" inputmode="decimal" autocomplete="off">
+        </div>
+        <div id="ybNokta" hidden>
+          <div class="row2">
+            <div><label class="f" for="by">Geri bakış Y</label><input type="text" id="by" inputmode="decimal" autocomplete="off"></div>
+            <div><label class="f" for="bx">Geri bakış X</label><input type="text" id="bx" inputmode="decimal" autocomplete="off"></div>
+          </div>
+          <div id="baK"><label class="f" for="ba">Bağlantı açısı (geri bakış → ilk poligon noktası)</label><input type="text" id="ba" inputmode="decimal" autocomplete="off"></div>
+        </div>
+        <p class="hint" id="bHint"></p>
+      </section>
+
+      <section class="card" aria-labelledby="cH" id="bitis" hidden>
+        <h2 id="cH">Bitiş noktası</h2>
+        <div class="row2">
+          <div><label class="f" for="cy">Y</label><input type="text" id="cy" inputmode="decimal" autocomplete="off"></div>
+          <div><label class="f" for="cx">X</label><input type="text" id="cx" inputmode="decimal" autocomplete="off"></div>
+        </div>
+        <label class="f" for="kb">Kapanış yönü</label>
+        <select id="kb">
+          <option value="semt">Kapanış semti gir (bitiş → ileri bakış)</option>
+          <option value="nokta">İleri bakış noktasının koordinatı</option>
+          <option value="yok">Yok (açı kapanması yapılmaz)</option>
+        </select>
+        <div id="kbSemt"><label class="f" for="ts">Kapanış semti (bitiş → ileri bakış)</label><input type="text" id="ts" inputmode="decimal" autocomplete="off"></div>
+        <div id="kbNokta" hidden class="row2">
+          <div><label class="f" for="dy">İleri bakış Y</label><input type="text" id="dy" inputmode="decimal" autocomplete="off"></div>
+          <div><label class="f" for="dx">İleri bakış X</label><input type="text" id="dx" inputmode="decimal" autocomplete="off"></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="oH">
+        <h2 id="oH">Ölçüler</h2>
+        <textarea id="gir" spellcheck="false"></textarea>
+        <p class="hint" id="gHint"></p>
+        <div class="btns">
+          <button class="btn" id="ornek" type="button">Örnek koy</button>
+          <button class="btn" id="temizle" type="button">Temizle</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="card" aria-labelledby="sH">
+        <h2 id="sH">Kapanma hataları</h2>
+        <div class="stats">
+          <div class="stat"><small>Açı kapanma hatası fβ</small><b id="sFb">—</b></div>
+          <div class="stat"><small>Açı başına düzeltme</small><b id="sV">—</b></div>
+          <div class="stat"><small>fy</small><b id="sFy">—</b></div>
+          <div class="stat"><small>fx</small><b id="sFx">—</b></div>
+          <div class="stat"><small>fs</small><b id="sFs">—</b></div>
+          <div class="stat"><small>Poligon boyu [s]</small><b id="sS">—</b></div>
+          <div class="stat"><small>Bağıl kapanma</small><b id="sB">—</b></div>
+        </div>
+        <div class="sonuc bos" id="ozet">Ölçüleri girin.</div>
+        <p class="warn" id="uyari" hidden></p>
+      </section>
+      <section class="card" aria-labelledby="tH">
+        <h2 id="tH">Poligon hesap çizelgesi</h2>
+        <div class="tblwrap"><table><thead><tr><th>Nokta</th><th id="thB">β ölçülen</th><th id="thV">v</th><th>β düzeltilmiş</th><th>Semt (→ sonraki)</th><th>Kenar (m)</th><th>ΔY (m)</th><th>ΔX (m)</th><th>vY (mm)</th><th>vX (mm)</th><th>Y</th><th>X</th></tr></thead><tbody id="tb"></tbody></table></div>
+        <p class="hint">Semt, kenar, ΔY ve ΔX o noktadan bir sonraki noktaya giden kenara aittir. Y ve X dengelenmiş koordinatlardır.</p>
+        <div class="btns">
+          <button class="btn primary" id="kop" type="button">Sonucu kopyala</button>
+          <button class="btn" id="ncn" type="button">NCN olarak indir</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <aside class="apps" aria-label="Mobil uygulamalar">
+    <div class="app"><img src="img/jalon-ikon.png" alt="" width="48" height="48"><div><b>Jalon</b><span>NCN ve GSI dosyalarını sahada telefonda birleştir, dönüştür.</span></div><a href="https://play.google.com/store/apps/details?id=com.egemen.jalon" rel="noopener">Google Play</a></div>
+    <div class="app"><img src="img/pafta-ikon.png" alt="" width="48" height="48"><div><b>Pafta</b><span>Netcad NCZ çizimlerini telefonda aç, ölç, koordinat oku.</span></div><div class="lnk"><a href="https://play.google.com/store/apps/details?id=com.egemen.pafta" rel="noopener">Google Play</a><a href="https://apps.apple.com/app/id6821247449" rel="noopener">App Store</a></div></div>
+  </aside>
+  <div class="reklam" id="reklam"></div>
+
+  <section class="seo">
+    <h2>Poligon hesabı nasıl yapılır?</h2>
+    <p>Poligon, koordinatı bilinen noktalardan başlayıp kırılma açıları ve kenar uzunlukları ölçülerek yeni noktaların koordinatlarının bulunduğu bir geçkidir. Hesap dört adımda yapılır: açı kapanma hatası bulunup açılara eşit dağıtılır, düzeltilmiş açılarla semtler yürütülür, her kenarın ΔY = s · sin t ve ΔX = s · cos t farkları hesaplanır, son olarak koordinat kapanma hataları kenarlara dağıtılarak dengelenmiş koordinatlar bulunur.</p>
+    <h2>Semt yürütme ve açı kapanma hatası</h2>
+    <p>Sol açılarla bir sonraki kenarın semti t<sub>ileri</sub> = t<sub>geri</sub> + 200ᵍ + β, sağ açılarla t<sub>ileri</sub> = t<sub>geri</sub> + 200ᵍ − β bağıntısıyla bulunur; sonuç 400ᵍ'tan büyükse 400ᵍ çıkarılır. Kapalı poligonda iç açıların toplamı (n − 2) · 200ᵍ, dış açıların toplamı (n + 2) · 200ᵍ olmalıdır. Dayalı poligonda ise başlangıç semtinden yürütülen semt, bitişteki bilinen kapanış semtini vermelidir. Aradaki fark açı kapanma hatası fβ'dır ve her açıya −fβ / n kadar eşit düzeltme getirilir. İzin verilen hata sınırı poligonun sınıfına ve uygulanan yönetmeliğe göre değiştiği için araç yalnızca hatayı gösterir; sınırı işinizin şartnamesiyle karşılaştırın.</p>
+    <h2>Koordinat kapanma hatası ve dengeleme</h2>
+    <p>Kapalı poligonda ΔY ve ΔX toplamları sıfır, dayalı poligonda bitiş ile başlangıç noktalarının koordinat farkı olmalıdır. Farklar fy ve fx, toplam kapanma hatası fs = √(fy² + fx²) ile bulunur. Dengelemede kenar uzunluklarıyla orantılı dağıtım (pusula ya da Bowditch kuralı) kullanılır: her kenara vY = −fy · s / [s] ve vX = −fx · s / [s] düzeltmesi getirilir. Bağıl kapanma 1 / ([s] / fs) olarak verilir.</p>
+  </section>
+
+  <nav class="araclar" aria-label="Diğer araçlar">
+    <h2>Diğer araçlar</h2>
+    <div><a href="./"><b>NCN ⇄ GSI dönüştürücü</b><span>Netcad NCN ve Leica GSI dosyalarını birleştir, dönüştür.</span></a><a href="koordinat.html"><b>Koordinat dönüştürücü</b><span>ITRF96, ED50, UTM ve WGS84 arasında toplu dönüşüm.</span></a><a href="alan.html"><b>Koordinattan alan hesabı</b><span>Köşe koordinatlarından alan, çevre ve kenarlar.</span></a><a href="donum.html"><b>Dönüm hesaplama</b><span>m², dönüm, dekar, hektar ve evlek çevirici.</span></a><a href="temel-odev.html"><b>Temel ödev hesapları</b><span>Semt, mesafe, kestirme ve grad-derece çevirici.</span></a><a href="kml.html"><b>KML ⇄ NCN / DXF</b><span>Google Earth dosyalarını Netcad'e, Netcad noktalarını Google Earth'e aktar.</span></a><a href="pafta-bulucu.html"><b>Pafta bulucu</b><span>Koordinattan pafta adı, pafta adından köşe koordinatları.</span></a><a href="excel-ncn.html"><b>Excel → NCN</b><span>Excel ya da CSV nokta listesini Netcad NCN dosyasına çevir.</span></a><a href="kubaj.html"><b>Kübaj / hacim hesabı</b><span>Enkesit ve kare ağ yöntemiyle kazı ve dolgu hacmi.</span></a><a href="harita-alan.html"><b>Haritada alan ölçme</b><span>Uydu görüntüsünde çizerek arsa ve tarla alanı, mesafe ölç.</span></a><a href="../pafta/"><b>Pafta NCZ görüntüleyici</b><span>Netcad NCZ çizimlerini tarayıcıda aç, ölç, koordinat oku.</span></a></div>
+  </nav>
+  <footer class="foot">© 2026 Egemen Çalıkoğlu · <a href="/gizlilik.html">Gizlilik</a> · <a href="/destek.html">Destek</a></footer>
+</main>
+
+<script src="ortak.js"></script>
+
+<script>!function(){"use strict";const{$:n,toast:a,kopyala:t,indir:e,sayi:l,parcala:i,ncnYaz:s}=J;function o(n,a){return(n%=a)<0?n+a:n}function r(n,a,t){return o(Math.atan2(a.y-n.y,a.x-n.x)*t/(2*Math.PI),t)}const u=n("tur"),d=n("ab"),c=n("yon"),k=n("yb"),m=n("kb"),y=n("gir"),f=()=>"g"===d.value?400:360,b=()=>"g"===d.value?"ᵍ":"°",g=(n,a)=>n.toLocaleString("tr-TR",{minimumFractionDigits:a,maximumFractionDigits:a}),p=n=>"g"===d.value?g(1e4*n,1)+"cc":g(3600*n,1)+"″";let x=null;const h=a=>{const t=n(a).value.trim();return""===t?NaN:l(t)};function v(){!function(){const a="kapali"===u.value,t="nokta"===k.value;n("bitis").hidden=a,n("ybSemt").hidden=t,n("ybNokta").hidden=!t,n("baK").hidden=!a,n("t0L").textContent=a?"İlk kenarın semti (başlangıç → ikinci nokta)":"Geri bakış semti (başlangıç → geri bakış noktası)",n("bHint").textContent=a?"Başlangıç noktası, ölçüler listesindeki ilk noktadır. Semti doğrudan girin ya da bilinen bir geri bakış noktası ve oradan ilk poligon kenarına ölçülen bağlantı açısını verin.":"Başlangıç noktası, ölçüler listesindeki ilk noktadır. İlk satırdaki açı, geri bakış noktasından ilk poligon noktasına ölçülen açıdır.",n("kbSemt").hidden="semt"!==m.value,n("kbNokta").hidden="nokta"!==m.value,n("gHint").textContent=a?"Her satıra: nokta adı, kırılma açısı, o noktadan sonraki noktaya kenar uzunluğu (m). İlk satır başlangıç noktasıdır; son noktanın kenarı başlangıca döner. Excel'den sekmeli yapıştırabilirsiniz.":"Her satıra: nokta adı, kırılma açısı, sonraki noktaya kenar uzunluğu (m). İlk satır başlangıç, son satır bitiş noktasıdır; bitişte yalnızca kapanış açısı yazılır. Excel'den sekmeli yapıştırabilirsiniz.",y.placeholder=a?"P1 108.0384 37.747\nP2 147.1666 32.981\nP3 130.2399 42.335":"N2 140.7512 81.694\nP1 168.6576 79.415\nN3 121.0253",n("thB").textContent="β ölçülen ("+("g"===d.value?"grad":"derece")+")",n("thV").textContent="v ("+("g"===d.value?"cc":"″")+")"}();const a="kapali"===u.value,t=f(),e="sol"===c.value,s=[],{rows:v,hatali:F}=function(){const n=[],a=[];return y.value.split(/\r?\n/).forEach(((t,e)=>{const s=function(n){return n.includes("\t")?n.split("\t").map((n=>n.trim())):n.includes(";")?n.split(";").map((n=>n.trim())):i(n)}(t);if(!s.length||s.every((n=>!n)))return;const o=s[1]?l(s[1]):NaN,r=s[2]?l(s[2]):NaN;!n.length&&!a.length&&isNaN(o)&&isNaN(r)&&s.length>1||((s[1]&&isNaN(o)||s[2]&&isNaN(r))&&a.push(e+1),n.push({ad:s[0],aci:o,s:r}))})),{rows:n,hatali:a}}();F.length&&s.push(F.length+" satırda sayı okunamadı (satır "+F.slice(0,4).join(", ")+(F.length>4?"…":"")+").");const C={y:h("ay"),x:h("ax")};let z=NaN,E=null,B=null,P=null;if((isNaN(C.y)||isNaN(C.x))&&(P="Başlangıç noktasının Y ve X değerlerini girin."),!P){if("semt"===k.value)z=h("t0");else{const n={y:h("by"),x:h("bx")};if(isNaN(n.y)||isNaN(n.x))P="Geri bakış noktasının Y ve X değerlerini girin.";else if(n.y===C.y&&n.x===C.x)P="Geri bakış noktası başlangıç noktasıyla aynı.";else if(z=r(C,n,t),a){const n=h("ba");isNaN(n)?P="Bağlantı açısını girin.":z=o(z+(e?1:-1)*n,t)}}!P&&isNaN(z)&&(P="Başlangıç semtini girin.")}if(!P&&!a)if(B={y:h("cy"),x:h("cx")},isNaN(B.y)||isNaN(B.x))P="Bitiş noktasının Y ve X değerlerini girin.";else if("semt"===m.value)E=h("ts"),isNaN(E)&&(P='Kapanış semtini girin ya da kapanış yönünü "Yok" seçin.');else if("nokta"===m.value){const n={y:h("dy"),x:h("dx")};isNaN(n.y)||isNaN(n.x)?P="İleri bakış noktasının Y ve X değerlerini girin.":E=r(B,n,t)}if(P||v.length||(P="Ölçüleri girin."),x=null,!P){const n=function(n){const a=n.F,t=a/2,e=n.sol?1:-1,l=n.rows,i=l.length,s="kapali"===n.tur;if(s&&i<3)return{hata:"Kapalı poligon için en az 3 nokta gerekir."};if(!s&&i<2)return{hata:"Dayalı poligon için en az başlangıç ve bitiş noktası gerekir."};if(!isFinite(n.t0))return{hata:"Başlangıç yöneltmesi (semt) eksik."};const r=s?i:i-1,u=s||null!=n.tSon;for(let n=0;n<r;n++)if(!(l[n].s>0))return{hata:l[n].ad+" noktasından çıkan kenar uzunluğu eksik ya da hatalı."};const d=l.map(((n,a)=>a)).filter((n=>s||n<i-1||u));for(const n of d)if(!isFinite(l[n].aci))return{hata:l[n].ad+" noktasındaki kırılma açısı eksik ya da hatalı."};const c=d.length;function k(l){const r=[];if(s){r[0]=o(n.t0,a);for(let n=1;n<i;n++)r[n]=o(r[n-1]+t+e*l[n],a);return{t:r,son:o(r[i-1]+t+e*l[0],a),hedef:r[0]}}r[0]=o(n.t0+e*l[0],a);for(let n=1;n<i-1;n++)r[n]=o(r[n-1]+t+e*l[n],a);return{t:r,son:u?o(r[i-2]+t+e*l[i-1],a):null,hedef:n.tSon}}const m=l.map((n=>n.aci)),y=k(m);let f=null,b=0;null!=y.son&&(f=e*function(n,a){return(n=o(n,a))>a/2?n-a:n}(y.son-y.hedef,a),b=-f/c);const g=m.map(((n,a)=>d.includes(a)?n+b:n)),p=k(g),x=d.reduce(((n,a)=>n+m[a]),0),h=[];let v=0,N=0,F=0;for(let n=0;n<r;n++){const t=2*p.t[n]*Math.PI/a,e=l[n].s,i=e*Math.sin(t),s=e*Math.cos(t);h.push({t:p.t[n],s:e,dy:i,dx:s}),v+=e,N+=i,F+=s}const C=N-(s?0:n.C.y-n.A.y),z=F-(s?0:n.C.x-n.A.x),E=Math.hypot(C,z);let B=n.A.y,P=n.A.x;const S=[];for(let n=0;n<i;n++){const a={ad:l[n].ad,y:B,x:P,b:null,v:null,bd:null,leg:null};d.includes(n)&&(a.b=m[n],a.v=null==f?null:b,a.bd=g[n]);const t=h[n];t&&(t.vy=-C*t.s/v,t.vx=-z*t.s/v,a.leg=t,B+=t.dy+t.vy,P+=t.dx+t.vx),S.push(a)}return s&&S.push({ad:l[0].ad,y:B,x:P,b:null,v:null,bd:null,leg:null,kapanis:!0}),{fb:f,v:b,n:c,sumB:x,gerekB:null==f?null:x-f,sat:S,fy:C,fx:z,fs:E,ss:v,sdy:N,sdx:F}}({tur:u.value,F:t,sol:e,A:C,t0:z,rows:v,C:B,tSon:E});n.hata?P=n.hata:x=n}x&&(null!=x.fb&&Math.abs(x.fb)>t/400*.1&&s.push("Açı kapanma hatası çok büyük; açı yönünü (sol/sağ), açı birimini ve nokta sırasını kontrol edin."),x.fs>0&&x.ss/x.fs<1e3&&s.push("Koordinat kapanma hatası büyük (bağıl kapanma 1/1000'den kötü); kenarları ve başlangıç/bitiş koordinatlarını kontrol edin.")),n("uyari").hidden=!s.length,n("uyari").textContent=s.join(" "),function(a){const t=x,e=(a,t)=>{n(a).textContent=t};e("sFb",t&&null!=t.fb?p(t.fb):"—"),e("sV",t&&null!=t.fb?p(t.v):"—"),e("sFy",t?g(1e3*t.fy,1)+" mm":"—"),e("sFx",t?g(1e3*t.fx,1)+" mm":"—"),e("sFs",t?g(1e3*t.fs,1)+" mm":"—"),e("sS",t?g(t.ss,3)+" m":"—"),e("sB",t?t.fs>0?"1 / "+Math.round(t.ss/t.fs).toLocaleString("tr-TR"):"tam":"—");const l=n("ozet");if(t){l.className="sonuc",l.style.color="",l.innerHTML="";const n=[["Açı sayısı",String(t.n)],["[β] ölçülen",t.sumB.toFixed(4)+b()]];null!=t.fb?n.push(["[β] olması gereken",t.gerekB.toFixed(4)+b()],["fβ = ölçülen − gereken",p(t.fb)]):n.push(["Açı kapanması","yapılmadı (kapanış yönü yok)"]),n.push(["[ΔY] ölçülen",t.sdy.toFixed(3)+" m"],["[ΔX] ölçülen",t.sdx.toFixed(3)+" m"]);for(const[a,t]of n){const n=document.createElement("div");n.className="kv";const e=document.createElement("span"),i=document.createElement("b");e.textContent=a,i.textContent=t,n.append(e,i),l.appendChild(n)}}else l.className="sonuc bos",l.textContent=a||"Ölçüleri girin.",l.style.color=a&&"Ölçüleri girin."!==a?"var(--err)":"";const i=n("tb");if(i.innerHTML="",t)for(const n of N()){const a=document.createElement("tr");n.forEach((n=>{const t=document.createElement("td");t.textContent=n,a.appendChild(t)})),i.appendChild(a)}else i.innerHTML='<tr><td class="empty" colspan="12">Sonuç yok.</td></tr>'}(P)}function N(){const n="g"===d.value?1e4:3600;return x.sat.map((a=>{const t=a.leg;return[a.ad+(a.kapanis?" (kapanış)":""),null==a.b?"":a.b.toFixed(4),null==a.v?"":(a.v*n).toFixed(1),null==a.bd?"":a.bd.toFixed(4),t?t.t.toFixed(4):"",t?t.s.toFixed(3):"",t?t.dy.toFixed(3):"",t?t.dx.toFixed(3):"",t?(1e3*t.vy).toFixed(1):"",t?(1e3*t.vx).toFixed(1):"",a.y.toFixed(3),a.x.toFixed(3)]}))}const F={kapali:{ay:"418400.000",ax:"4540100.000",yb:"semt",t0:203.0373,gir:[["P1",108.0384,"37.747"],["P2",147.1666,"32.981"],["P3",130.2399,"42.335"],["P4",108.2002,"53.270"],["P5",106.3556,"52.510"]]},dayali:{ay:"418300.000",ax:"4540200.000",yb:"nokta",by:"418250.000",bx:"4540300.000",cy:"418530.000",cx:"4540180.000",kb:"nokta",dy:"418600.000",dx:"4540260.000",gir:[["N2",140.7512,"81.694"],["P1",168.6576,"79.415"],["P2",244.8452,"80.064"],["N3",121.0253,""]]}};function C(){u.value;const a=F[u.value],t="g"===d.value?1:.9,e=n=>(n*t).toFixed(4).replace(".",",");for(const t of["ay","ax","by","bx","cy","cx","dy","dx"])a[t]&&(n(t).value=a[t].replace(".",","));k.value=a.yb,a.kb&&(m.value=a.kb),null!=a.t0&&(n("t0").value=e(a.t0)),y.value=a.gir.map((n=>{return[n[0],e((a=n[1],"sol"===c.value?a:400-a)),n[2].replace(".",",")].filter(Boolean).join("\t");var a})).join("\n"),v()}let z;n("kop").onclick=()=>{x?t(function(){const n=x,a="g"===d.value,t=["Poligon hesabı ("+("kapali"===u.value?"kapalı":"dayalı")+", "+("sol"===c.value?"sol":"sağ")+" açılar, "+(a?"grad":"derece")+")"];return null!=n.fb&&t.push("fβ = "+p(n.fb)+"   açı başına düzeltme = "+p(n.v)),t.push("fy = "+g(1e3*n.fy,1)+" mm   fx = "+g(1e3*n.fx,1)+" mm   fs = "+g(1e3*n.fs,1)+" mm","[s] = "+g(n.ss,3)+" m   bağıl kapanma = "+(n.fs>0?"1/"+Math.round(n.ss/n.fs):"tam"),"",["Nokta","β ölçülen","v ("+(a?"cc":"″")+")","β düzeltilmiş","Semt","Kenar","ΔY","ΔX","vY (mm)","vX (mm)","Y","X"].join("\t")),[...t,...N().map((n=>n.join("\t")))].join("\r\n")}()):a("Önce ölçüleri girin.")},n("ncn").onclick=()=>{x?e("poligon.ncn",s(x.sat.filter((n=>!n.kapanis)).map((n=>({ad:n.ad,y:n.y,x:n.x,z:0}))))):a("Önce ölçüleri girin.")},n("ornek").onclick=C,n("temizle").onclick=()=>{document.querySelectorAll(".grid input").forEach((n=>n.value="")),y.value="",v(),y.focus()},document.querySelectorAll(".grid input").forEach((n=>n.addEventListener("input",v))),[u,d,c,k,m].forEach((n=>n.addEventListener("change",v))),y.addEventListener("input",(()=>{clearTimeout(z),z=setTimeout(v,150)})),C()}();</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Coordinate Converter: ITRF96, ED50, UTM, WGS84 | Jalon</title>
+<meta name="description" content="Free online coordinate converter. Batch-convert between ITRF96 (TUREF) 3° zones, ED50 3° and 6° UTM, and WGS84 latitude/longitude. Download the result as CSV, NCN or KML.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Coordinate Converter: ITRF96, ED50, UTM, WGS84">
+<meta property="og:description" content="Batch coordinate conversion between ITRF96, ED50 and WGS84. Nothing to install, and your files never leave your device.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://maelstoorm.github.io/ncn-gsi/en/coordinates.html">
+<link rel="alternate" hreflang="tr" href="https://maelstoorm.github.io/ncn-gsi/koordinat.html">
+<link rel="alternate" hreflang="en" href="https://maelstoorm.github.io/ncn-gsi/en/coordinates.html">
+<link rel="icon" href="../img/jalon-ikon.png">
+<link rel="stylesheet" href="../tema.css">
+<link rel="stylesheet" href="../ortak.css">
+<style>
+.mode-geo .only-tm,.mode-tm .only-geo{display:none}
+#tbl td.c{color:var(--muted);font-family:var(--f-body)}
+</style>
+</head>
+<body>
+<header class="st">
+  <a class="st-brand" href="../"><img src="../img/jalon-ikon.png" alt="" width="30" height="30">Jalon</a>
+  <nav class="st-nav" aria-label="Tools">
+    <a href="coordinates.html" aria-current="page">Coordinates</a><a href="area.html">Area</a><a href="kml.html">KML</a><span class="sep" aria-hidden="true"></span><a href="../koordinat.html" lang="tr" hreflang="tr">Türkçe</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <h1>Coordinate Converter</h1>
+  <p class="lead">Convert a single point or hundreds of points between ITRF96 (TUREF), ED50 and WGS84. Everything is calculated in your browser; your coordinates are never sent anywhere.</p>
+
+  <div class="grid">
+    <div class="col">
+      <section class="card" aria-labelledby="ayarH">
+        <h2 id="ayarH">Systems</h2>
+        <label class="f" for="kay">Source</label>
+        <select id="kay"></select>
+        <div id="kayDomW">
+          <label class="f" for="kayDom">Source zone central meridian</label>
+          <select id="kayDom"></select>
+        </div>
+        <label class="f" for="hed">Target</label>
+        <select id="hed"></select>
+        <div id="hedDomW">
+          <label class="f" for="hedDom">Target zone central meridian</label>
+          <select id="hedDom"></select>
+        </div>
+        <div id="sirW">
+          <label class="f" for="sira">Input column order</label>
+          <select id="sira">
+            <option value="yx">Name · Y (easting) · X (northing) — Netcad</option>
+            <option value="xy">Name · X (northing) · Y (easting)</option>
+          </select>
+        </div>
+        <div id="gfW">
+          <label class="f" for="gf">Latitude/longitude format</label>
+          <select id="gf">
+            <option value="dd">Decimal degrees (40.986806)</option>
+            <option value="dms">Degrees minutes seconds (40° 59′ 12.5″)</option>
+          </select>
+        </div>
+        <p class="hint">Y = Easting, X = Northing (the Turkish surveying convention). The 3° zone central meridians used in Turkey are 27°, 30°, 33°, 36°, 39°, 42° and 45°.</p>
+        <p class="warn" id="edWarn" hidden>ED50 ⇄ ITRF96/WGS84 conversion uses average parameters and can be off by a few metres. For cadastral, stake-out and other official work, use the regional transformation parameters published by TKGM (the Turkish Land Registry and Cadastre).</p>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="card" aria-labelledby="girH">
+        <h2 id="girH">Points</h2>
+        <textarea id="gir" spellcheck="false" aria-describedby="girHint"></textarea>
+        <p class="hint" id="girHint"></p>
+        <div class="btns">
+          <label class="btn" for="dosya">Load from file</label>
+          <input type="file" id="dosya" accept=".ncn,.txt,.csv" hidden>
+          <button class="btn" id="ornek" type="button">Insert sample</button>
+          <button class="btn" id="temizle" type="button">Clear</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="sonH">
+        <h2 id="sonH">Result <span class="hint" id="say" style="font-weight:500"></span></h2>
+        <div class="tblwrap"><table id="tbl"><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+        <div class="btns">
+          <button class="btn primary" id="kop" type="button">Copy</button>
+          <button class="btn" id="csv" type="button">Download CSV</button>
+          <button class="btn" id="ncn" type="button">Download NCN</button>
+          <button class="btn" id="kml" type="button">Download KML (Google Earth)</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <aside class="apps" aria-label="Mobile apps">
+    <div class="app"><img src="../img/jalon-ikon.png" alt="" width="48" height="48"><div><b>Jalon</b><span>Merge and convert NCN and GSI point files on your phone in the field.</span></div><a href="https://play.google.com/store/apps/details?id=com.egemen.jalon" rel="noopener">Google Play</a></div>
+    <div class="app"><img src="../img/pafta-ikon.png" alt="" width="48" height="48"><div><b>Pafta</b><span>Open Netcad NCZ drawings on your phone, measure and read coordinates.</span></div><div class="lnk"><a href="https://play.google.com/store/apps/details?id=com.egemen.pafta" rel="noopener">Google Play</a><a href="https://apps.apple.com/app/id6821247449" rel="noopener">App Store</a></div></div>
+  </aside>
+  <div class="reklam" id="reklam"></div>
+
+  <section class="seo">
+    <h2>ITRF96 vs ED50: what is the difference?</h2>
+    <p>ED50 (European Datum 1950) is the legacy datum that Turkish maps and cadastral sheets used for decades. It is based on the International (Hayford) ellipsoid. ITRF96, known in Turkey as TUREF, is the modern GRS80-based frame behind the TUSAGA-Aktif CORS network and all current cadastral work. The same point can differ by roughly 50 to 250 metres between the two, so ED50 coordinates from old sheets must be transformed to ITRF96 before they are combined with new GNSS surveys.</p>
+    <h2>3° zones or 6° UTM?</h2>
+    <p>Large-scale mapping and cadastre in Turkey use 3-degree Transverse Mercator zones with a scale factor of 1. Standard 6° UTM zones, with a scale factor of 0.9996, are used for small-scale mapping and are what most international GIS software expects. Turkey spans UTM zones 35, 36, 37 and 38 (central meridians 27°, 33°, 39° and 45°), and the converter supports UTM on both ED50 and WGS84.</p>
+    <h2>How to use it</h2>
+    <p>Pick the source and target systems, then paste your points one per line or load an NCN, TXT or CSV file. Numbers may be written as 1234.56 or 1,234.56. Results appear in the table instantly; copy them or download them as CSV, Netcad NCN or KML for Google Earth. Leave the target zone on "Automatic" and every point is placed in the zone closest to its longitude.</p>
+  </section>
+
+  <nav class="araclar" aria-label="Other tools">
+    <h2>Other tools</h2>
+    <div><a href="area.html"><b>Area from coordinates</b><span>Area, perimeter and sides from corner coordinates.</span></a><a href="kml.html"><b>KML ⇄ NCN / DXF</b><span>Move Google Earth files to Netcad and Netcad points to Google Earth.</span></a><a href="../" lang="tr"><b>Türkçe araçlar</b><span>All tools in Turkish: NCN ⇄ GSI, polygon, volume, map area and more.</span></a></div>
+  </nav>
+  <footer class="foot">© 2026 Egemen Çalıkoğlu · <a href="/gizlilik.html">Privacy</a> · <a href="/destek.html">Support</a></footer>
+</main>
+
+<script src="../ortak.js"></script>
+<script src="../projeksiyon.js"></script>
+<script>!function(){"use strict";const{$:t,toast:e,kopyala:n,indir:a,dosyaOku:o}=J,i=Proj,l=/^[-+]?\d{1,3}(,\d{3})+(\.\d+)?$/,r=t=>(t=String(t).trim(),J.sayi(l.test(t)?t.replace(/,/g,""):t)),c=t=>{const e=String(t).trim();if(!e)return[];if(e.includes(";")||e.includes("\t"))return J.parcala(e);const n=e.split(/\s+/);return 1===n.length?J.parcala(e):n.flatMap((t=>l.test(t)?[t]:/^[^,]+,[^,]+,/.test(t)?t.split(","):[t])).filter(Boolean)},d={itrf3:"ITRF96 (TUREF) · 3° zone",ed3:"ED50 · 3° zone",ed6:"ED50 · UTM 6° zone",wgs6:"WGS84 · UTM 6° zone",geo:"WGS84 · Geographic (latitude, longitude)"},s=[27,30,33,36,39,42,45],u=[27,33,39,45],m=t("kay"),h=t("hed"),p=t("kayDom"),g=t("hedDom"),v=t("sira"),f=t("gf"),S=t("gir");let k=[];for(const[t,e]of Object.entries(i.SYS))m.add(new Option(d[t]||e.ad,t)),h.add(new Option(d[t]||e.ad,t));function y(t,e,n){const a=t.value;t.innerHTML="";const o=i.SYS[e];if(o.tm){n&&t.add(new Option("Automatic (by longitude)","oto"));for(const e of 3===o.adim?s:u)t.add(new Option(e+"°"+(6===o.adim?" (UTM "+(e+183)/6+")":""),String(e)));[...t.options].some((t=>t.value===a))?t.value=a:t.value=n?"oto":"30",t.value||(t.selectedIndex=3===o.adim?1:0)}}function P(){const e=i.SYS[m.value],n=i.SYS[h.value];y(p,m.value,!1),y(g,h.value,!0),t("kayDomW").hidden=!e.tm,t("hedDomW").hidden=!n.tm,t("sirW").hidden=!e.tm,t("gfW").hidden=n.tm,t("edWarn").hidden=!((e.ed50||!1)!==(n.ed50||!1)),t("ncn").hidden=!n.tm,S.placeholder=e.tm?"yx"===v.value?"P1 418416.863 4540095.292\nP2 418,520.100 4,540,010.550":"P1 4540095.292 418416.863":"P1 40.990000 29.030000\nP2 40°59'24\" 29°01'48\"",t("girHint").textContent=e.tm?"One point per line: point name, "+("yx"===v.value?"Y, X":"X, Y")+" and optionally the elevation. Separate columns with spaces, tabs, semicolons or commas. Both 1234.56 and 1,234.56 are accepted.":"One point per line: point name, latitude, longitude and optionally the height. Use decimal degrees or the 40°59'24\" format."}function b(){const e=i.SYS[m.value],n=i.SYS[h.value];k=[];let a=0;for(const t of S.value.split(/\r?\n/)){const o=c(t);if(!o.length)continue;let l,d;a++;const s=e.tm?r(o[0]):i.dereceOku(o[0]),u=e.tm?t=>r(t):t=>i.dereceOku(t);isNaN(s)||o.length>=3?(l=o[0],d=o.slice(1)):(l="N"+a,d=o);let f=u(d[0]),S=u(d[1]);const y=d.length>2?r(d[2]):NaN;if(e.tm&&"xy"===v.value&&([f,S]=[S,f]),isNaN(f)||isNaN(S))k.push({ad:l,hata:"could not read: "+t.trim().slice(0,40)});else if(e.tm&&(f<1e5||f>9e5||S<35e5||S>5e6))k.push({ad:l,hata:"Y/X outside the range for Turkey — check the column order"});else if(e.tm||!(f<30||f>48||S<20||S>50))try{const t=i.donustur(f,S,m.value,+p.value,h.value,g.value),e=n.tm?i.donustur(f,S,m.value,+p.value,"geo",null):t;k.push({ad:l,a:t.a,b:t.b,z:isNaN(y)?null:y,dom:t.dom,lat:e.a,lon:e.b})}catch(t){k.push({ad:l,hata:"could not be calculated"})}else k.push({ad:l,hata:"latitude/longitude outside the range for Turkey"})}!function(){const e=i.SYS[h.value];t("th").innerHTML=e.tm?"<tr><th>Point</th><th>Y (easting)</th><th>X (northing)</th><th>Z</th><th>Zone</th></tr>":"<tr><th>Point</th><th>Latitude</th><th>Longitude</th><th>Height</th></tr>";const n=t("tb");if(n.innerHTML="",!k.length)return n.innerHTML='<tr><td class="empty" colspan="5">Paste your points above.</td></tr>',void(t("say").textContent="");const a=document.createDocumentFragment();let o=0;for(const t of k){const n=document.createElement("tr"),i=(t,e)=>{const a=document.createElement("td");return a.textContent=t,e&&(a.className=e),n.appendChild(a),a};if(i(t.ad),t.hata){n.className="bad";const a=i(t.hata);a.colSpan=e.tm?4:3,a.style.textAlign="left"}else e.tm?(o++,i(x(t.a)),i(x(t.b)),i(null==t.z?"":x(t.z)),i(t.dom+"°","c")):(o++,i(z(t.a,["N","S"])),i(z(t.b,["E","W"])),i(null==t.z?"":x(t.z)));a.appendChild(n)}n.appendChild(a);const l=k.length-o;t("say").textContent="· "+o+(1===o?" point":" points")+(l?" · "+l+(1===l?" line with errors":" lines with errors"):"")}()}m.value="ed3",h.value="itrf3";const x=t=>t.toFixed(3),N=t=>t.toFixed(8);function z(t,e){return"dms"===f.value?i.dms(t,e[0],e[1]):t.toFixed(8)}const Y=()=>k.filter((t=>!t.hata)),T=t=>/[",]/.test(t)?'"'+String(t).replace(/"/g,'""')+'"':t;function E(t){const e=i.SYS[h.value],n=","===t?T:t=>t;return Y().map((a=>e.tm?[n(a.ad),x(a.a),x(a.b),null==a.z?"":x(a.z)].join(t):[n(a.ad),n(z(a.a,["N","S"])),n(z(a.b,["E","W"])),null==a.z?"":x(a.z)].join(t))).join("\r\n")}function L(){return!Y().length&&(e("No points to convert."),!0)}const w=()=>"coordinates_"+h.value;let O;t("kop").onclick=()=>{L()||n(E("\t"))},t("csv").onclick=()=>{if(L())return;const t=i.SYS[h.value].tm?"Point,Y,X,Z":"Point,Latitude,Longitude,Height";a(w()+".csv","\ufeff"+t+"\r\n"+E(",")+"\r\n","text/csv;charset=utf-8")},t("ncn").onclick=()=>{if(L())return;const t=Y().map((t=>t.ad+" "+x(t.a)+" "+x(t.b)+" "+(null==t.z?"0.000":x(t.z)))).join("\r\n");a(w()+".ncn",t+"\r\n")},t("kml").onclick=()=>{if(L())return;const t=Y().map((t=>"<Placemark><name>"+(t=>String(t).replace(/[&<>"]/g,(t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[t]))))(t.ad)+"</name><Point><coordinates>"+N(t.lon)+","+N(t.lat)+",0</coordinates></Point></Placemark>")).join("\n");a(w()+".kml",'<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Jalon points</name>\n'+t+"\n</Document></kml>\n","application/vnd.google-earth.kml+xml")},t("ornek").onclick=()=>{if(i.SYS[m.value].tm){const t=[["P1",40.99,29.03],["P2",40.991,29.032],["P3",40.989,29.034]],e=+p.value;S.value=t.map((([t,n,a])=>{const o=i.donustur(n,e+(a-30),"geo",null,m.value,String(e)),[l,r]="yx"===v.value?[o.a,o.b]:[o.b,o.a];return t+" "+x(l)+" "+x(r)+" 12.500"})).join("\n")}else S.value="KADIKOY 40.990000 29.030000\nANKARA 39°55'33\" 32°51'54\"\nIZMIR 38.4237 27.1428";b()},t("temizle").onclick=()=>{S.value="",b(),S.focus()},o(t("dosya"),(t=>{S.value=t,b(),e("File loaded.")})),[m,h].forEach((t=>t.addEventListener("change",(()=>{P(),b()})))),[p,g,f].forEach((t=>t.addEventListener("change",b))),v.addEventListener("change",(()=>{P(),b()})),S.addEventListener("input",(()=>{clearTimeout(O),O=setTimeout(b,150)})),P(),b()}();</script>
+</body>
+</html>

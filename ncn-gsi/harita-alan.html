@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Haritada Alan Ölçme: Uydu Görüntüsünde Arsa ve Tarla Alanı Hesapla (m², Dönüm) | Jalon</title>
+<meta name="description" content="Uydu görüntüsü veya harita üzerinde arsanızın, tarlanızın köşelerine dokunun; alan m², dönüm, dekar ve hektar olarak, çevre ve köşe koordinatlarıyla birlikte hesaplansın. Mesafe ölçme, KML ve NCN indirme. Ücretsiz.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Haritada Alan Ölçme: Uydu Görüntüsünde Arsa ve Tarla Alanı Hesapla">
+<meta property="og:description" content="Uydu görüntüsünde arsa ve tarla alanını çizerek ölçün: m², dönüm, dekar, hektar, çevre ve köşe koordinatları. Mesafe ölçme, KML ve NCN indirme. Ücretsiz, kurulum yok.">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/jalon-ikon.png">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="tema.css">
+<link rel="stylesheet" href="ortak.css">
+<style>
+.wrap.genis{max-width:1280px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:12px;align-items:start}
+@media (max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.mapcard{padding:0;overflow:hidden}
+.mapbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px;border-bottom:1px solid var(--line)}
+.mapbar .btn{padding:7px 11px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{border:0;background:var(--panel);padding:7px 12px;font-weight:700;font-size:14px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.seg button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+/* Leaflet'in z-index'leri üst barın üstüne çıkmasın diye harita kendi katmanında */
+.harita{height:65vh;min-height:340px;position:relative;z-index:0;background:var(--panel2);cursor:crosshair}
+@media (min-width:861px){.harita{height:calc(100vh - 220px);min-height:480px;max-height:860px}}
+.harita .leaflet-container,.harita.leaflet-container{font:inherit;font-size:12px}
+.harita.leaflet-container{cursor:crosshair}
+.harita .leaflet-marker-draggable{cursor:move}
+.durum{padding:8px 12px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+.kose{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid #1b1c1a;color:#1b1c1a;font:800 11px/1 system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.kose.ilk{background:#ffc20e}
+.stat.big{grid-column:1/-1;background:var(--ink);color:var(--panel)}
+.stat.big small{color:var(--panel);opacity:.7}
+.stat.big b{font-size:24px}
+.not{color:var(--muted);font-size:12.5px;margin:10px 0 0}
+#tb td{font-size:12.5px}
+</style>
+</head>
+<body>
+<header class="st">
+  <a class="st-brand" href="./"><img src="img/jalon-ikon.png" alt="" width="30" height="30">Jalon</a>
+  <nav class="st-nav" aria-label="Araçlar">
+    <a href="./">NCN ⇄ GSI</a><a href="koordinat.html">Koordinat</a><a href="alan.html">Alan</a><a href="donum.html">Dönüm</a><a href="temel-odev.html">Temel ödev</a><a href="kml.html">KML</a><a href="pafta-bulucu.html">Pafta bulucu</a><a href="excel-ncn.html">Excel → NCN</a><a href="poligon.html">Poligon</a><a href="kubaj.html">Kübaj</a><a href="harita-alan.html" aria-current="page">Haritada alan</a><span class="sep" aria-hidden="true"></span><a href="../pafta/"><img src="img/pafta-ikon.png" alt="" width="18" height="18">Pafta · NCZ görüntüleyici</a>
+  </nav>
+</header>
+
+<main class="wrap genis">
+  <h1>Haritada Alan Ölçme</h1>
+  <p class="lead">Uydu görüntüsünde arsanızın ya da tarlanızın köşelerine sırayla dokunun; alan metrekare, dönüm, dekar ve hektar olarak, çevre ve köşe koordinatlarıyla birlikte anında hesaplanır. Mesafe ölçmek için “Mesafe” kipine geçin.</p>
+
+  <div class="hgrid">
+    <div class="col">
+      <section class="card mapcard" aria-labelledby="hH">
+        <h2 id="hH" hidden>Harita</h2>
+        <div class="mapbar">
+          <div class="seg" role="group" aria-label="Alan / Mesafe">
+            <button type="button" id="kAlan" aria-pressed="true">Alan</button><button type="button" id="kMes" aria-pressed="false">Mesafe</button>
+          </div>
+          <button class="btn" id="geri" type="button">Geri al</button>
+          <button class="btn" id="temizle" type="button">Temizle</button>
+          <button class="btn" id="konum" type="button">Konumuma git</button>
+        </div>
+        <div class="harita" id="harita" aria-label="Harita: köşe eklemek için dokunun"></div>
+        <p class="durum" id="durum">Haritaya dokunarak köşe ekleyin. Köşeleri sürükleyerek düzeltebilirsiniz.</p>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="card" aria-labelledby="sonH">
+        <h2 id="sonH">Sonuç</h2>
+        <div class="stats" id="stAlan">
+          <div class="stat big"><small>Alan</small><b id="sM2">—</b></div>
+          <div class="stat"><small>Dönüm</small><b id="sDon">—</b></div>
+          <div class="stat"><small>Dekar</small><b id="sDa">—</b></div>
+          <div class="stat"><small>Hektar</small><b id="sHa">—</b></div>
+          <div class="stat"><small>Çevre</small><b id="sCev">—</b></div>
+        </div>
+        <div class="stats" id="stMes" hidden>
+          <div class="stat big"><small>Toplam mesafe</small><b id="sMes">—</b></div>
+          <div class="stat"><small>Nokta sayısı</small><b id="sNm">—</b></div>
+        </div>
+        <p class="warn" id="uyari" hidden></p>
+        <div class="btns">
+          <button class="btn primary" id="kop" type="button">Köşeleri kopyala</button>
+          <button class="btn" id="kml" type="button">KML indir</button>
+          <button class="btn" id="ncn" type="button">NCN indir</button>
+        </div>
+        <p class="not">Harita görüntüsü OpenStreetMap / Esri sunucularından yüklenir; çizdiğiniz noktalar hiçbir yere gönderilmez.</p>
+        <p class="not">Sonuç yaklaşıktır: uydu görüntüsünün kayıklığı ve dokunma hassasiyeti birkaç metrelik fark yaratabilir. Resmi kadastro, tapu veya aplikasyon işlerinde kullanılamaz.</p>
+      </section>
+      <section class="card" aria-labelledby="kosH">
+        <h2 id="kosH">Köşe koordinatları</h2>
+        <div class="tblwrap"><table><thead><tr><th>No</th><th>Enlem</th><th>Boylam</th><th>Y</th><th>X</th><th>Kenar (m)</th></tr></thead><tbody id="tb"></tbody></table></div>
+        <p class="hint" id="domNot">Enlem, boylam WGS84; Y, X ITRF96 3° dilim (TM, GRS80). NCN dosyası Y, X değerleriyle yazılır.</p>
+      </section>
+    </div>
+  </div>
+
+  <aside class="apps" aria-label="Mobil uygulamalar">
+    <div class="app"><img src="img/jalon-ikon.png" alt="" width="48" height="48"><div><b>Jalon</b><span>NCN ve GSI dosyalarını sahada telefonda birleştir, dönüştür.</span></div><a href="https://play.google.com/store/apps/details?id=com.egemen.jalon" rel="noopener">Google Play</a></div>
+    <div class="app"><img src="img/pafta-ikon.png" alt="" width="48" height="48"><div><b>Pafta</b><span>Netcad NCZ çizimlerini telefonda aç, ölç, koordinat oku.</span></div><div class="lnk"><a href="https://play.google.com/store/apps/details?id=com.egemen.pafta" rel="noopener">Google Play</a><a href="https://apps.apple.com/app/id6821247449" rel="noopener">App Store</a></div></div>
+  </aside>
+  <div class="reklam" id="reklam"></div>
+
+  <section class="seo">
+    <h2>Haritada alan nasıl ölçülür?</h2>
+    <p>Uydu görüntüsünde arsanızı ya da tarlanızı bulun, sınırın köşelerine sırasıyla dokunun. Üç köşeden sonra alan çokgeni kendiliğinden kapanır ve alan, çevre ile her kenarın uzunluğu hesaplanır. Yanlış yere düşen köşeyi sürükleyerek düzeltin ya da “Geri al” ile son işlemi geri alın. Yol, çit ya da kanal uzunluğu için “Mesafe” kipine geçin.</p>
+    <h2>Alan ne kadar doğru?</h2>
+    <p>Hesap, köşelerin elipsoit üzerindeki gerçek konumuna göre yapılır; yani haritanın Web Mercator görünümündeki büyüme alanı etkilemez. Asıl hata kaynağı uydu görüntüsüdür: görüntüler birkaç metre kayık olabilir ve köşeyi ekranda tam yerine koymak zordur. Bu yüzden sonuç ön fikir içindir; resmi işlerde kadastro müdürlüğü ya da lisanslı harita mühendisi ölçüsü esas alınır.</p>
+    <h2>Dönüm, dekar ve hektar kaç metrekare?</h2>
+    <p>1 dönüm = 1 dekar = 1.000 m², 1 hektar = 10.000 m² = 10 dönüm. Örneğin 3.250 m²'lik bir tarla 3,25 dönüm ya da 0,325 hektardır.</p>
+    <h2>Çizdiğim alanı Netcad'e veya Google Earth'e aktarabilir miyim?</h2>
+    <p>Evet. “KML indir” Google Earth'te açılan bir dosya verir. “NCN indir” köşeleri ITRF96 3° dilim Y, X koordinatlarıyla Netcad NCN dosyası olarak kaydeder.</p>
+  </section>
+
+  <nav class="araclar" aria-label="Diğer araçlar">
+    <h2>Diğer araçlar</h2>
+    <div><a href="./"><b>NCN ⇄ GSI dönüştürücü</b><span>Netcad NCN ve Leica GSI dosyalarını birleştir, dönüştür.</span></a><a href="koordinat.html"><b>Koordinat dönüştürücü</b><span>ITRF96, ED50, UTM ve WGS84 arasında toplu dönüşüm.</span></a><a href="alan.html"><b>Koordinattan alan hesabı</b><span>Köşe koordinatlarından alan, çevre ve kenarlar.</span></a><a href="donum.html"><b>Dönüm hesaplama</b><span>m², dönüm, dekar, hektar ve evlek çevirici.</span></a><a href="temel-odev.html"><b>Temel ödev hesapları</b><span>Semt, mesafe, kestirme ve grad-derece çevirici.</span></a><a href="kml.html"><b>KML ⇄ NCN / DXF</b><span>Google Earth dosyalarını Netcad'e, Netcad noktalarını Google Earth'e aktar.</span></a><a href="pafta-bulucu.html"><b>Pafta bulucu</b><span>Koordinattan pafta adı, pafta adından köşe koordinatları.</span></a><a href="excel-ncn.html"><b>Excel → NCN</b><span>Excel ya da CSV nokta listesini Netcad NCN dosyasına çevir.</span></a><a href="poligon.html"><b>Poligon hesabı</b><span>Kapalı ve dayalı poligon: açı ve koordinat kapanması, dengeleme.</span></a><a href="kubaj.html"><b>Kübaj / hacim hesabı</b><span>Enkesit ve kare ağ yöntemiyle kazı ve dolgu hacmi.</span></a><a href="../pafta/"><b>Pafta NCZ görüntüleyici</b><span>Netcad NCZ çizimlerini tarayıcıda aç, ölç, koordinat oku.</span></a></div>
+  </nav>
+  <footer class="foot">© 2026 Egemen Çalıkoğlu · <a href="/gizlilik.html">Gizlilik</a> · <a href="/destek.html">Destek</a></footer>
+</main>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="ortak.js"></script>
+<script src="projeksiyon.js"></script>
+<script id="geo">!function(t){"use strict";const n=Math.PI/180,a=6378137,o=1/298.257222101,e=a*(1-o);function s(n){const a=n.reduce(((t,n)=>t+n[1]),0)/n.length;return n.map((n=>t.Proj.geoToTM(n[0],n[1],a,1,t.Proj.ELL.GRS80,0)))}t.HaritaGeo={alan:function(t){const n=t.length;if(n<3)return 0;const a=s(t),o=a.reduce(((t,n)=>t+n[0]),0)/n,e=a.reduce(((t,n)=>t+n[1]),0)/n;let r=0;for(let t=0;t<n;t++){const s=a[t],c=a[(t+1)%n];r+=(s[0]-o)*(c[1]-e)-(c[0]-o)*(s[1]-e)}return Math.abs(r)/2},mesafe:function(t,s){const r=(s[1]-t[1])*n,c=Math.atan((1-o)*Math.tan(t[0]*n)),h=Math.atan((1-o)*Math.tan(s[0]*n)),i=Math.sin(c),M=Math.cos(c),u=Math.sin(h),f=Math.cos(h);let l,d,g,w,y,T,b=r,p=0;do{const t=Math.sin(b),n=Math.cos(b);if(d=Math.hypot(f*t,M*u-i*f*n),0===d)return 0;g=i*u+M*f*n,w=Math.atan2(d,g);const a=M*f*t/d;y=1-a*a,T=y?g-2*i*u/y:0;const e=o/16*y*(4+o*(4-3*y));l=b,b=r+(1-e)*o*a*(w+e*d*(T+e*g*(2*T*T-1)))}while(Math.abs(b-l)>1e-12&&++p<200);if(p>=200){const a=(s[0]-t[0])*n,o=Math.sin(a/2)**2+Math.cos(t[0]*n)*Math.cos(s[0]*n)*Math.sin(r/2)**2;return 12742017.6*Math.asin(Math.sqrt(o))}const P=y*(a*a-e*e)/(e*e),j=P/1024*(256+P*(P*(74-47*P)-128));return e*(1+P/16384*(4096+P*(P*(320-175*P)-768)))*(w-j*d*(T+j/4*(g*(2*T*T-1)-j/6*T*(4*d*d-3)*(4*T*T-3))))},kesisiyor:function(t){const n=t.length;if(n<4)return!1;const a=s(t),o=(t,n,a)=>(n[0]-t[0])*(a[1]-t[1])-(n[1]-t[1])*(a[0]-t[0]),e=(t,n,a,e)=>{const s=o(a,e,t),r=o(a,e,n),c=o(t,n,a),h=o(t,n,e);return(s>0&&r<0||s<0&&r>0)&&(c>0&&h<0||c<0&&h>0)};for(let t=0;t<n;t++)for(let o=t+2;o<n;o++)if((0!==t||o!==n-1)&&e(a[t],a[(t+1)%n],a[o],a[(o+1)%n]))return!0;return!1},yerelTM:s}}("undefined"!=typeof window?window:globalThis);</script>
+<script>!function(){"use strict";const{$:e,toast:t,kopyala:n,indir:a,ncnYaz:o}=J,{alan:i,mesafe:r,kesisiyor:l}=HaritaGeo,s=e=>e.toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2}),c=e=>e.toLocaleString("tr-TR",{minimumFractionDigits:4,maximumFractionDigits:4});let m="alan",d=[];const u=[];let g=null;const k=L.map("harita",{doubleClickZoom:!1,zoomSnap:.5,worldCopyJump:!0});k.attributionControl.setPrefix('<a href="https://leafletjs.com" rel="noopener">Leaflet</a>');const p=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:20,maxNativeZoom:19,attribution:"Tiles © Esri — Esri, Maxar, Earthstar Geographics"}),y=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:20,maxNativeZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> katkıcıları'});p.addTo(k),L.control.layers({Uydu:p,"Harita (OpenStreetMap)":y},null,{position:"topright"}).addTo(k),L.control.scale({imperial:!1}).addTo(k),k.fitBounds([[35.8,25.7],[42.1,44.8]]),"ResizeObserver"in window&&new ResizeObserver((()=>k.invalidateSize())).observe(e("harita"));const h={color:"#ffc20e",weight:3,opacity:1,fillColor:"#ffc20e",fillOpacity:.2,interactive:!1},f=L.polyline([],h).addTo(k),x=L.polygon([],h).addTo(k),b=L.layerGroup().addTo(k);function S(){u.push(d.map((e=>e.slice()))),u.length>200&&u.shift()}function v(e){return L.divIcon({className:"",html:'<div class="kose'+(0===e?" ilk":"")+'">'+(e+1)+"</div>",iconSize:[24,24],iconAnchor:[12,12]})}function A(){"alan"===m&&d.length>=3?(x.setLatLngs(d),f.setLatLngs([])):(x.setLatLngs([]),f.setLatLngs(d))}function F(){b.clearLayers(),d.forEach(((e,t)=>{const n=L.marker(e,{icon:v(t),draggable:!0,keyboard:!1,title:"K"+(t+1)+" (sürükleyin)"});n.on("dragstart",S),n.on("drag",(e=>{const n=e.target.getLatLng();d[t]=[n.lat,n.lng],A(),M()})),n.on("dragend",(()=>{M()})),b.addLayer(n)})),A(),M()}function M(){const t=d.length,n=[],a=[],o="alan"===m&&t>=3;for(let e=0;e<t;e++)e<t-1||o?a.push(r(d[e],d[(e+1)%t])):a.push(null);const k=a.reduce(((e,t)=>e+(t||0)),0);g={n:t,kenar:a,top:k,A:o?i(d):null},o&&HaritaGeo.yerelTM(d).some((e=>Math.abs(e[0])>1e5))&&n.push("Çizim çok geniş (100 km'den fazla); alan sonucu kabaca yaklaşıktır."),o&&l(d)&&n.push("Kenarlar birbirini kesiyor; köşeler sınır boyunca sırayla değil. Alan yanlış çıkar, köşeleri sürükleyerek düzeltin."),e("uyari").hidden=!n.length,e("uyari").textContent=n.join(" "),function(){const t=g,n=d.length;if(e("stAlan").hidden="alan"!==m,e("stMes").hidden="mesafe"!==m,"alan"===m){const n=t&&null!=t.A;e("sM2").textContent=n?s(t.A)+" m²":"—",e("sDon").textContent=n?c(t.A/1e3):"—",e("sDa").textContent=n?c(t.A/1e3):"—",e("sHa").textContent=n?c(t.A/1e4):"—",e("sCev").textContent=n?(a=t.top)>=1e3?(a/1e3).toLocaleString("tr-TR",{minimumFractionDigits:3,maximumFractionDigits:3})+" km":s(a)+" m":"—"}else e("sMes").textContent=n>=2?function(e){return s(e)+" m"+(e>=1e3?" ("+(e/1e3).toLocaleString("tr-TR",{maximumFractionDigits:3})+" km)":"")}(t.top):"—",e("sNm").textContent=String(n);var a;const o=T();e("domNot").textContent="Enlem, boylam WGS84; Y, X ITRF96 3° dilim"+(null!=o?" (DOM "+o+"°)":"")+", GRS80. NCN dosyası Y, X değerleriyle yazılır.";const i=e("tb");let r;i.innerHTML="",n?d.forEach(((e,n)=>{const a=z(e,o),r=document.createElement("tr");[String(n+1),e[0].toFixed(7),e[1].toFixed(7),a.y.toFixed(3),a.x.toFixed(3),null!=t.kenar[n]?t.kenar[n].toFixed(2):"—"].forEach((e=>{const t=document.createElement("td");t.textContent=e,r.appendChild(t)})),i.appendChild(r)})):i.innerHTML='<tr><td class="empty" colspan="6">Haritaya dokunarak köşe ekleyin.</td></tr>',r=n?"alan"===m&&n<3?3-n+" köşe daha ekleyin; alan çokgeni kendiliğinden kapanır.":"mesafe"===m&&n<2?"Mesafe için bir nokta daha ekleyin.":n+" nokta. Yeni köşe için dokunun, düzeltmek için sürükleyin.":"Haritaya dokunarak köşe ekleyin. Köşeleri sürükleyerek düzeltebilirsiniz.",e("durum").textContent=r,e("geri").disabled=!u.length}()}function T(){if(!d.length)return null;const e=d.reduce(((e,t)=>e+t[1]),0)/d.length;return Proj.otoDom(e,3)}function z(e,t){const n=Proj.geoToTM(e[0],e[1],t,1,Proj.ELL.GRS80,5e5);return{y:n[0],x:n[1]}}function C(t){m=t,e("kAlan").setAttribute("aria-pressed",String("alan"===t)),e("kMes").setAttribute("aria-pressed",String("mesafe"===t)),A(),M()}k.on("click",(e=>{const t=e.latlng.wrap();S(),d.push([t.lat,t.lng]),F()})),e("kAlan").onclick=()=>C("alan"),e("kMes").onclick=()=>C("mesafe"),e("geri").onclick=()=>{u.length&&(d=u.pop(),F())},e("temizle").onclick=()=>{d.length&&(S(),d=[],F())};let w=null;function P(){const e="alan"===m?3:2;return!(d.length<e&&(t("Önce haritada en az "+e+" nokta işaretleyin."),1))}e("konum").onclick=()=>{"geolocation"in navigator?(t("Konum alınıyor…"),navigator.geolocation.getCurrentPosition((e=>{const n=[e.coords.latitude,e.coords.longitude],a=e.coords.accuracy||0;w&&k.removeLayer(w),w=L.layerGroup([L.circle(n,{radius:a,color:"#0b7fb3",weight:1,fillOpacity:.12,interactive:!1}),L.circleMarker(n,{radius:7,color:"#fff",weight:3,fillColor:"#0b7fb3",fillOpacity:1,interactive:!1})]).addTo(k),k.setView(n,Math.max(k.getZoom(),18)),t("Konumunuz bulundu (±"+Math.round(a)+" m).")}),(e=>{t(1===e.code?"Konum izni verilmedi.":"Konum alınamadı.")}),{enableHighAccuracy:!0,timeout:15e3,maximumAge:3e4})):t("Tarayıcınız konum desteklemiyor.")},e("kop").onclick=()=>{if(!d.length)return void t("Önce haritada nokta işaretleyin.");const e=T(),a=g,o=["No\tEnlem\tBoylam\tY\tX\tKenar (m)",...d.map(((t,n)=>{const o=z(t,e);return[n+1,t[0].toFixed(7),t[1].toFixed(7),o.y.toFixed(3),o.x.toFixed(3),null!=a.kenar[n]?a.kenar[n].toFixed(2):""].join("\t")})),""];"alan"===m&&null!=a.A?o.push("Alan: "+s(a.A)+" m² ("+c(a.A/1e3)+" dönüm, "+c(a.A/1e4)+" ha)","Çevre: "+s(a.top)+" m"):"mesafe"===m&&d.length>=2&&o.push("Toplam mesafe: "+s(a.top)+" m"),o.push("Enlem, boylam WGS84; Y, X ITRF96 3° dilim, DOM "+e+"°. Yaklaşık değerlerdir."),n(o.join("\r\n"))},e("kml").onclick=()=>{if(!P())return;const e=e=>e[1].toFixed(8)+","+e[0].toFixed(8)+",0",t="alan"===m?"Alan":"Mesafe",n="alan"===m?"Alan: "+s(g.A)+" m², çevre: "+s(g.top)+" m":"Mesafe: "+s(g.top)+" m",o="alan"===m?"<Polygon><tessellate>1</tessellate><outerBoundaryIs><LinearRing><coordinates>"+d.concat([d[0]]).map(e).join(" ")+"</coordinates></LinearRing></outerBoundaryIs></Polygon>":"<LineString><tessellate>1</tessellate><coordinates>"+d.map(e).join(" ")+"</coordinates></LineString>",i=["<Placemark><name>"+t+"</name><description>"+(r=n,String(r).replace(/[&<>]/g,(e=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[e])))+"</description><styleUrl>#s</styleUrl>")+o+"</Placemark>",...d.map(((t,n)=>"<Placemark><name>K"+(n+1)+"</name><Point><coordinates>"+e(t)+"</coordinates></Point></Placemark>"))];var r;a("harita_"+("alan"===m?"alan":"mesafe")+".kml",'<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>'+t+'</name><Style id="s"><LineStyle><color>ff0ec2ff</color><width>3</width></LineStyle><PolyStyle><color>330ec2ff</color></PolyStyle></Style>\n'+i.join("\n")+"\n</Document></kml>\n","application/vnd.google-earth.kml+xml")},e("ncn").onclick=()=>{if(!P())return;const e=T();a("harita_"+("alan"===m?"alan":"mesafe")+"_dom"+e+".ncn",o(d.map(((t,n)=>({ad:"K"+(n+1),...z(t,e),z:0})))))},M()}();</script>
+</body>
+</html>
