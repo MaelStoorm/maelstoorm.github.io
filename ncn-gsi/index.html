@@ -1,10 +1,598 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jalon</title><style>
-:root{--bg:#f6f5f1;--fg:#1d1f1c;--muted:#5d625b;--line:#dcdad2;--card:#ffffff;--accent:#1e6b47}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1311;--fg:#eef2ee;--muted:#a3ada6;--line:#26302b;--card:#161c19;--accent:#3fd08f;color-scheme:dark}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:680px;margin:0 auto;padding:40px 18px 60px}h1{font-size:30px;line-height:1.2;margin:0 0 8px;text-wrap:balance}h2{font-size:19px;margin:28px 0 8px}
-p{margin:8px 0}.muted{color:var(--muted)}a{color:var(--accent)}
-.apps{display:grid;gap:12px;margin-top:20px}.app{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.app b{font-size:17px}.app .links{margin-top:6px;font-size:14px;display:flex;gap:16px;flex-wrap:wrap}
-.mail{font-weight:700;user-select:all}footer{margin-top:40px;font-size:13px;color:var(--muted)}
-</style></head><body><main><h1>Jalon</h1><p>Sahada Netcad NCN ve Leica GSI nokta dosyalarını telefonda birbirine dönüştüren, noktaları plan üzerinde gösteren uygulama.</p><p class="muted">Google Play ve App Store’da.</p><h2>Bağlantılar</h2><p><a href="gizlilik.html">Gizlilik politikası</a></p><h2>Destek</h2><p>Soru, öneri ya da hata bildirimi için: <span class="mail">egementughan@gmail.com</span></p><footer>© 2026 Maelstrom · Egemen Çalıkoğlu · <a href="/destek.html">Destek</a></footer></main></body></html>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#ffffff">
+<title>NCN GSI Dönüştürücü: Netcad ⇄ Leica, Online ve Ücretsiz | Jalon</title>
+<meta name="description" content="Netcad NCN ve Leica GSI (GSI-8 / GSI-16) nokta dosyalarını online dönüştürün ve birleştirin. Sokkia SDR, CSV, DXF, KML çıktısı, aplikasyon ve semt hesabı. Ücretsiz, kurulum yok.">
+<meta property="og:title" content="NCN ⇄ GSI Dönüştürücü | Jalon">
+<meta property="og:description" content="Netcad NCN ve Leica GSI dosyalarını tarayıcıda birleştirin ve dönüştürün.">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/jalon-ikon.png">
+</head><body>
+<style>
+/* Sade görünüm: sarı üst bar, siyah zemin, yuvarlak kartlar, sistem yazı tipi.
+   Tek tema (koyu), bütün renkler burada. */
+:root{
+  --bg:#0e0e0d; --panel:#181816; --panel2:#21211e; --ink:#f2f1ea; --muted:#9c9a8f; --line:#2f2e29;
+  --accent:#ffc20e; --accent-ink:#111110; --accent-soft:#2b2511; --hl:#ffc20e;
+  --warn:#ffa24a; --warn-soft:#2e2113; --err:#ff6b5e; --err-soft:#341917; --ok:#b5e35a;
+  --s1:#ffc20e; --s2:#4fd1ff; --s3:#ff7a45; --s4:#a3e635; --s5:#f472b6; --s6:#e7e5dc;
+  --grid:#1c1b18; --code-bg:#11110f;
+  --f-display:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:ui-monospace,Menlo,Consolas,"Roboto Mono",monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{touch-action:pan-x pan-y;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* üst bar */
+.topbar{position:sticky;top:0;z-index:20;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px}
+.brand{display:flex;align-items:center;gap:8px}
+.brand b{display:block;font-size:22px;font-weight:800;line-height:1.05;letter-spacing:.01em}
+.brand div span{display:block;font-size:12px;font-weight:600;opacity:.75}
+.tbr{display:flex;align-items:center;gap:10px}
+.iconbtn{width:34px;height:34px;border-radius:50%;border:2px solid var(--accent-ink);background:transparent;color:var(--accent-ink);font:italic 700 17px/1 Georgia,serif;cursor:pointer;padding:0}
+.iconbtn:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+
+.wrap{max-width:1180px;margin:0 auto;padding-inline:12px;padding-block:14px 40px}
+.modebar{margin:0 0 14px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px;max-width:560px}
+.tabs input{position:absolute;opacity:0;pointer-events:none}
+.tabs label{display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 8px;border-radius:11px;cursor:pointer;user-select:none;color:var(--muted)}
+.tabs label b{font-size:18px;font-weight:800;color:var(--ink)}
+.tabs label small{font-size:12px}
+.tabs input:checked+label{background:var(--accent);color:var(--accent-ink)}
+.tabs input:checked+label b{color:var(--accent-ink)}
+.tabs input:focus-visible+label{outline:3px solid var(--hl);outline-offset:2px}
+.sub{color:var(--muted);margin:10px 4px 0;font-size:14px;max-width:62ch}
+
+.grid{display:grid;grid-template-columns:350px minmax(0,1fr);gap:12px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}
+h2{font-size:17px;font-weight:800;margin:0 0 12px;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h2>span:first-child{display:flex;align-items:center;gap:10px}
+.step{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font:800 14px/1 var(--f-body);font-style:normal}
+.count{font-family:var(--f-mono);font-size:12px;font-weight:500;color:var(--muted)}
+.count b{color:var(--hl);font-weight:700}
+
+.drop{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px dashed var(--line);border-radius:14px;padding:22px 12px;text-align:center;cursor:pointer}
+.drop:hover,.drop.over{border-color:var(--hl);background:var(--accent-soft)}
+.drop .plus{width:46px;height:46px;border-radius:14px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:700 30px/1 var(--f-body);margin-bottom:6px}
+.drop strong{font-weight:800;font-size:16px}
+.drop>span:last-child{color:var(--muted);font-size:13px}
+.files{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.files:empty{display:none}
+.files li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 8px 8px 10px;background:var(--panel2);border-radius:10px}
+.files .dot{width:10px;height:10px;border-radius:3px}
+.files .nm{font-family:var(--f-mono);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.files .meta{font-size:12px;color:var(--muted)}
+.files .ex{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--hl);margin-left:6px}
+.ibtns{display:flex;gap:2px}
+.ib{border:0;background:transparent;color:var(--muted);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:13px;line-height:1}
+.ib:hover{background:var(--accent-soft);color:var(--ink)}
+.ib:disabled{opacity:.25;cursor:default;background:transparent}
+
+details.mini{margin-top:12px}
+details.mini>summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--muted);list-style:none;display:flex;align-items:center;gap:6px}
+details.mini>summary::-webkit-details-marker,.setsum::-webkit-details-marker{display:none}
+details.mini>summary::before{content:"›";display:inline-block;width:10px;color:var(--hl);font-weight:800;transition:transform .15s}
+details.mini[open]>summary::before{transform:rotate(90deg)}
+details.mini>summary:focus-visible,.setsum:focus-visible{outline:3px solid var(--hl);outline-offset:2px;border-radius:6px}
+
+details.card{padding:0}
+.setsum{list-style:none;cursor:pointer;padding:14px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:17px;font-weight:800}
+.setsum small{font-family:var(--f-mono);font-size:12px;font-weight:500;color:var(--muted);text-align:right}
+.setsum::after{content:"›";color:var(--hl);font-weight:800;transition:transform .15s}
+details[open]>.setsum::after{transform:rotate(90deg)}
+.setbody{padding:0 14px 14px}
+
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field>label,.flabel{font-size:13px;font-weight:600;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;flex-wrap:wrap;align-self:flex-start;background:var(--panel2)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{padding:9px 12px;cursor:pointer;font-size:14px;font-weight:600;border-right:1px solid var(--line);user-select:none}
+.seg label:last-of-type{border-right:0}
+.seg input:checked+label{background:var(--accent);color:var(--accent-ink)}
+.seg input:focus-visible+label{outline:3px solid var(--hl);outline-offset:-3px}
+select,textarea,input#outName{font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+select{align-self:flex-start;min-width:170px}
+textarea{font-family:var(--f-mono);font-size:12px;width:100%;min-height:90px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:center;font-size:15px;margin-bottom:10px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--hl);flex:none}
+.hint{font-size:13px;color:var(--muted);margin:2px 0 0}
+
+.btn{font:inherit;font-weight:700;border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:9px 14px;border-radius:12px;cursor:pointer}
+.btn:hover{border-color:var(--hl)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.big{padding:13px 18px;font-size:16px;font-weight:800;border-radius:14px}
+.btn:focus-visible,.ib:focus-visible,.drop:focus-visible,.pt:focus-visible,.linkbtn:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.linkbtn{border:0;background:none;color:var(--hl);font:inherit;font-size:14px;font-weight:600;padding:10px 0 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.actions{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:12px}
+.morefmt{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.fmtbtns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.fmtbtns .btn{padding:11px 4px;font-size:14px}
+.fmtnote{margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.45}
+.namerow{display:flex;flex-direction:column;gap:6px}
+.namebox{display:flex;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.namebox input#outName{border:0;border-radius:0;flex:1 1 auto;min-width:0;font-family:var(--f-mono);font-size:14px;background:transparent}
+.namebox span{padding:0 12px;font-family:var(--f-mono);font-size:13px;color:var(--hl);white-space:nowrap}
+
+.msgs{display:flex;flex-direction:column;gap:6px}
+.msgs:empty{display:none}
+.msg{font-size:14px;padding:10px 12px;border-radius:12px;border-left:4px solid}
+.msg.warn{background:var(--warn-soft);border-color:var(--warn)}
+.msg.err{background:var(--err-soft);border-color:var(--err)}
+.msg.ok{background:var(--accent-soft);border-color:var(--hl)}
+
+.plan{position:relative;width:100%;aspect-ratio:16/9;max-width:100%;background:var(--bg);border-radius:12px;border:1px solid var(--line);overflow:hidden}
+@media (max-width:600px){.plan{aspect-ratio:1/1}}
+.plan canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.plan canvas:active{cursor:grabbing}
+.extent{position:absolute;left:10px;top:8px;font-family:var(--f-mono);font-size:11px;color:var(--muted);pointer-events:none;padding-left:22px}
+.ptools{position:absolute;bottom:10px;right:10px;display:flex;flex-direction:column;gap:8px}
+.pt{font:inherit;font-size:22px;font-weight:700;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0;line-height:1}
+.pt#zLbl,.pt#zFit{font-size:12px;font-weight:800}
+.pt#zLbl[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.pt:hover{border-color:var(--hl)}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-family:var(--f-mono);font-size:14px;font-variant-numeric:tabular-nums;line-height:1.5;display:flex;flex-direction:column;box-shadow:0 10px 30px #0008;white-space:nowrap}
+.tip b{font-family:var(--f-body);font-size:16px;color:var(--hl)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:var(--accent-soft)}
+tr.sel td{background:var(--accent-soft);color:var(--hl)}
+.tblwrap{overflow:auto;max-height:340px;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--grid)}
+th{position:sticky;top:0;background:var(--panel2);font-weight:700;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em;z-index:1}
+td{font-family:var(--f-mono)}
+td:nth-child(1),th:nth-child(1),td:nth-child(2),th:nth-child(2){text-align:left}
+tr.dup td{background:var(--warn-soft)}
+tr.skip td{opacity:.45;text-decoration:line-through}
+.src{display:inline-flex;align-items:center;gap:5px;font-family:var(--f-body);color:var(--muted)}
+.src i{width:8px;height:8px;border-radius:2px}
+pre.out{margin:0;font-family:var(--f-mono);font-size:12px;line-height:1.6;background:var(--code-bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;overflow:auto;max-height:320px;white-space:pre}
+.wi{color:var(--hl);opacity:.85}
+.toast{font-size:14px;font-weight:600;color:var(--ok);min-height:1.3em;margin-top:8px}
+.legendgsi{font-size:12px;color:var(--muted);margin:8px 0 0;font-family:var(--f-mono)}
+[data-mode="gsi2ncn"] .only-n2g,[data-mode="ncn2gsi"] .only-g2n{display:none!important}
+.foot{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;text-align:center}
+
+/* telefon: tek sütun, altta sabit işlem çubuğu */
+.actionbar{display:none}
+@media (max-width:900px){
+  .col{display:contents}
+  .c-files{order:1}.c-msgs{order:2}.c-plan{order:3}.c-out{order:4}.c-set{order:5}
+  .actionbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:15;gap:8px;align-items:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--panel);border-top:1px solid var(--line)}
+  .actionbar .ab-info{flex:1 1 auto;font-size:14px;font-weight:600;color:var(--muted)}
+  .actionbar .ab-info b{color:var(--hl);font-size:18px;font-family:var(--f-mono)}
+  .actionbar .btn.big{padding:12px 16px}
+  .wrap{padding-bottom:100px}
+  .c-out .actions{display:none}
+}
+@media (max-width:600px){.tabs{max-width:none}.tabs label b{font-size:17px}.fmtbtns{grid-template-columns:repeat(2,1fr)}}
+
+/* sade düzen: alt sekmeler, tek ekranda tek bölüm */
+.modebar{display:none}
+.msg.ok{display:none}
+.tabnav{display:none}
+.modepill{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13px;color:var(--muted)}
+.modepill b{color:var(--ink)}
+.modepill button{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer}
+.dropmore{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.dropmore .btn{font-size:14px;padding:8px 14px}
+.recent{list-style:none;margin:12px 0 0;padding:0}
+.recent li{display:flex;align-items:center;gap:10px;padding:10px 4px;border-top:1px solid var(--line);cursor:pointer}
+.recent li .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--f-mono);font-size:13px}
+.recent li small{color:var(--muted);font-size:12px;white-space:nowrap}
+.recenth{margin:14px 0 0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.ed{width:34px;text-align:center}
+td.ed button{border:0;background:var(--panel2);color:var(--ink);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:14px}
+.edgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.edgrid label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.edgrid label.full{grid-column:1/-1}
+.edgrid input{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--ink);font:600 16px var(--f-mono);min-width:0}
+.edbtns{display:flex;gap:8px}.edbtns .btn{flex:1}
+.btn.danger{color:var(--err,#ff6b5e)}
+/* arama, kod süzgeci, hesaplar */
+.findrow{display:flex;gap:8px;margin:0 0 10px}
+.findrow input{flex:1;min-width:0;font:inherit;font-size:15px;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.findrow .btn{flex:none}
+.chips{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:0 0 10px;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip,.chips .lbl{flex:none}
+.chips:empty{display:none}
+.chips .lbl{font-size:12px;color:var(--muted);align-self:center;margin-right:2px}
+.chip{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:5px 11px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.chip small{font-weight:500;color:var(--muted);margin-left:4px}
+.chip[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
+.calcgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.calcgrid label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--muted);min-width:0}
+.calcgrid input{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--ink);font:600 16px var(--f-mono);min-width:0;width:100%}
+.res{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;padding:12px;background:var(--panel2);border-radius:12px;font-size:14px}
+.res:empty{display:none}
+.res dt{color:var(--muted)} .res dd{margin:0;font-family:var(--f-mono);font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.res dd.big{color:var(--hl);font-size:17px}
+.calcsep{border:0;border-top:1px solid var(--line);margin:18px 0 14px}
+.calc h3{font-size:16px;font-weight:800;margin:0 0 4px}
+.calc .hint{margin:0 0 10px}
+.stbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.stbtns .btn{flex:1 1 auto}
+#stTbl td:nth-child(2),#stTbl td:nth-child(3),#stTbl td:nth-child(4),#stTbl td:nth-child(5){text-align:right}
+@media (max-width:900px){
+  .tabnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:16;background:var(--panel);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+  .tabnav button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:12px;cursor:pointer}
+  .tabnav button svg{width:24px;height:24px}
+  .tabnav button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+  .actionbar{bottom:calc(64px + env(safe-area-inset-bottom,0px))!important;padding-bottom:8px!important}
+  .wrap{padding-bottom:170px!important}
+  .tabnav button{font-size:11px}
+  [data-tab="files"] .c-plan,[data-tab="files"] .c-out,[data-tab="files"] .c-set,[data-tab="files"] .c-calc,
+  [data-tab="map"] .c-files,[data-tab="map"] .c-out,[data-tab="map"] .c-set,[data-tab="map"] .c-msgs,[data-tab="map"] .c-calc,
+  [data-tab="out"] .c-files,[data-tab="out"] .c-plan,[data-tab="out"] .c-set,[data-tab="out"] .c-calc,
+  [data-tab="calc"] .c-files,[data-tab="calc"] .c-plan,[data-tab="calc"] .c-out,[data-tab="calc"] .c-set,[data-tab="calc"] .c-msgs,
+  [data-tab="set"] .c-files,[data-tab="set"] .c-plan,[data-tab="set"] .c-out,[data-tab="set"] .c-msgs,[data-tab="set"] .c-calc{display:none!important}
+  [data-tab="set"] .actionbar,[data-tab="calc"] .actionbar{display:none}
+  [data-tab="calc"] .wrap{padding-bottom:110px!important}
+  .c-calc{order:4}
+  .step{display:none}
+  [data-tab="map"] .plan{aspect-ratio:auto;height:calc(100dvh - 360px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:260px}
+  [data-tab="map"] .foot,[data-tab="out"] .foot,[data-tab="set"] .foot,[data-tab="calc"] .foot,[data-tab="map"] .apps,[data-tab="out"] .apps,[data-tab="set"] .apps,[data-tab="calc"] .apps,[data-tab="map"] .seo,[data-tab="out"] .seo,[data-tab="set"] .seo,[data-tab="calc"] .seo{display:none}
+}
+
+/* hakkında penceresi */
+.sheet-bg{position:fixed;inset:0;background:#0009;z-index:30}
+.sheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(560px,100%);z-index:31;background:var(--panel);border-radius:20px 20px 0 0;padding:6px 18px calc(18px + env(safe-area-inset-bottom,0px));animation:up .22s ease-out}
+@keyframes up{from{transform:translate(-50%,40px);opacity:.4}}
+.sheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:6px auto 12px}
+.sheet h3{font-size:22px;font-weight:800;margin:0;display:flex;align-items:center;gap:8px}
+.sheet .muted{color:var(--muted);margin:2px 0 12px}
+.sheet .small{font-size:12px}
+.sheet dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0 0 14px;font-size:14.5px}
+.sheet dt{color:var(--muted)} .sheet dd{margin:0}
+
+/* açılış ekranı */
+.splash{position:fixed;inset:0;z-index:50;background:var(--accent);color:var(--accent-ink);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(18vh + env(safe-area-inset-top,0px)) 24px calc(40px + env(safe-area-inset-bottom,0px));transition:opacity .4s ease,transform .4s ease;cursor:pointer}
+.splash.out{opacity:0;transform:scale(1.04);pointer-events:none}
+.sp-in{display:flex;flex-direction:column;align-items:center;gap:10px;animation:spIn .7s cubic-bezier(.2,.8,.2,1) both}
+.sp-mark{width:170px;height:170px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.3))}
+.sp-name{display:flex;align-items:center;gap:6px;font-weight:800;font-size:60px;letter-spacing:.01em;line-height:1}
+.sp-logo{width:40px;height:76px;margin-right:10px}
+.blogo{width:18px;height:34px;flex:none}
+.alogo{width:16px;height:30px}
+.sp-tag{font-size:14px;font-weight:700;opacity:.85}
+.sp-foot{text-align:center;animation:spIn .7s .25s cubic-bezier(.2,.8,.2,1) both}
+.sp-by{font-size:12px;font-weight:600;opacity:.7}
+.sp-who{font-size:24px;font-weight:800}
+.sp-ver{font-size:12px;opacity:.7;margin-top:2px;font-family:var(--f-mono)}
+@keyframes spIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+</style>
+<link rel="stylesheet" href="tema.css">
+<style>.sheet,.files li,.card{box-shadow:none}</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="jl" viewBox="22 -2 56 106">
+  <g transform="rotate(12 50 60)">
+    <rect x="42" y="34" width="16" height="60" rx="2.5" fill="#f2f1ea" stroke="#111110" stroke-width="3.5"/>
+    <rect x="42" y="34" width="16" height="10" fill="#111110"/><rect x="42" y="54" width="16" height="10" fill="#111110"/><rect x="42" y="74" width="16" height="10" fill="#111110"/>
+    <path d="M42 93H58L50 102Z" fill="#111110"/>
+    <rect x="46" y="27" width="8" height="9" fill="#111110"/>
+    <circle cx="50" cy="16" r="16" fill="#111110"/><circle cx="50" cy="16" r="10.5" fill="#ffc20e"/>
+    <path d="M50 8.5L43 20.5H57Z" fill="#111110"/>
+  </g></symbol></defs></svg>
+<div class="splash" id="splash" hidden role="dialog" aria-label="Açılış">
+  <div class="sp-in">
+    <canvas class="sp-mark ts3d" data-model="a" data-size="170" aria-hidden="true"></canvas>
+    <div class="sp-name"><svg class="sp-logo" aria-hidden="true"><use href="#jl"/></svg>Jalon</div>
+    <div class="sp-tag">NCN ⇄ GSI dönüştürücü</div>
+  </div>
+  <div class="sp-foot">
+    <div class="sp-by">Geliştiren</div>
+    <div class="sp-who">Egemen Çalıkoğlu</div>
+    <div class="sp-ver" id="spVer">Sürüm 1.1 · © 2026</div>
+  </div>
+</div>
+
+<header class="st">
+  <a class="st-brand" href="./"><img src="img/jalon-ikon.png" alt="" width="30" height="30">Jalon</a>
+  <nav class="st-nav" aria-label="Araçlar">
+    <a href="./" aria-current="page">NCN ⇄ GSI</a><a href="koordinat.html">Koordinat dönüştürücü</a><a href="alan.html">Alan hesabı</a><span class="sep" aria-hidden="true"></span><a href="../pafta/"><img src="img/pafta-ikon.png" alt="" width="18" height="18">Pafta · NCZ görüntüleyici</a>
+  </nav>
+</header>
+<button id="aboutBtn" hidden></button>
+
+<div class="wrap" id="app" data-mode="ncn2gsi">
+  <h1 id="h1" class="sr"></h1>
+
+  <div class="modebar">
+    <div class="tabs" role="radiogroup" aria-label="Dönüşüm yönü">
+      <input type="radio" name="mode" id="mN2G" value="ncn2gsi" checked><label for="mN2G"><b>NCN → GSI</b><small>Netcad'den Leica'ya</small></label>
+      <input type="radio" name="mode" id="mG2N" value="gsi2ncn"><label for="mG2N"><b>GSI → NCN</b><small>Leica'dan Netcad'e</small></label>
+    </div>
+    <p class="sub" id="sub"></p>
+  </div>
+
+  <div class="grid">
+    <div class="col">
+      <section class="card c-files">
+        <h2><span><i class="step">1</i>Dosya ekle</span></h2>
+        <div class="modepill" id="modePill" hidden><span id="modeTxt"></span><button id="modeSwap" type="button">Değiştir</button></div>
+        <div class="drop" id="drop" tabindex="0" role="button" aria-label="Dosya seç">
+          <span class="plus" aria-hidden="true">+</span>
+          <strong id="dropT"></strong>
+          <span id="dropS"></span>
+        </div>
+        <div class="dropmore" id="dropMore"><button class="btn" id="exBtn" type="button">Örnekle dene</button></div>
+        <input type="file" id="fileIn" multiple hidden>
+        <ul class="files" id="fileList"></ul>
+        <div id="recentBox" hidden><p class="recenth">Son dosyalar</p><ul class="recent" id="recentList"></ul></div>
+        <details class="mini">
+          <summary>Metin yapıştırarak ekle</summary>
+          <div style="margin-top:8px">
+            <textarea id="pasteIn"></textarea>
+            <div class="row" style="margin-top:6px"><button class="btn" id="pasteAdd">Listeye ekle</button></div>
+          </div>
+        </details>
+      </section>
+
+      <details class="card c-set" id="setBox">
+        <summary class="setsum"><span>Ayarlar</span><small id="setSummary"></small></summary>
+        <div class="setbody">
+        <div class="field">
+          <span class="flabel">Eksen ataması</span>
+          <div class="seg">
+            <input type="radio" name="ax" id="axYX" value="yx" checked><label for="axYX">81 = Y · 82 = X</label>
+            <input type="radio" name="ax" id="axXY" value="xy"><label for="axXY">81 = X · 82 = Y</label>
+          </div>
+          <p class="hint">NCN sırası: Ad · Y (sağa) · X (yukarı) · Z. Leica'da 81 Doğu, 82 Kuzey'dir.</p>
+        </div>
+
+        <div class="only-n2g">
+          <div class="field">
+            <span class="flabel">GSI formatı</span>
+            <div class="seg">
+              <input type="radio" name="fmt" id="fmt16" value="16" checked><label for="fmt16">GSI-16</label>
+              <input type="radio" name="fmt" id="fmt8" value="8"><label for="fmt8">GSI-8</label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="unit">Hassasiyet</label>
+            <select id="unit">
+              <option value="0">1 mm</option>
+              <option value="6">0,1 mm</option>
+              <option value="8">0,01 mm</option>
+            </select>
+          </div>
+          <div class="field">
+            <span class="flabel">Nokta adı dolgusu</span>
+            <div class="seg">
+              <input type="radio" name="pad" id="pad0" value="0" checked><label for="pad0">Sıfır (000K1)</label>
+              <input type="radio" name="pad" id="padS" value=" "><label for="padS">Boşluk (   K1)</label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="cols">Metin dosyasında sütun sırası</label>
+            <select id="cols">
+              <option value="nyx">Ad · Y · X · Z (Netcad, PENZ)</option>
+              <option value="nxy">Ad · X · Y · Z (PNEZ)</option>
+              <option value="ncyx">Ad · Kod · Y · X · Z</option>
+              <option value="ncxy">Ad · Kod · X · Y · Z</option>
+            </select>
+            <p class="hint">CSV'nin ilk satırında başlık varsa (ör. Pt, N, E, Z) sıra oradan otomatik okunur. Y = Doğu (sağa), X = Kuzey (yukarı).</p>
+          </div>
+          <label class="chk"><input type="checkbox" id="incZ" checked> <span>Kotu yaz</span></label>
+          <label class="chk"><input type="checkbox" id="zeroZ"> <span>Kotu 0 olanlarda kotu atla</span></label>
+        </div>
+
+        <div class="only-g2n">
+          <div class="field">
+            <label for="dec">Ondalık hane</label>
+            <select id="dec">
+              <option value="2">2 hane (cm)</option>
+              <option value="3" selected>3 hane (mm)</option>
+              <option value="4">4 hane</option>
+            </select>
+          </div>
+          <label class="chk"><input type="checkbox" id="stripZeros" checked> <span>Nokta adlarındaki dolgu sıfırlarını sil</span></label>
+          <label class="chk"><input type="checkbox" id="ncnTail"> <span>Netcad ek sütunlarını yaz (0 "" "" "")</span></label>
+        </div>
+
+        <div class="field">
+          <label for="dupMode">Aynı adlı noktalar</label>
+          <select id="dupMode">
+            <option value="keep">Hepsini yaz</option>
+            <option value="first">İlkini tut</option>
+            <option value="last">Sonuncuyu tut</option>
+          </select>
+        </div>
+        <label class="chk"><input type="checkbox" id="crlf" checked> <span>Windows satır sonu (CRLF)</span></label>
+        <div class="field">
+          <label for="devOrd">Cihaz CSV sırası (Topcon, Sokkia, Trimble, South…)</label>
+          <select id="devOrd">
+            <option value="pnezd">Nokta, N (X), E (Y), Z, Kod</option>
+            <option value="penzd">Nokta, E (Y), N (X), Z, Kod</option>
+            <option value="pcenz">Nokta, Kod, E (Y), N (X), Z (South)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="dom">KML için dilim orta meridyeni</label>
+          <select id="dom">
+            <option value="27">27° (3° dilim)</option>
+            <option value="30" selected>30° (3° dilim)</option>
+            <option value="33">33° (3° dilim)</option>
+            <option value="36">36° (3° dilim)</option>
+            <option value="39">39° (3° dilim)</option>
+            <option value="42">42° (3° dilim)</option>
+            <option value="45">45° (3° dilim)</option>
+          </select>
+          <p class="hint">Koordinatların ITRF96 (TUREF) 3° dilim olduğu kabul edilir. ED50 koordinatlarında KML konumu yüzlerce metre kayar.</p>
+        </div>
+        </div>
+      </details>
+    </div>
+
+    <div class="col">
+      <div class="msgs c-msgs" id="msgs"></div>
+
+      <section class="card c-plan">
+        <h2><span><i class="step">2</i>Kontrol et</span><span class="count"><b id="stPts">0</b> nokta · <b id="stFiles">0</b> dosya<span id="dupWrap"> · <b id="stDup">0</b> yinelenen</span></span></h2>
+        <div class="findrow"><input id="findIn" list="ptList" placeholder="Nokta ara (ör. K12)" autocomplete="off" enterkeyhint="search" aria-label="Nokta ara"><button class="btn" id="findBtn" type="button">Bul</button></div>
+        <div class="chips" id="chips"></div>
+        <datalist id="ptList"></datalist>
+        <div class="plan" id="plan">
+          <canvas id="cv" aria-label="Noktaların plan görünümü. Sürükleyerek kaydırın, iki parmakla yakınlaştırın."></canvas>
+          <div class="ptools">
+            <button class="pt" id="zIn" aria-label="Yakınlaştır">+</button>
+            <button class="pt" id="zOut" aria-label="Uzaklaştır">−</button>
+            <button class="pt" id="zFit" aria-label="Tümünü göster">Tümü</button>
+            <button class="pt" id="zLbl" aria-pressed="true" aria-label="Nokta adlarını göster/gizle">Ad</button>
+          </div>
+          <div class="tip" id="tip" hidden></div>
+          <span class="extent" id="extent"></span>
+        </div>
+        <div class="legend" id="legend"></div>
+        <details class="mini">
+          <summary>Nokta listesi <span id="tblInfo"></span></summary>
+          <div class="tblwrap" style="margin-top:8px">
+            <table>
+              <thead><tr><th>#</th><th>Nokta</th><th>Y (sağa)</th><th>X (yukarı)</th><th>Z</th><th>Kaynak</th><th></th></tr></thead>
+              <tbody id="tbody"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <section class="card c-out">
+        <h2><span><i class="step">3</i><span id="outTitle">GSI çıktısı</span></span></h2>
+        <div class="namerow">
+          <label for="outName" class="flabel">Dosya adı</label>
+          <div class="namebox"><input id="outName" value="BIRLESIK"><span id="extLbl"></span></div>
+        </div>
+        <div class="actions">
+          <button class="btn primary big" id="dlBtn">İndir</button>
+          <button class="btn big" id="copyBtn">Kopyala</button>
+        </div>
+        <button class="linkbtn only-n2g" id="ncnBtn">Birleştirilmiş NCN'yi de indir</button>
+        <div class="morefmt">
+          <span class="flabel">Diğer formatlarda indir</span>
+          <div class="fmtbtns">
+            <button class="btn" data-fmt="xlsx">Excel</button>
+            <button class="btn" data-fmt="csv">CSV</button>
+            <button class="btn" data-fmt="xyz">XYZ</button>
+            <button class="btn" data-fmt="dxf">DXF</button>
+            <button class="btn" data-fmt="kml">KML</button>
+            <button class="btn" data-fmt="dev">Cihaz CSV</button>
+            <button class="btn" id="shareBtn" hidden>Paylaş</button>
+          </div>
+          <p class="fmtnote">Excel ve CSV'de nokta no, Y, X, Z ayrı sütunlardadır. DXF; AutoCAD ve Netcad'de açılır, DWG gerekiyorsa oradan DWG olarak kaydedebilirsiniz. KML, noktaları Google Earth'te gösterir (dilim ayarı Ayarlar'da). Cihaz CSV; Topcon, Sokkia, Trimble, South gibi cihazlara ve yazılımlarına nokta yüklemek içindir (sıra Ayarlar'da).</p>
+        </div>
+        <div class="toast" id="toast" aria-live="polite"></div>
+        <details class="mini">
+          <summary>Dosya önizlemesi</summary>
+          <pre class="out" id="out" style="margin-top:8px"></pre>
+          <p class="legendgsi only-n2g">11 = nokta no · 81 = Doğu · 82 = Kuzey · 83 = Kot</p>
+          <p class="legendgsi only-g2n">Ad · Y · X · Z</p>
+        </details>
+      </section>
+    </div>
+  </div>
+  <section class="card c-calc calc" id="calcBox">
+    <div class="field">
+      <span class="flabel">Açı birimi</span>
+      <div class="seg">
+        <input type="radio" name="ang" id="angG" value="g" checked><label for="angG">Grad (400ᵍ)</label>
+        <input type="radio" name="ang" id="angD" value="d"><label for="angD">Derece (360°)</label>
+      </div>
+    </div>
+    <h3>İki nokta arası</h3>
+    <p class="hint">Yatay mesafe, semt ve kot farkı.</p>
+    <div class="calcgrid">
+      <label>1. nokta<input id="cA" list="ptList" autocomplete="off" placeholder="ör. NK1"></label>
+      <label>2. nokta<input id="cB" list="ptList" autocomplete="off" placeholder="ör. NK2"></label>
+    </div>
+    <dl class="res" id="cRes"></dl>
+    <hr class="calcsep">
+    <h3>Aplikasyon listesi</h3>
+    <p class="hint">Duruş ve bakı noktasını seçin; her nokta için yatay açı (bakıdan saat yönünde), yatay mesafe ve semt hesaplanır.</p>
+    <div class="calcgrid">
+      <label>Duruş noktası<input id="sS" list="ptList" autocomplete="off" placeholder="ör. NK1"></label>
+      <label>Bakı noktası<input id="sB" list="ptList" autocomplete="off" placeholder="ör. NK2"></label>
+    </div>
+    <dl class="res" id="sRes"></dl>
+    <div class="tblwrap" id="stWrap" hidden style="margin-top:10px">
+      <table id="stTbl"><thead><tr><th>Nokta</th><th>Açı</th><th>Mesafe (m)</th><th>Semt</th><th>ΔZ</th></tr></thead><tbody id="stBody"></tbody></table>
+    </div>
+    <div class="stbtns" id="stBtns" hidden>
+      <button class="btn" id="stXlsx" type="button">Excel</button>
+      <button class="btn" id="stCsv" type="button">CSV</button>
+      <button class="btn" id="stShare" type="button" hidden>Paylaş</button>
+    </div>
+  </section>
+  <aside class="apps" aria-label="Android uygulamaları">
+    <div class="app"><img src="img/jalon-ikon.png" alt="" width="48" height="48"><div><b>Jalon</b><span>NCN ve GSI dosyalarını sahada telefonda birleştir, dönüştür.</span></div><a href="https://play.google.com/store/apps/details?id=com.egemen.jalon" rel="noopener">Google Play</a></div>
+    <div class="app"><img src="img/pafta-ikon.png" alt="" width="48" height="48"><div><b>Pafta</b><span>Netcad NCZ çizimlerini telefonda aç, ölç, koordinat oku.</span></div><a href="https://play.google.com/store/apps/details?id=com.egemen.pafta" rel="noopener">Google Play</a></div>
+  </aside>
+  <div class="reklam" id="reklam"></div>
+  <section class="seo">
+    <h2>NCN dosyası GSI'ya nasıl çevrilir?</h2>
+    <p>Netcad'den aldığınız NCN nokta dosyalarını "Dosya seç" ile ekleyin. Birden fazla dosya eklerseniz noktalar tek listede birleştirilir. Plan üzerinde kontrol edip GSI-8 ya da GSI-16 biçiminde indirin ve Leica total station'a yükleyin. Ters yönde, aletten aldığınız GSI dosyasını eklediğinizde Netcad'in açtığı NCN dosyası üretilir.</p>
+    <h2>Hangi dosyaları açar?</h2>
+    <p>Netcad NCN, Leica GSI-8 ve GSI-16, Sokkia SDR, ayrıca Topcon, Trimble, South gibi cihazların TXT ve CSV nokta dosyaları. Çıktıyı NCN ve GSI dışında Excel, CSV, DXF ve Google Earth için KML olarak da alabilirsiniz.</p>
+    <h2>Dosyalarım bir yere gönderiliyor mu?</h2>
+    <p>Hayır. Dönüştürme tarayıcınızın içinde yapılır; dosyalarınız cihazınızdan çıkmaz.</p>
+  </section>
+  <footer class="foot">© 2026 Egemen Çalıkoğlu · <a href="gizlilik.html">Gizlilik</a> · <a href="/destek.html">Destek</a></footer>
+</div>
+
+<div class="actionbar" id="actionbar">
+  <span class="ab-info"><b id="abCount">0</b> nokta</span>
+  <button class="btn big" id="abCopy">Kopyala</button>
+  <button class="btn primary big" id="abDl">İndir</button>
+</div>
+
+<nav class="tabnav" id="tabnav" role="tablist" aria-label="Bölümler">
+  <button role="tab" data-tab="files" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Dosyalar</button>
+  <button role="tab" data-tab="map" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>Harita</button>
+  <button role="tab" data-tab="out" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>Dışa aktar</button>
+  <button role="tab" data-tab="calc" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg>Hesap</button>
+  <button role="tab" data-tab="set" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ayarlar</button>
+</nav>
+
+<div class="sheet-bg" id="editBg" hidden></div>
+<div class="sheet" id="editSheet" role="dialog" aria-modal="true" aria-labelledby="editT" hidden>
+  <div class="grab" aria-hidden="true"></div>
+  <h3 id="editT">Noktayı düzenle</h3>
+  <div class="edgrid">
+    <label class="full">Nokta adı<input id="edN" autocomplete="off"></label>
+    <label>Y (sağa)<input id="edY" inputmode="decimal" autocomplete="off"></label>
+    <label>X (yukarı)<input id="edX" inputmode="decimal" autocomplete="off"></label>
+    <label class="full">Z (kot)<input id="edZ" inputmode="decimal" autocomplete="off"></label>
+  </div>
+  <div class="edbtns"><button class="btn danger big" id="edDel">Sil</button><button class="btn big" id="edCancel">Vazgeç</button><button class="btn primary big" id="edSave">Kaydet</button></div>
+</div>
+
+<div class="sheet-bg" id="aboutBg" hidden></div>
+<div class="sheet" id="about" role="dialog" aria-modal="true" aria-labelledby="aboutT" hidden>
+  <div class="grab" aria-hidden="true"></div>
+  <h3 id="aboutT"><svg class="alogo" aria-hidden="true"><use href="#jl"/></svg>Jalon</h3>
+  <p class="muted">NCN ⇄ GSI dönüştürücü · Sürüm 1.1</p>
+  <dl>
+    <dt>Geliştiren</dt><dd>Egemen Çalıkoğlu</dd>
+    <dt>Ne yapar</dt><dd>Netcad NCN, Leica GSI, Sokkia SDR ve cihazların CSV nokta dosyalarını birleştirir, dönüştürür, noktaları planda gösterir; aplikasyon, mesafe ve semt hesaplar.</dd>
+    <dt>Gizlilik</dt><dd>Dosyalarınız yalnızca cihazınızda işlenir, hiçbir yere gönderilmez.</dd>
+  </dl>
+  <p class="muted small">© 2026 Egemen Çalıkoğlu. Tüm hakları saklıdır.</p>
+  <button class="btn primary big" id="aboutClose" style="width:100%">Kapat</button>
+</div>
+
+<script>["gesturestart","gesturechange"].forEach((e=>document.addEventListener(e,(e=>e.preventDefault()),{passive:!1}))),document.addEventListener("touchmove",(e=>{e.touches&&e.touches.length>1&&!e.target.closest("#cv")&&e.preventDefault()}),{passive:!1}),function(){const e=e=>document.getElementById(e),t=["--s1","--s2","--s3","--s4","--s5","--s6"],n={ncn2gsi:[],gsi2ncn:[]};let a="ncn2gsi",i=0,o=null;const s=window.AppBridge||window.AndroidBridge||null,r=(()=>{let e="";try{const t=new URLSearchParams(location.search).get("lang");t&&(e=t)}catch(e){}try{!e&&s&&s.lang&&(e="function"==typeof s.lang?s.lang():s.lang)}catch(e){}return e||(e=navigator.languages&&navigator.languages[0]||navigator.language||"tr"),/^tr/i.test(e)?"tr":"en"})(),l={" (.txt olarak kaydedilir)":" (saved as .txt)",'"{0}" bulunamadı.':'"{0}" not found.',"0,01 mm":"0.01 mm","0,1 mm":"0.1 mm","1. nokta":"Point 1","2. nokta":"Point 2","11 = nokta no · 81 = Doğu · 82 = Kuzey · 83 = Kot":"11 = point ID · 81 = Easting · 82 = Northing · 83 = Elevation","2 hane (cm)":"2 decimals (cm)","3 hane (mm)":"3 decimals (mm)","4 hane":"4 decimals","27° (3° dilim)":"27° (3° zone)","30° (3° dilim)":"30° (3° zone)","33° (3° dilim)":"33° (3° zone)","36° (3° dilim)":"36° (3° zone)","39° (3° dilim)":"39° (3° zone)","42° (3° dilim)":"42° (3° zone)","45° (3° dilim)":"45° (3° zone)",Ad:"Name","Ad · Kod · X · Y · Z":"Name · Code · X · Y · Z","Ad · Kod · Y · X · Z":"Name · Code · Y · X · Z","Ad · X · Y · Z (PNEZ)":"Name · X · Y · Z (PNEZ)","Ad · Y · X · Z (Netcad, PENZ)":"Name · Y · X · Z (Netcad, PENZ)","Ad, Y ve X dolu olmalı.":"Name, Y and X are required.",Aplikasyon:"Stakeout","Aplikasyon listesi":"Stakeout list",aplikasyon:"stakeout",Ayarlar:"Settings","Ayarlardan nasıl işleneceğini seçin.":"Choose how to handle them in Settings.","Aynı adlı noktalar":"Points with the same name",Açı:"Angle","Açı birimi":"Angle unit","Açık bir kaydetme penceresi var, onu tamamlayın.":"A save window is already open; finish it first.",Açılış:"Start screen","Aşağı taşı":"Move down","Yukarı taşı":"Move up","Bakı mesafesi":"Backsight distance","Bakı noktası":"Backsight point","Bakı semti":"Backsight bearing","Bazı değerler fit biriminde (birim kodu 1/7). Metreye çevrilmeden yazıldı.":"Some values are in feet (unit code 1/7). They were written without converting to metres.","Başlamak için GSI dosyalarınızı ekleyin.":"Add your GSI files to start.","Başlamak için NCN dosyalarınızı ekleyin.":"Add your point files to start.","Bir veya daha fazla NCN dosyasını birleştirip Leica GSI olarak kaydeder.":"Merges one or more point files and saves them as Leica GSI.","Birleştirilmiş NCN'yi de indir":"Also download the merged NCN","Boşluk (   K1)":"Spaces (   K1)","Sıfır (000K1)":"Zeros (000K1)","Bu görünümde dosya kaydedilemiyor; Kopyala düğmesini kullanın.":"Files cannot be saved here; use the Copy button.",Bul:"Find",Bölümler:"Sections","CSV'nin ilk satırında başlık varsa (ör. Pt, N, E, Z) sıra oradan otomatik okunur. Y = Doğu (sağa), X = Kuzey (yukarı).":"If the first line of a CSV is a header (e.g. Pt, N, E, Z), the column order is read from it automatically. Y = Easting, X = Northing.","Cihaz CSV":"Device CSV","Cihaz CSV sırası (Topcon, Sokkia, Trimble, South…)":"Device CSV order (Topcon, Sokkia, Trimble, South…)","Daha düşük hassasiyet seçin.":"Choose a lower precision.","Derece (360°)":"Degrees (360°)","Grad (400ᵍ)":"Gon (400ᵍ)",grad:"gon",derece:"degrees",Değiştir:"Change","Diğer formatlarda indir":"Download in other formats","Dosya adı":"File name","Dosya ekle":"Add files","Dosya seç":"Choose files","Dosya önizlemesi":"File preview",Dosyalar:"Files","Dosyalarınız yalnızca cihazınızda işlenir, hiçbir yere gönderilmez.":"Your files are processed only on your device and are never sent anywhere.","Duruş noktası":"Station point","Duruş ve bakı aynı yerde":"Station and backsight are at the same place","Duruş ve bakı noktasını seçin; her nokta için yatay açı (bakıdan saat yönünde), yatay mesafe ve semt hesaplanır.":"Choose the station and backsight points; the horizontal angle (clockwise from the backsight), horizontal distance and bearing are computed for every point.","Dönüşüm yönü":"Conversion direction","Dışa aktar":"Export","Eksen ataması":"Axis assignment","Excel ve CSV'de nokta no, Y, X, Z ayrı sütunlardadır. DXF; AutoCAD ve Netcad'de açılır, DWG gerekiyorsa oradan DWG olarak kaydedebilirsiniz. KML, noktaları Google Earth'te gösterir (dilim ayarı Ayarlar'da). Cihaz CSV; Topcon, Sokkia, Trimble, South gibi cihazlara ve yazılımlarına nokta yüklemek içindir (sıra Ayarlar'da).":"Excel and CSV have point ID, Y, X, Z in separate columns. DXF opens in AutoCAD and Netcad; save it as DWG from there if needed. KML shows the points in Google Earth (zone setting in Settings). Device CSV is for loading points into Topcon, Sokkia, Trimble, South and similar instruments and their software (order in Settings).","Excel çıktısı için uygulamayı güncelleyin.":"Update the app to export Excel.","Eğik mesafe":"Slope distance",Eğim:"Grade","GSI formatı":"GSI format","GSI çıktısı":"GSI output","NCN çıktısı":"NCN output","GSI-16 seçin.":"Choose GSI-16.","GSI ve SDR dosyalarındaki noktaları birleştirip Netcad NCN olarak kaydeder.":"Merges the points of GSI / SDR files and saves them as Netcad NCN.",Geliştiren:"Developer",Gizlilik:"Privacy",Hakkında:"About",Harita:"Map",Hassasiyet:"Precision","Henüz nokta yok.":"No points yet.","Hepsini yaz":"Write all",Hesap:"Calc","KML için dilim orta meridyeni":"Central meridian for KML",Kaldır:"Remove",Kapat:"Close","Kaydedilecek nokta yok.":"There are no points to save.",Kaydet:"Save","Kaydetme iptal edildi.":"Saving was cancelled.",Kaynak:"Source","Kod süzgeci açık: {0} nokta gizli, çıktıya yazılmayacak.":"Code filter is on: {0} points are hidden and will not be exported.","Kod:":"Code:","Kontrol et":"Check","Koordinatların ITRF96 (TUREF) 3° dilim olduğu kabul edilir. ED50 koordinatlarında KML konumu yüzlerce metre kayar.":"Coordinates are assumed to be ITRF96 (TUREF), 3° Transverse Mercator zones. With ED50 coordinates the KML positions will be off by hundreds of metres.",Kopyala:"Copy","Kotu 0 olanlarda kotu atla":"Skip elevation when it is 0","Kotu yaz":"Write elevation","Leica'dan Netcad'e":"Leica to Netcad","Netcad'den Leica'ya":"Netcad to Leica","Listeye ekle":"Add to list","Mesafe (m)":"Distance (m)","Metin dosyasında sütun sırası":"Column order in text files","Metin seçildi, Ctrl+C ile kopyalayın.":"Text selected; press Ctrl+C to copy.","Metin yapıştırarak ekle":"Add by pasting text","NCN sırası: Ad · Y (sağa) · X (yukarı) · Z. Leica'da 81 Doğu, 82 Kuzey'dir.":"NCN order: Name · Y (East) · X (North) · Z. In Leica, 81 is Easting and 82 is Northing.","NCN ⇄ GSI dönüştürücü":"NCN ⇄ GSI converter","NCN ⇄ GSI dönüştürücü · Sürüm 1.1":"NCN ⇄ GSI converter · Version 1.1","NCN, GSI, SDR, TXT, CSV · türü kendisi anlar · birden çok dosya":"NCN, GSI, SDR, TXT, CSV · type is detected automatically · multiple files","Ne yapar":"What it does","Netcad NCN, Leica GSI, Sokkia SDR ve cihazların CSV nokta dosyalarını birleştirir, dönüştürür, noktaları planda gösterir; aplikasyon, mesafe ve semt hesaplar.":"Merges and converts Netcad NCN, Leica GSI, Sokkia SDR and instrument CSV point files, shows the points on a plan, and computes stakeout data, distances and bearings.",'Netcad ek sütunlarını yaz (0 "" "" "")':'Write Netcad extra columns (0 "" "" "")',Nokta:"Point","Nokta No":"Point ID","Nokta adlarındaki dolgu sıfırlarını sil":"Remove padding zeros from point names","Nokta adlarını göster/gizle":"Show/hide point names","Nokta adı":"Point name","Nokta adı dolgusu":"Point name padding","Nokta ara":"Search point","Nokta ara (ör. K12)":"Search point (e.g. K12)","Nokta bulunamadı":"Point not found","Nokta güncellendi.":"Point updated.","Nokta listesi":"Point list","Nokta sayısı":"Number of points","Nokta silindi.":"Point deleted.","Nokta, E (Y), N (X), Z, Kod":"Point, E (Y), N (X), Z, Code","Nokta, Kod, E (Y), N (X), Z (South)":"Point, Code, E (Y), N (X), Z (South)","Nokta, N (X), E (Y), Z, Kod":"Point, N (X), E (Y), Z, Code",Noktalar:"Points","Noktaların plan görünümü. Sürükleyerek kaydırın, iki parmakla yakınlaştırın.":"Plan view of the points. Drag to pan, pinch to zoom.","Noktayı düzenle":"Edit point","Ondalık hane":"Decimal places",Paylaş:"Share","Paylaşılacak nokta yok.":"There are no points to share.",Sayı:"Numbers",Semt:"Bearing","Semt 1 → 2":"Bearing 1 → 2","Semt 2 → 1":"Bearing 2 → 1",Sil:"Delete","Son dosyalar":"Recent files","Sonuncuyu tut":"Keep the last","İlkini tut":"Keep the first","Sürüm 1.1 · © 2026":"Version 1.1 · © 2026",Tümü:"All","Tümünü göster":"Show all",Uzaklaştır:"Zoom out",Yakınlaştır:"Zoom in",Vazgeç:"Cancel","Windows satır sonu (CRLF)":"Windows line endings (CRLF)","X (Yukarı)":"X (North)","X (yukarı)":"X (North)","Y (Sağa)":"Y (East)","Y (sağa)":"Y (East)","Z (Kot)":"Z (Elevation)","Z (kot)":"Z (Elevation)",Yapıştırılan:"Pasted","Yatay mesafe":"Horizontal distance","Yatay mesafe, semt ve kot farkı.":"Horizontal distance, bearing and height difference.",dosya:"files",düzenle:"edit",nokta:"points","nokta ·":"points ·",satır:"line",yinelenen:"duplicates","{0} hane":"{0} decimals","{0} indir":"Download {0}","{0} indirildi.":"{0} downloaded.","{0} kod süzgecinde gizli.":"{0} is hidden by the code filter.","{0} koordinat değeri GSI-{1} hanesine sığmıyor ve kesildi.":"{0} coordinate values do not fit in GSI-{1} and were truncated.","{0} nokta":"{0} points","{0} nokta adı birden fazla kez geçiyor:":"{0} point names appear more than once:","{0} nokta adı {1} karakterden uzun; son {1} karakteri yazıldı.":"{0} point names are longer than {1} characters; the last {1} characters were written.","{0} nokta başka bir noktayla aynı yerde (1 cm içinde):":"{0} points are at the same place as another point (within 1 cm):","{0} okundu · {1} yazılacak":"{0} read · {1} will be written","{0} satır kopyalandı.":"{0} lines copied.","{0} satır okunamadı":"{0} lines could not be read","{0} ölçü satırı atlandı":"{0} measurement lines skipped","{0}.txt kaydedildi. Uzantıyı .{1} olarak değiştirin.":"{0}.txt saved. Change the extension to .{1}.","© 2026 Egemen Çalıkoğlu · Tüm hakları saklıdır.":"© 2026 Egemen Çalıkoğlu · All rights reserved.","© 2026 Egemen Çalıkoğlu. Tüm hakları saklıdır.":"© 2026 Egemen Çalıkoğlu. All rights reserved.","Örnek olarak birleştirilmiş GSI dosyası yüklü. Kendi dosyanızı eklediğinizde örnek kaldırılır.":"A merged sample GSI file is loaded. It is removed when you add your own file.","Örnek olarak iki deneme dosyası yüklü. Kendi dosyanızı eklediğinizde örnekler kaldırılır.":"Two sample files are loaded. They are removed when you add your own file.","Örnekle dene":"Try with a sample","ör. NK1":"e.g. NK1","ör. NK2":"e.g. NK2",örnek:"sample","İki nokta arası":"Between two points","İndirilemedi.":"Download failed.","İndirilemedi; Kopyala düğmesini kullanın.":"Download failed; use the Copy button.","Kaydetme ekranı açılamadı.":"Could not open the save screen.","Dosya seçici açılamadı.":"Could not open the file picker.","Paylaşılamadı.":"Could not share.","Dosya hazırlanamadı.":"Could not prepare the file."};function d(e,...t){const n="en"===r&&l[e]||e;return t.length?n.replace(/\{(\d)\}/g,((e,n)=>t[+n])):n}const c=d;!function(){if(document.documentElement.lang=r,"tr"===r)return;const e=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:e=>e.parentNode&&/^(SCRIPT|STYLE)$/.test(e.parentNode.nodeName)?2:1});let t;for(;t=e.nextNode();){const e=t.nodeValue.trim();e&&l[e]&&(t.nodeValue=t.nodeValue.replace(e,l[e]))}document.querySelectorAll("[aria-label],[placeholder],[title]").forEach((e=>["aria-label","placeholder","title"].forEach((t=>{const n=e.getAttribute(t);n&&l[n]&&e.setAttribute(t,l[n])}))))}();const u={ncn2gsi:{h:'NCN <span class="arr">→</span> GSI',sub:"Bir veya daha fazla NCN dosyasını birleştirip Leica GSI olarak kaydeder.",dropT:"NCN dosyası seç",dropS:".ncn .txt .csv · birden çok dosya seçebilirsiniz",ph:"K1 420800.00 4539600.00 0.00",out:"GSI çıktısı",ext:"GSI",empty:"Başlamak için NCN dosyalarınızı ekleyin."},gsi2ncn:{h:'GSI <span class="arr">→</span> NCN',sub:"GSI ve SDR dosyalarındaki noktaları birleştirip Netcad NCN olarak kaydeder.",dropT:"GSI dosyası seç",dropS:".gsi .txt · birden çok dosya seçebilirsiniz",ph:"*110001+00000000000000K1 81..00+0000000420800000 82..00+0000004539600000 83..00+0000000000000000",out:"NCN çıktısı",ext:"NCN",empty:"Başlamak için GSI dosyalarınızı ekleyin."}},m=e=>null==e||""===String(e).trim()?NaN:Number(String(e).trim().replace(/^(-?\d+),(\d+)$/,"$1.$2")),h=e=>String(e).trim().replace(/^"(.*)"$/,"$1"),p={n:/^(pt|pnt|point|pointid|pointname|pointno|pid|id|no|name|nokta|noktano|noktaadı|noktaadi|ad|adı|adi|p|nr|nummer|punkt)$/,y:/^(y|e|east|easting|doğu|dogu|sağa|saga|rechtswert)$/,x:/^(x|n|north|northing|kuzey|yukarı|yukari|hochwert)$/,z:/^(z|h|elev|elevation|height|kot|rl|hgt|höhe|hohe)$/,c:/^(code|kod|desc|description|d|özellik|ozellik|feature|açıklama|aciklama)$/};function f(e,t){t=t||"nyx";const n=[],a=[];let i=null,o=!0;return e.replace(/^﻿/,"").split(/\r?\n/).forEach(((e,s)=>{const r=e.trim();if(!r||/^[#;\/]/.test(r))return;const l=function(e){if(e.includes(";"))return e.split(";").map(h);const t=(e.match(/"[^"]*"|[^\s\t]+/g)||[]).map(h);if(!e.includes(","))return t;const n=e.split(",").map(h),a=e=>e.filter((e=>isFinite(m(e)))).length,i=a(n),o=a(t);return t.length<3||i>o||i===o&&/\d\.\d/.test(e)?n:t}(r);if(o){o=!1;const e=function(e){const t=e.map((e=>String(e).toLocaleLowerCase("tr").replace(/\(.*?\)/g,"").replace(/[\s_.\-]/g,""))),n=e=>t.findIndex((t=>p[e].test(t))),a={n:n("n"),y:n("y"),x:n("x"),z:n("z"),c:n("c")};return a.y<0||a.x<0||a.y===a.x||isFinite(m(e[a.y]))?null:(a.n<0&&(a.n=0),a.z<0&&(a.z=null),a.c<0&&(a.c=null),a)}(l);if(e)return void(i=e);if(/[A-Za-zÇĞİÖŞÜçğıöşü]/.test(l[1]||"")&&!isFinite(m(l[1]))&&!isFinite(m(l[2])))return}let d,c,u,f,k="";if(i)d=l[i.n],c=m(l[i.y]),u=m(l[i.x]),f=null==i.z?NaN:m(l[i.z]),k=null==i.c?"":l[i.c]||"";else{const e="c"===t[1]&&l.length>=5,n=e?1:0,a=t.endsWith("xy");d=l[0],e&&(k=l[1]||"");const i=m(l[1+n]),o=m(l[2+n]);c=a?o:i,u=a?i:o,f=m(l[3+n])}d&&isFinite(c)&&isFinite(u)?n.push({n:String(d),y:c,x:u,z:isFinite(f)?f:null,c:String(k).trim()}):a.push(s+1)})),{pts:n,errs:a,skipped:0,type:i?"csv":"txt"}}function k(e,t){const n=[],a=[];let i=0;const o=e=>/^\s*[-+]?\d+(\.\d*)?\s*$/.test(e),s=[[16,16],[4,10],[4,16],[16,10],[8,16],[8,10],[10,10],[12,16]];return e.replace(/^﻿/,"").split(/\r?\n/).forEach(((e,r)=>{const l=e.replace(/\s+$/,"");if(!l)return;if(/^09/.test(l))return void i++;if(!/^08/.test(l))return;const d=l.slice(4);let c=null;for(const[e,t]of s){const n=d.slice(0,e).trim(),a=d.slice(e,e+t),i=d.slice(e+t,e+2*t),s=d.slice(e+2*t,e+3*t);if(n&&o(a)&&o(i)&&(o(s)||!s.trim())){c={id:n,N:+a,E:+i,Z:s.trim()?+s:null,c:d.slice(e+3*t).trim()};break}}if(!c){const e=d.trim().split(/\s+/);e.length>=3&&o(e[1])&&o(e[2])&&(c={id:e[0],N:+e[1],E:+e[2],Z:o(e[3]||"")?+e[3]:null,c:e.slice(o(e[3]||"")?4:3).join(" ")})}c?n.push({n:c.id,y:t.swap?c.N:c.E,x:t.swap?c.E:c.N,z:c.Z,c:c.c}):a.push(r+1)})),{pts:n,errs:a,skipped:i,type:"sdr"}}function y(e){const t=String(e||"").slice(0,4e3);return/^\s*\*?11[0-9.]{4}[+-]/m.test(t)||/(^|\s)81[.0-9]{4}[+-]\d/.test(t)&&/(^|\s)82[.0-9]{4}[+-]\d/.test(t)?"gsi":/^(00NM|08[A-Z]{2}\S)/m.test(t)?"sdr":"txt"}function g(e,t){const n=y(e);return"gsi"===n?{...v(e,t),type:"gsi"}:"sdr"===n?k(e,t):f(e,t.cols)}const x={0:1e3,1:1e3,6:1e4,7:1e4,8:1e5};function v(e,t){const n=[],a=[];let i=0;return e.replace(/^﻿/,"").split(/\r?\n/).forEach(((e,o)=>{if(!e.trim())return;const s=function(e){let t=e.replace(/\s+$/,""),n=8;"*"===t[0]&&(n=16,t=t.slice(1));const a={};let i=0;for(;i<t.length;){for(;" "===t[i];)i++;if(i>=t.length)break;const e=t.substr(i,2),o=t.substr(i+2,4),s=t[i+6];if(!/^\d\d$/.test(e)||"+"!==s&&"-"!==s)return null;const r=t.substr(i+7,n);a[e]={info:o,sign:s,data:r,unit:o[3]},i+=7+n}return a}(e);if(!s||!s[11])return void a.push(o+1);if(!s[81]||!s[82])return void i++;const r=e=>{const t=s[e],n=Number(t.data.trim()||"0"),a=x[t.unit]||1e3;return("-"===t.sign?-1:1)*n/a};let l=s[11].data;l=t.stripZeros?l.replace(/^[0 ]+/,""):l.replace(/^ +/,""),l||(l="0");const d=r("81"),c=r("82"),u=s[71]?t.stripZeros?s[71].data.replace(/^[0 ]+/,""):s[71].data.trim():"";n.push({n:l,y:t.swap?c:d,x:t.swap?d:c,z:s[83]?r("83"):null,c:u,ft:"1"===s[81].unit||"7"===s[81].unit})})),{pts:n,errs:a,skipped:i}}function b(e,t){const n=t.fmt,a={0:1e3,6:1e4,8:1e5}[t.unit],i={overflow:0,longName:0},o=e=>{const t=String(Math.round(Math.abs(e)*a));return t.length>n&&i.overflow++,(e<0?"-":"+")+t.padStart(n,"0").slice(-n)};return{lines:e.map(((e,a)=>{let s=e.n;s.length>n&&(i.longName++,s=s.slice(-n));const r=t.swap?e.x:e.y,l=t.swap?e.y:e.x;let d=(16===n?"*":"")+"11"+String((a+1)%1e4).padStart(4,"0")+"+"+s.padStart(n,t.pad)+" ";return d+="81..0"+t.unit+o(r)+" 82..0"+t.unit+o(l)+" ",!t.incZ||t.zeroZ&&!e.z||(d+="83..0"+t.unit+o(e.z||0)+" "),d})),issues:i}}function S(e,t){const n=t.dec;return e.map((e=>`${e.n} ${e.y.toFixed(n)} ${e.x.toFixed(n)} ${(e.z||0).toFixed(n)}`+(t.ncnTail?' 0 "" "" ""':"")))}const N="NK1 420800.000 4539600.000 12.500\nNK2 420860.000 4539600.000 12.750\nPRS1 420810.000 4539610.000 12.600\nPRS2 420850.000 4539610.000 12.650\nPRS3 420850.000 4539640.000 12.900\nPRS4 420810.000 4539640.000 12.850\nDIREK1 420830.500 4539605.250 12.700",w=[[420815,4539615],[420835,4539615],[420835,4539630],[420815,4539630],[420838,4539618],[420846,4539618],[420846,4539626],[420838,4539626]].map(((e,t)=>`K${t+1} ${e[0].toFixed(2)} ${e[1].toFixed(2)} 0.00 0 "" "" ""`)).join("\n"),z={fmt:16,swap:!1,unit:"0",pad:"0",incZ:!0,zeroZ:!1},C=()=>n[a];function E(){n[a]=n[a].filter((e=>!e.example))}function $(e,t,o){!function(e){if(e===a)return;a=e;const t=document.querySelector(`input[name=mode][value="${e}"]`);t&&(t.checked=!0),R=null,B={k:1,tx:0,ty:0}}(function(e){return"txt"===y(e)?"ncn2gsi":"gsi2ncn"}(t)),E(),n[a].push({id:++i,name:e,text:t,example:!1}),o||function(e,t){try{if(t.length>4e5)return;let n=JSON.parse(localStorage.getItem("jalon.son")||"[]");n=n.filter((n=>!(n.name===e&&n.text===t))),n.unshift({name:e,text:t,ts:Date.now()}),localStorage.setItem("jalon.son",JSON.stringify(n.slice(0,8)))}catch(e){}}(e,t)}async function T(e){E();for(const t of e){const e=await t.arrayBuffer();let n=new TextDecoder("utf-8").decode(e);n.includes(String.fromCharCode(65533))&&(n=new TextDecoder("windows-1254").decode(e)),$(t.name,n)}ze("files"),B={k:1,tx:0,ty:0},R=null,A()}function M(){const t=e=>document.querySelector(`input[name=${e}]:checked`).value;return{fmt:+t("fmt"),swap:"xy"===t("ax"),unit:e("unit").value,pad:t("pad"),dup:e("dupMode").value,incZ:e("incZ").checked,zeroZ:e("zeroZ").checked,crlf:e("crlf").checked,dec:+e("dec").value,stripZeros:e("stripZeros").checked,ncnTail:e("ncnTail").checked,cols:e("cols").value,devOrd:e("devOrd").value,ang:t("ang")}}function L(e){return getComputedStyle(document.documentElement).getPropertyValue(t[e%t.length]).trim()}window.__addFileFromApp=function(e,t){$(e,t),ze("files"),A()};const I=e=>String(e).replace(/[&<>"]/g,(e=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[e])));let F={out:[],ncn:[],n:0,pts:[]};const D={};function A(){const t=M(),n=u[a],i=C();e("app").dataset.mode=a,e("h1").innerHTML=n.h,e("sub").textContent=d(n.sub),e("pasteIn").placeholder=n.ph,e("outTitle").textContent=d(n.out),e("dlBtn").textContent=d("{0} indir",n.ext),e("extLbl").textContent="."+n.ext+(o&&!s?d(" (.txt olarak kaydedilir)"):"");const r=i.map((e=>g(e.text,t)));Y=r.map((e=>e.type)),r.forEach(((e,t)=>{const n=i[t];e.pts=e.pts.map(((e,t)=>{const a=n.id+":"+t,i=D[a];return i&&i.del?null:{...e,...i||{},_k:a}})).filter(Boolean)})),e("fileList").innerHTML=i.map(((e,t)=>{const n=r[t];return`<li>\n    <span class="dot" style="background:${L(t)}"></span>\n    <div style="min-width:0"><div class="nm" title="${I(e.name)}">${I(e.name)}</div>\n    <div class="meta">${me[n.type]} · ${d("{0} nokta",n.pts.length)}${n.skipped?` · ${d("{0} ölçü satırı atlandı",n.skipped)}`:""}${n.errs.length?` · <span style="color:var(--err)">${d("{0} satır okunamadı",n.errs.length)}</span>`:""}${e.example?`<span class="ex">${d("örnek")}</span>`:""}</div></div>\n    <div class="ibtns"><button class="ib" data-a="up" data-i="${t}" ${0===t?"disabled":""} aria-label="${d("Yukarı taşı")}">▲</button><button class="ib" data-a="dn" data-i="${t}" ${t===i.length-1?"disabled":""} aria-label="${d("Aşağı taşı")}">▼</button><button class="ib" data-a="rm" data-i="${t}" aria-label="${d("Kaldır")}">✕</button></div></li>`})).join("");const l=[];r.forEach(((e,t)=>e.pts.forEach((e=>l.push({...e,fi:t})))));const c={};l.forEach((e=>{e.code=function(e){return(e.c||String(e.n).match(/^\D*/)[0].replace(/[\s._\-\/]+$/,"")).toLocaleUpperCase("tr")||"#"}(e),e.hid=he.has(e.code),c[e.code]=(c[e.code]||0)+1}));const m=l.filter((e=>!e.hid)),h={};m.forEach((e=>h[e.n]=(h[e.n]||0)+1));const p=Object.keys(h).filter((e=>h[e]>1));if(l.forEach((e=>{e.dup=h[e.n]>1,e.skip=!1})),"keep"!==t.dup){const e={};("first"===t.dup?m:[...m].reverse()).forEach((t=>{e[t.n]?t.skip=!0:e[t.n]=1}))}const f=m.filter((e=>!e.skip)),k=l.length-m.length,y={};let x=[];f.forEach((e=>{const t=Math.round(100*e.y)+","+Math.round(100*e.x);y[t]&&y[t]!==e.n?x.push(y[t]+" = "+e.n):y[t]=e.n})),function(t){const n=Object.keys(t).sort(((e,n)=>t[n]-t[e]||e.localeCompare(n)));n.length<2||n.length>30?e("chips").innerHTML="":e("chips").innerHTML=`<span class="lbl">${d("Kod:")}</span>`+n.map((e=>`<button class="chip" type="button" data-code="${I(e)}" aria-pressed="${!he.has(e)}">${"#"===e?d("Sayı"):I(e)}<small>${t[e]}</small></button>`)).join("")+(he.size?`<button class="chip" type="button" data-code="*" aria-pressed="true">${d("Tümü")}</button>`:"")}(c);const v=[];let N;if("ncn2gsi"===a){const e=b(f,t);N=e.lines,e.issues.overflow&&v.push(["err",d("{0} koordinat değeri GSI-{1} hanesine sığmıyor ve kesildi.",e.issues.overflow,t.fmt)+" "+d(8===t.fmt?"GSI-16 seçin.":"Daha düşük hassasiyet seçin.")]),e.issues.longName&&v.push(["warn",d("{0} nokta adı {1} karakterden uzun; son {1} karakteri yazıldı.",e.issues.longName,t.fmt)])}else N=S(f,t),f.some((e=>e.ft))&&v.push(["warn",d("Bazı değerler fit biriminde (birim kodu 1/7). Metreye çevrilmeden yazıldı.")]);F={out:N,ncn:S(f,{dec:4,ncnTail:!1}),n:f.length,pts:f},e("stFiles").textContent=i.length,e("stPts").textContent=f.length,e("stDup").textContent=p.length,i.length||v.unshift(["ok",d(n.empty)]),i.some((e=>e.example))&&v.unshift(["ok",d("ncn2gsi"===a?"Örnek olarak iki deneme dosyası yüklü. Kendi dosyanızı eklediğinizde örnekler kaldırılır.":"Örnek olarak birleştirilmiş GSI dosyası yüklü. Kendi dosyanızı eklediğinizde örnek kaldırılır.")]),p.length&&v.push(["warn",d("{0} nokta adı birden fazla kez geçiyor:",p.length)+` ${p.slice(0,6).map(I).join(", ")}${p.length>6?"…":""}. `+d("Ayarlardan nasıl işleneceğini seçin.")]),x.length&&v.push(["warn",d("{0} nokta başka bir noktayla aynı yerde (1 cm içinde):",x.length)+` ${x.slice(0,4).map(I).join(", ")}${x.length>4?"…":""}`]),k&&v.push(["warn",d("Kod süzgeci açık: {0} nokta gizli, çıktıya yazılmayacak.",k)]),i.forEach(((e,t)=>{const n=r[t].errs;n.length&&v.push(["warn",`${I(e.name)}: `+d("{0} satır okunamadı",n.length)+` (${d("satır")} ${n.slice(0,8).join(", ")}${n.length>8?"…":""}).`])})),e("msgs").innerHTML=v.map((([e,t])=>`<div class="msg ${e}">${t}</div>`)).join(""),e("tbody").innerHTML=l.map(((e,t)=>`<tr data-i="${t}" class="${e.skip||e.hid?"skip":e.dup?"dup":""}${R&&R.n===e.n&&R.fi===e.fi?" sel":""}"><td>${t+1}</td><td>${I(e.n)}</td><td>${e.y.toFixed(3)}</td><td>${e.x.toFixed(3)}</td><td>${null==e.z?"–":e.z.toFixed(3)}</td><td><span class="src"><i style="background:${L(e.fi)}"></i>${I(i[e.fi].name.length>22?"…"+i[e.fi].name.slice(-21):i[e.fi].name)}</span></td><td class="ed"><button data-ed="${t}" aria-label="${I(e.n)} ${d("düzenle")}">✎</button></td></tr>`)).join(""),e("tblInfo").textContent=l.length!==f.length?d("{0} okundu · {1} yazılacak",l.length,f.length):"",e("ptList").innerHTML=f.slice(0,3e3).map((e=>`<option value="${I(e.n)}">`)).join(""),e("out").innerHTML=N.length?("ncn2gsi"===a?N.map((e=>I(e).replace(/(\*?11\d{4}\+)|((?:81|82|83)\.\.0\d)/g,'<span class="wi">$&</span>'))):N.map(I)).join("\n"):`<span class="wi">${d("Henüz nokta yok.")}</span>`,e("legend").innerHTML=i.map(((e,t)=>`<span><i style="background:${L(t)}"></i>${I(e.name)}</span>`)).join(""),U(l)}let B={k:1,tx:0,ty:0},P=null,K=[],R=null,G=!0,Z=[],Y=[],X=()=>{};function U(t){Z=t;const n=e("cv"),a=n.parentElement.getBoundingClientRect(),i=window.devicePixelRatio||1;n.width=a.width*i,n.height=a.height*i;const o=n.getContext("2d");o.setTransform(i,0,0,i,0,0),o.clearRect(0,0,a.width,a.height);const s=t.filter((e=>!e.skip&&!e.hid));if(K=[],!s.length)return e("extent").textContent="",P=null,void(e("tip").hidden=!0);let r=1/0,l=-1/0,d=1/0,c=-1/0;s.forEach((e=>{r=Math.min(r,e.y),l=Math.max(l,e.y),d=Math.min(d,e.x),c=Math.max(c,e.x)}));const u=a.width-60,m=a.height-60,h=Math.max(l-r,.001),p=Math.max(c-d,.001),f=Math.min(u/h,m/p),k=30+(u-h*f)/2,y=30+(m-p*f)/2;P={minY:r,minX:d,s0:f,ox:k,oy:y,H:a.height};const g=f*B.k,x=(e,t)=>[k+(e-r)*f,a.height-(y+(t-d)*f)].map(((e,t)=>e*B.k+(t?B.ty:B.tx))),v=(e,t)=>[r+((e-B.tx)/B.k-k)/f,d+(a.height-(t-B.ty)/B.k-y)/f],b=getComputedStyle(document.documentElement),S=e=>b.getPropertyValue(e).trim(),[N,w]=v(0,0),[z,C]=v(a.width,a.height),E=Math.max(z-N,w-C),$=[.1,.2,.5,1,2,5,10,20,50,100,200,500,1e3,2e3,5e3,1e4].find((e=>E/e<=8))||2e4;o.strokeStyle=S("--grid"),o.lineWidth=1;for(let e=Math.ceil(N/$)*$;e<=z;e+=$){const t=x(e,0)[0];o.beginPath(),o.moveTo(t,0),o.lineTo(t,a.height),o.stroke()}for(let e=Math.ceil(C/$)*$;e<=w;e+=$){const t=x(0,e)[1];o.beginPath(),o.moveTo(0,t),o.lineTo(a.width,t),o.stroke()}const T=G&&(s.length<=150||B.k>=3);if(o.font="700 14px "+S("--f-mono"),o.lineJoin="round",s.forEach((e=>{const[t,n]=x(e.y,e.x);K.push({p:e,x:t,y:n}),t<-20||n<-20||t>a.width+20||n>a.height+20||(o.fillStyle=L(e.fi),o.beginPath(),o.arc(t,n,B.k>4?6:5,0,2*Math.PI),o.fill(),o.lineWidth=1.5,o.strokeStyle=S("--bg"),o.stroke(),T&&(o.lineWidth=4,o.strokeStyle=S("--bg"),o.strokeText(e.n,t+8,n-7),o.fillStyle=S("--ink"),o.fillText(e.n,t+8,n-7)))})),R){const t=K.find((e=>e.p.n===R.n&&e.p.fi===R.fi));t&&t.x>=0&&t.y>=0&&t.x<=a.width&&t.y<=a.height?(o.strokeStyle=S("--ink"),o.lineWidth=2,o.beginPath(),o.arc(t.x,t.y,8,0,2*Math.PI),o.stroke(),function(t){const n=e("tip"),a=t.p;n.innerHTML=`<b>${I(a.n)}</b><span>Y ${a.y.toFixed(3)}</span><span>X ${a.x.toFixed(3)}</span><span>Z ${null==a.z?"–":a.z.toFixed(3)}</span>`,n.hidden=!1;const i=e("plan").getBoundingClientRect(),o=n.offsetWidth,s=n.offsetHeight;let r=t.x+12,l=t.y-s-10;r+o>i.width-4&&(r=t.x-o-12),l<4&&(l=t.y+12),n.style.left=Math.max(4,r)+"px",n.style.top=l+"px"}(t)):e("tip").hidden=!0}else e("tip").hidden=!0;o.fillStyle=S("--muted"),o.font="600 11px "+S("--f-mono"),o.beginPath(),o.moveTo(18,10),o.lineTo(13,22),o.lineTo(23,22),o.closePath(),o.fill(),o.fillText("N",14,35);const M=$,F=M*g;if(F>20&&F<a.width/2){const e=12,t=a.height-12;o.strokeStyle=S("--ink"),o.lineWidth=2,o.beginPath(),o.moveTo(e,t-4),o.lineTo(e,t),o.lineTo(e+F,t),o.lineTo(e+F,t-4),o.stroke(),o.fillStyle=S("--ink"),o.fillText((M<1?M.toFixed(1):M)+" m",e+F+6,t+1)}e("extent").textContent=`${h.toFixed(1)} × ${p.toFixed(1)} m${1!==B.k?" · "+B.k.toFixed(1)+"×":""}`}function j(e,t,n){const a=Math.min(400,Math.max(.5,B.k*e));e=a/B.k,B.tx=t-(t-B.tx)*e,B.ty=n-(n-B.ty)*e,B.k=a,U(Z)}function V(){B={k:1,tx:0,ty:0},U(Z)}function H(e){const t=M().crlf?"\r\n":"\n";return e.join(t)+t}function W(){return(e("outName").value.trim()||"BIRLESIK").replace(/[\\/:*?"<>|]/g,"_")}function O(t){e("toast").textContent=t,clearTimeout(O.t),O.t=setTimeout((()=>e("toast").textContent=""),4e3)}async function _(e,t,n){if(!F.n)return void O(d("Kaydedilecek nokta yok."));const a=W()+(n||"")+"."+e;if(s)s.saveFile(a,t);else if(o)try{await o.save({filename:a+".txt",data:t}),O(d("{0}.txt kaydedildi. Uzantıyı .{1} olarak değiştirin.",a,e))}catch(e){e&&"declined"===e.code?O(d("Kaydetme iptal edildi.")):e&&"rate_limited"===e.code?O(d("Açık bir kaydetme penceresi var, onu tamamlayın.")):O(d("Bu görünümde dosya kaydedilemiyor; Kopyala düğmesini kullanın."))}else try{const e=document.createElement("a");e.href=URL.createObjectURL(new Blob([t],{type:"text/plain"})),e.download=a,document.body.appendChild(e),e.click(),setTimeout((()=>{URL.revokeObjectURL(e.href),e.remove()}),500),O(d("{0} indirildi.",a))}catch(e){O(d("İndirilemedi; Kopyala düğmesini kullanın."))}}!function(){const t=e("cv"),n=new Map;let a=!1,i=null;const o=e=>{const n=t.getBoundingClientRect();return[e.clientX-n.left,e.clientY-n.top]};t.addEventListener("pointerdown",(e=>{if(t.setPointerCapture(e.pointerId),n.set(e.pointerId,o(e)),a=!1,2===n.size){const[e,t]=[...n.values()];i={d:Math.hypot(e[0]-t[0],e[1]-t[1])}}})),t.addEventListener("pointermove",(e=>{if(!n.has(e.pointerId))return;const t=n.get(e.pointerId),s=o(e);if(n.set(e.pointerId,s),2===n.size&&i){const[e,t]=[...n.values()],o=Math.hypot(e[0]-t[0],e[1]-t[1]);return i.d>0&&j(o/i.d,(e[0]+t[0])/2,(e[1]+t[1])/2),i.d=o,void(a=!0)}const r=s[0]-t[0],l=s[1]-t[1];Math.abs(r)+Math.abs(l)>.5&&(a=!0,B.tx+=r,B.ty+=l,U(Z))}));const s=e=>{const t=n.has(e.pointerId);if(n.delete(e.pointerId),n.size<2&&(i=null),t&&!a&&"pointerup"===e.type){const[t,n]=o(e);let a=null,i=18;K.forEach((e=>{const o=Math.hypot(e.x-t,e.y-n);o<i&&(i=o,a=e)})),R=a?{n:a.p.n,fi:a.p.fi}:null,A()}};t.addEventListener("pointerup",s),t.addEventListener("pointercancel",s),t.addEventListener("wheel",(e=>{e.preventDefault();const[t,n]=o(e);j(Math.exp(.0015*-e.deltaY),t,n)}),{passive:!1}),t.addEventListener("dblclick",(e=>{const[t,n]=o(e);j(2,t,n)}));const r=()=>{const e=t.getBoundingClientRect();return[e.width/2,e.height/2]};e("zIn").onclick=()=>j(1.6,...r()),e("zOut").onclick=()=>j(.625,...r()),e("zFit").onclick=V,e("zLbl").onclick=()=>{G=!G,e("zLbl").setAttribute("aria-pressed",G),U(Z)},e("tbody").addEventListener("click",(t=>{const n=t.target.closest("button[data-ed]");if(n)return void function(t){t&&(Ce=t,e("edN").value=t.n,e("edY").value=t.y.toFixed(3),e("edX").value=t.x.toFixed(3),e("edZ").value=null==t.z?"":t.z.toFixed(3),e("editSheet").hidden=!1,e("editBg").hidden=!1)}(Z[+n.dataset.ed]);const a=t.target.closest("tr");if(!a)return;const i=Z[+a.dataset.i];!i||i.skip||i.hid||X(i)})),X=function(n){if(R={n:n.n,fi:n.fi},P){const e=t.getBoundingClientRect();B.k<4&&(B.k=4);const a=P.ox+(n.y-P.minY)*P.s0,i=P.H-(P.oy+(n.x-P.minX)*P.s0);B.tx=e.width/2-a*B.k,B.ty=e.height/2-i*B.k}"map"!==document.body.dataset.tab&&(document.body.dataset.tab="map",document.querySelectorAll("#tabnav button").forEach((e=>e.setAttribute("aria-selected","map"===e.dataset.tab)))),A(),e("plan").scrollIntoView({behavior:"smooth",block:"nearest"})}}(),window.__toast=e=>O(function(e){if("tr"===r)return e;if(l[e])return l[e];let t;return(t=/^(.*) kaydedildi\.$/.exec(e))?t[1]+" saved.":(t=/^Dosya yazılamadı: (.*)$/.exec(e))?"Could not write the file: "+t[1]:(t=/^Dosya okunamadı: (.*)$/.exec(e))?"Could not read the file: "+t[1]:e}(e));const q=e("drop"),J=e("fileIn"),Q=()=>{s&&s.pickFiles?s.pickFiles():J.click()};q.addEventListener("click",Q),q.addEventListener("keydown",(e=>{"Enter"!==e.key&&" "!==e.key||(e.preventDefault(),Q())})),J.addEventListener("change",(()=>{T([...J.files]),J.value=""})),["dragenter","dragover"].forEach((e=>q.addEventListener(e,(e=>{e.preventDefault(),q.classList.add("over")})))),["dragleave","drop"].forEach((e=>q.addEventListener(e,(e=>{e.preventDefault(),q.classList.remove("over")})))),q.addEventListener("drop",(e=>{e.dataTransfer.files.length&&T([...e.dataTransfer.files])})),document.addEventListener("dragover",(e=>e.preventDefault())),document.addEventListener("drop",(e=>{e.preventDefault(),e.dataTransfer.files.length&&!q.contains(e.target)&&T([...e.dataTransfer.files])})),e("pasteAdd").addEventListener("click",(()=>{const t=e("pasteIn").value;t.trim()&&($(c("Yapıştırılan")+" "+(C().length+1),t,!0),e("pasteIn").value="",A())})),e("fileList").addEventListener("click",(e=>{const t=e.target.closest("button");if(!t)return;const n=+t.dataset.i,a=C();"rm"===t.dataset.a&&a.splice(n,1),"up"===t.dataset.a&&n>0&&([a[n-1],a[n]]=[a[n],a[n-1]]),"dn"===t.dataset.a&&n<a.length-1&&([a[n+1],a[n]]=[a[n],a[n+1]]),A()})),document.querySelectorAll("input[name=mode]").forEach((e=>e.addEventListener("change",(()=>{a=e.value,R=null,B={k:1,tx:0,ty:0},A()})))),document.querySelectorAll("input,select").forEach((e=>{["fileIn","outName","findIn","cA","cB","sS","sB","pasteIn"].includes(e.id)||"mode"===e.name||e.addEventListener("change",(()=>A()))})),e("copyBtn").addEventListener("click",(()=>{const t=H(F.out);if(s&&s.copy)return s.copy(t),void O(d("{0} satır kopyalandı.",F.out.length));const n=()=>{const t=document.createRange();t.selectNodeContents(e("out"));const n=getSelection();n.removeAllRanges(),n.addRange(t),O(d("Metin seçildi, Ctrl+C ile kopyalayın."))};try{navigator.clipboard.writeText(t).then((()=>O(d("{0} satır kopyalandı.",F.out.length))),n)}catch(e){n()}})),e("dlBtn").addEventListener("click",(()=>_(u[a].ext,H(F.out)))),e("ncnBtn").addEventListener("click",(()=>_("NCN",H(F.ncn))));const ee=(e,t)=>null!=e&&isFinite(e)?e.toFixed(t):"",te=()=>"tr"===r?";":",",ne=(e,t)=>{const n=ee(e,t);return"tr"===r?n.replace(".",","):n},ae=e=>(e=String(e??""),/[;,"\n]/.test(e)?'"'+e.replace(/"/g,'""')+'"':e);function ie(e,t){return[e.map(ae).join(te()),...t.map((e=>e.map(ae).join(te())))]}function oe(e,t){const n=e=>(e??0).toFixed(3),a=e=>String(e||"").replace(/[,\r\n]/g," ").trim();return e.map((e=>("penzd"===t?[a(e.n),n(e.y),n(e.x),n(e.z),a(e.c)]:"pcenz"===t?[a(e.n),a(e.c),n(e.y),n(e.x),n(e.z)]:[a(e.n),n(e.x),n(e.y),n(e.z),a(e.c)]).join(",")))}const se=(()=>{const e=new Uint32Array(256);for(let t=0;t<256;t++){let n=t;for(let e=0;e<8;e++)n=1&n?3988292384^n>>>1:n>>>1;e[t]=n>>>0}return e})();function re(e,t,n){const a=e=>String(e).replace(/[&<>"]/g,(e=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[e]))),i=e=>String.fromCharCode(65+e),o=(e,t,n)=>"number"==typeof n?isFinite(n)?`<c r="${i(t)}${e}" s="2"><v>${+n.toFixed(6)}</v></c>`:"":null==n?"":`<c r="${i(t)}${e}" t="inlineStr"${1===e?' s="1"':""}><is><t>${a(n)}</t></is></c>`;let s=`<row r="1">${t.map(((e,t)=>o(1,t,String(e)))).join("")}</row>`;n.forEach(((e,t)=>{const n=t+2;s+=`<row r="${n}">${e.map(((e,t)=>o(n,t,e))).join("")}</row>`}));const r=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="16" customWidth="1"/><col min="2" max="${Math.max(2,t.length)}" width="16" customWidth="1"/></cols><sheetData>${s}</sheetData></worksheet>`;return function(e){const t=new TextEncoder,n=[],a=[];let i=0;e.forEach((([e,o])=>{const s=t.encode(e),r=t.encode(o),l=function(e){let t=4294967295;for(let n=0;n<e.length;n++)t=se[255&(t^e[n])]^t>>>8;return(4294967295^t)>>>0}(r),d=new DataView(new ArrayBuffer(30));d.setUint32(0,67324752,!0),d.setUint16(4,20,!0),d.setUint16(6,2048,!0),d.setUint32(14,l,!0),d.setUint32(18,r.length,!0),d.setUint32(22,r.length,!0),d.setUint16(26,s.length,!0),n.push(new Uint8Array(d.buffer),s,r);const c=new DataView(new ArrayBuffer(46));c.setUint32(0,33639248,!0),c.setUint16(4,20,!0),c.setUint16(6,20,!0),c.setUint16(8,2048,!0),c.setUint32(16,l,!0),c.setUint32(20,r.length,!0),c.setUint32(24,r.length,!0),c.setUint16(28,s.length,!0),c.setUint32(42,i,!0),a.push(new Uint8Array(c.buffer),s),i+=30+s.length+r.length}));const o=a.reduce(((e,t)=>e+t.length),0),s=new DataView(new ArrayBuffer(22));s.setUint32(0,101010256,!0),s.setUint16(8,e.length,!0),s.setUint16(10,e.length,!0),s.setUint32(12,o,!0),s.setUint32(16,i,!0);const r=[...n,...a,new Uint8Array(s.buffer)],l=new Uint8Array(r.reduce(((e,t)=>e+t.length),0));let d=0;return r.forEach((e=>{l.set(e,d),d+=e.length})),l}([["[Content_Types].xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],["_rels/.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],["xl/workbook.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${a(String(e).slice(0,31))}" sheetId="1" r:id="rId1"/></sheets></workbook>`],["xl/_rels/workbook.xml.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],["xl/worksheets/sheet1.xml",r],["xl/styles.xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="0.000"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf/><xf fontId="1" applyFont="1"/><xf numFmtId="164" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>']])}async function le(e,t,n,a){if(!F.n)return void O(d("Kaydedilecek nokta yok."));const i=W()+(a||"")+"."+e;if(s&&s.saveFileBase64){let e="";for(let n=0;n<t.length;n+=32768)e+=String.fromCharCode.apply(null,t.subarray(n,n+32768));s.saveFileBase64(i,btoa(e))}else if(s)O(d("Excel çıktısı için uygulamayı güncelleyin."));else try{const e=document.createElement("a");e.href=URL.createObjectURL(new Blob([t],{type:n})),e.download=i,document.body.appendChild(e),e.click(),setTimeout((()=>{URL.revokeObjectURL(e.href),e.remove()}),500),O(d("{0} indirildi.",i))}catch(e){O(d("İndirilemedi."))}}let de;document.querySelector(".fmtbtns").addEventListener("click",(t=>{const n=t.target.closest("button[data-fmt]");if(!n)return;const a=F.pts||[],i=n.dataset.fmt;return"xlsx"===i?le("xlsx",function(e){return re(d("Noktalar"),[d("Nokta No"),d("Y (Sağa)"),d("X (Yukarı)"),d("Z (Kot)")],e.map((e=>[String(e.n),e.y,e.x,e.z])))}(a),"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"):"csv"===i?_("csv","\ufeff"+function(e){return ie([d("Nokta No"),d("Y (Sağa)"),d("X (Yukarı)"),d("Z (Kot)")],e.map((e=>[e.n,ne(e.y,3),ne(e.x,3),ne(e.z,3)])))}(a).join("\r\n")+"\r\n"):"xyz"===i?_("xyz",H(function(e){return e.map((e=>[ee(e.y,3),ee(e.x,3),ee(null==e.z?0:e.z,3)].join(" ")))}(a))):"dxf"===i?_("dxf",function(e){let t=1/0,n=-1/0,a=1/0,i=-1/0;e.forEach((e=>{t=Math.min(t,e.y),n=Math.max(n,e.y),a=Math.min(a,e.x),i=Math.max(i,e.x)}));const o=Math.max(n-t,i-a,1),s=Math.min(2,Math.max(.15,+(o/120).toFixed(2))),r=[],l=(e,t)=>{r.push(String(e)),r.push(String(t))};return l(0,"SECTION"),l(2,"ENTITIES"),e.forEach((e=>{const t=null==e.z?0:e.z;l(0,"POINT"),l(8,"NOKTA"),l(10,ee(e.y,4)),l(20,ee(e.x,4)),l(30,ee(t,4)),l(0,"TEXT"),l(8,"NOKTA_ADI"),l(10,ee(e.y+.4*s,4)),l(20,ee(e.x+.4*s,4)),l(30,ee(t,4)),l(40,s),l(1,String(e.n).replace(/[\r\n]/g," "))})),l(0,"ENDSEC"),l(0,"EOF"),r}(a).join("\r\n")+"\r\n"):"kml"===i?_("kml",function(e,t){const n=e=>String(e).replace(/[&<>"]/g,(e=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[e]))),a=e.map((e=>{const[a,i]=ue(e.y,e.x,t);return`<Placemark><name>${n(e.n)}</name><description>Y ${e.y.toFixed(3)} · X ${e.x.toFixed(3)}${null==e.z?"":" · Z "+e.z.toFixed(3)}</description><Point><coordinates>${i.toFixed(8)},${a.toFixed(8)},${null==e.z?0:e.z.toFixed(3)}</coordinates></Point></Placemark>`})).join("\n");return`<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${n(W())}</name>\n${a}\n</Document></kml>\n`}(a,+e("dom").value)):"dev"===i?_("csv",H(oe(a,M().devOrd)),"_cihaz"):void 0}));let ce=0;window.addEventListener("resize",(()=>{clearTimeout(de),de=setTimeout((()=>{const t=e("plan").clientWidth;t!==ce&&(ce=t,B={k:1,tx:0,ty:0}),A()}),120)}));try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",(()=>A()))}catch(e){}function ue(e,t,n){const a=6378137,i=1/298.257222101,o=i*(2-i),s=o/(1-o),r=t/1/6367449.145908449,l=(1-Math.sqrt(1-o))/(1+Math.sqrt(1-o)),d=r+(3*l/2-27*l**3/32)*Math.sin(2*r)+(21*l**2/16-55*l**4/32)*Math.sin(4*r)+151*l**3/96*Math.sin(6*r)+1097*l**4/512*Math.sin(8*r),c=Math.sin(d),u=Math.cos(d),m=Math.tan(d),h=s*u*u,p=m*m,f=a/Math.sqrt(1-o*c*c),k=(e-5e5)/(1*f),y=d-f*m/(a*(1-o)/Math.pow(1-o*c*c,1.5))*(k*k/2-(5+3*p+10*h-4*h*h-9*s)*k**4/24+(61+90*p+298*h+45*p*p-252*s-3*h*h)*k**6/720),g=n*Math.PI/180+(k-(1+2*p+h)*k**3/6+(5-2*h+28*p-3*h*h+8*s+24*p*p)*k**5/120)/u;return[180*y/Math.PI,180*g/Math.PI]}new MutationObserver((()=>A())).observe(document.documentElement,{attributes:!0,attributeFilter:["data-theme"]}),window.__tmToGeo=ue;const me={gsi:"GSI",sdr:"SDR",txt:"NCN",csv:"CSV"},he=new Set;function pe(){const t=e("findIn").value.trim().toLocaleLowerCase("tr");if(!t)return;const n=Z.filter((e=>!e.skip)),a=e=>String(e.n).toLocaleLowerCase("tr"),i=n.find((e=>a(e)===t))||n.find((e=>a(e).startsWith(t)))||n.find((e=>a(e).includes(t)));i?i.hid?O(d("{0} kod süzgecinde gizli.",i.n)):(e("findIn").blur(),X(i)):O(d('"{0}" bulunamadı.',e("findIn").value.trim()))}e("chips").addEventListener("click",(e=>{const t=e.target.closest("button[data-code]");if(!t)return;const n=t.dataset.code;"*"===n?he.clear():he.has(n)?he.delete(n):he.add(n),R=null,A()})),e("findBtn").addEventListener("click",pe),e("findIn").addEventListener("keydown",(e=>{"Enter"===e.key&&(e.preventDefault(),pe())})),e("findIn").addEventListener("change",pe);const fe=200/Math.PI;function ke(e,t){return(Math.atan2(t.y-e.y,t.x-e.x)*fe%400+400)%400}function ye(e){if("g"===M().ang)return e.toFixed(4)+"ᵍ";let t=.9*e,n=Math.floor(t),a=60*(t-n),i=Math.floor(a),o=Math.round(600*(a-i))/10;return o>=60&&(o-=60,i++),i>=60&&(i-=60,n++),n>=360&&(n-=360),`${n}°${String(i).padStart(2,"0")}'${o.toFixed(1).padStart(4,"0")}"`}const ge=e=>"g"===M().ang?+e.toFixed(4):+(.9*e).toFixed(6);function xe(e){return(e=String(e||"").trim().toLocaleLowerCase("tr"))&&(F.pts||[]).find((t=>String(t.n).toLocaleLowerCase("tr")===e))||null}let ve=[];const be=e=>e.map((([e,t,n])=>`<dt>${I(e)}</dt><dd${n?' class="big"':""}>${I(t)}</dd>`)).join("");function Se(){const t=xe(e("cA").value),n=xe(e("cB").value),a=[];if(t&&n){const e=n.y-t.y,i=n.x-t.x,o=Math.hypot(e,i);if(a.push([d("Yatay mesafe"),o.toFixed(3)+" m",1]),o>0&&(a.push([d("Semt 1 → 2"),ye(ke(t,n))]),a.push([d("Semt 2 → 1"),ye(ke(n,t))])),a.push(["ΔY",e.toFixed(3)+" m"]),a.push(["ΔX",i.toFixed(3)+" m"]),null!=t.z&&null!=n.z){const e=n.z-t.z;a.push(["ΔZ",e.toFixed(3)+" m"]),a.push([d("Eğik mesafe"),Math.hypot(o,e).toFixed(3)+" m"]),o>0&&a.push([d("Eğim"),(e/o*100).toFixed(2)+" %"])}}else e("cA").value.trim()&&e("cB").value.trim()&&a.push([d("Nokta bulunamadı"),t?e("cB").value.trim():e("cA").value.trim()]);e("cRes").innerHTML=be(a);const i=xe(e("sS").value),o=xe(e("sB").value),s=[];if(ve=[],i&&o){const e=ke(i,o),t=Math.hypot(o.y-i.y,o.x-i.x);t<1e-6?s.push([d("Duruş ve bakı aynı yerde"),"—"]):(s.push([d("Bakı semti"),ye(e)]),s.push([d("Bakı mesafesi"),t.toFixed(3)+" m"]),F.pts.forEach((t=>{if(t===i)return;const n=Math.hypot(t.y-i.y,t.x-i.x),a=n<1e-9?e:ke(i,t);ve.push({n:t.n,b:((a-e)%400+400)%400,d:n,tP:a,dz:null!=t.z&&null!=i.z?t.z-i.z:null})})),s.push([d("Nokta sayısı"),String(ve.length)]))}else e("sS").value.trim()&&e("sB").value.trim()&&s.push([d("Nokta bulunamadı"),i?e("sB").value.trim():e("sS").value.trim()]);e("sRes").innerHTML=be(s);const r="g"===M().ang?"ᵍ":"°";e("stTbl").tHead.innerHTML=`<tr><th>${d("Nokta")}</th><th>${d("Açı")} (${r})</th><th>${d("Mesafe (m)")}</th><th>${d("Semt")} (${r})</th><th>ΔZ</th></tr>`,e("stBody").innerHTML=ve.slice(0,2e3).map((e=>`<tr><td>${I(e.n)}</td><td>${ye(e.b)}</td><td>${e.d.toFixed(3)}</td><td>${ye(e.tP)}</td><td>${null==e.dz?"–":e.dz.toFixed(3)}</td></tr>`)).join(""),e("stWrap").hidden=e("stBtns").hidden=!ve.length}function Ne(){const e=d("g"===M().ang?"grad":"derece");return[d("Nokta"),d("Açı")+" ("+e+")",d("Yatay mesafe")+" (m)",d("Semt")+" ("+e+")","ΔZ (m)"]}function we(){const e="g"===M().ang,t=t=>e?ne(t,4):ye(t);return ie(Ne(),ve.map((e=>[e.n,t(e.b),ne(e.d,3),t(e.tP),null==e.dz?"":ne(e.dz,3)])))}function ze(t){document.body.dataset.tab=t,document.querySelectorAll("#tabnav button").forEach((e=>e.setAttribute("aria-selected",e.dataset.tab===t))),"set"===t&&(e("setBox").open=!0),window.scrollTo(0,0),"map"===t&&requestAnimationFrame((()=>{B={k:1,tx:0,ty:0},A()}))}["cA","cB","sS","sB"].forEach((t=>e(t).addEventListener("input",Se))),e("stXlsx").addEventListener("click",(()=>{ve.length&&le("xlsx",re(d("Aplikasyon"),Ne(),ve.map((e=>[String(e.n),ge(e.b),e.d,ge(e.tP),e.dz]))),"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","_"+d("aplikasyon"))})),e("stCsv").addEventListener("click",(()=>{ve.length&&_("csv","\ufeff"+we().join("\r\n")+"\r\n","_"+d("aplikasyon"))})),e("stShare").hidden=!(s&&s.shareFile),e("stShare").addEventListener("click",(()=>{ve.length&&s.shareFile(W()+"_"+d("aplikasyon")+".csv","\ufeff"+we().join("\r\n")+"\r\n")})),document.body.dataset.tab="files",e("tabnav").addEventListener("click",(e=>{const t=e.target.closest("button[data-tab]");t&&ze(t.dataset.tab)})),e("exBtn").addEventListener("click",(()=>{n[a]=n[a].filter((e=>e.example)),n[a].length||("ncn2gsi"===a?n.ncn2gsi.push({id:++i,name:"ornek-aplikasyon.NCN",text:N,example:!0},{id:++i,name:"ornek-bina.NCN",text:w,example:!0}):n.gsi2ncn.push({id:++i,name:"ornek-birlesik.GSI",text:b(f(N+"\n"+w).pts,z).lines.join("\n"),example:!0})),A()})),e("modeSwap").addEventListener("click",(()=>{const e="ncn2gsi"===a?"gsi2ncn":"ncn2gsi";n[e]=n[a],n[a]=[],a=e;const t=document.querySelector(`input[name=mode][value="${e}"]`);t&&(t.checked=!0),R=null,B={k:1,tx:0,ty:0},A()})),e("recentList").addEventListener("click",(e=>{const t=e.target.closest("li[data-r]");if(!t)return;let n=[];try{n=JSON.parse(localStorage.getItem("jalon.son")||"[]")}catch(e){}const a=n[+t.dataset.r];a&&($(a.name,a.text),A())}));let Ce=null;const Ee=e=>(e=String(e).trim().replace(/\s/g,""),/,/.test(e)&&!/\./.test(e)&&(e=e.replace(",",".")),""===e?NaN:Number(e));function $e(){e("editSheet").hidden=!0,e("editBg").hidden=!0,Ce=null}e("edCancel").onclick=$e,e("editBg").onclick=$e,e("edDel").onclick=()=>{Ce&&(D[Ce._k]={del:!0},$e(),A(),O(d("Nokta silindi.")))},e("edSave").onclick=()=>{if(!Ce)return;const t=Ee(e("edY").value),n=Ee(e("edX").value),a=Ee(e("edZ").value),i=e("edN").value.trim().replace(/\s+/g,"_");i&&isFinite(t)&&isFinite(n)?(D[Ce._k]={n:i,y:t,x:n,z:isFinite(a)?a:null},$e(),A(),O(d("Nokta güncellendi."))):O(d("Ad, Y ve X dolu olmalı."))};const Te=!(!s||!s.shareFile);e("shareBtn").hidden=!Te,e("shareBtn").addEventListener("click",(()=>{F.n?s.shareFile(W()+"."+u[a].ext,H(F.out)):O(d("Paylaşılacak nokta yok."))}));const Me=A;A=function(){Me(),function(){const t=M();e("setSummary").textContent="ncn2gsi"===a?`GSI-${t.fmt} · ${{0:"1 mm",6:d("0,1 mm"),8:d("0,01 mm")}[t.unit]} · ${t.swap?"81=X":"81=Y"}`:`${d("{0} hane",t.dec)} · ${t.swap?"81=X":"81=Y"}`,e("abCount").textContent=F.n,e("dupWrap").hidden="0"===e("stDup").textContent,e("abDl").textContent=d("{0} indir",u[a].ext),e("abDl").disabled=e("abCopy").disabled=e("dlBtn").disabled=e("copyBtn").disabled=!F.n;const n=C(),i=n.some((e=>!e.example));e("modePill").hidden=!n.length;const o=[...new Set(Y.map((e=>me[e])))].join(" + ")||"—";e("modeTxt").innerHTML=`<b>${I(o)} → ${"ncn2gsi"===a?"GSI":"NCN"}</b> (${"ncn2gsi"===a?"Leica":"Netcad"})`,e("dropMore").hidden=i,Te&&(e("abCopy").textContent=d("Paylaş")),e("dropT").textContent=d("Dosya seç"),e("dropS").textContent=d("NCN, GSI, SDR, TXT, CSV · türü kendisi anlar · birden çok dosya"),e("fileIn").accept=".ncn,.NCN,.gsi,.GSI,.sdr,.SDR,.txt,.TXT,.csv,.CSV,.xyz,.dat,.DAT",Se(),function(){let t=[];try{t=JSON.parse(localStorage.getItem("jalon.son")||"[]")}catch(e){}const n=!C().length&&t.length;e("recentBox").hidden=!n,n&&(e("recentList").innerHTML=t.map(((e,t)=>`<li data-r="${t}"><span class="nm">${I(e.name)}</span><small>${new Date(e.ts).toLocaleDateString("tr"===r?"tr-TR":"en-GB")}</small></li>`)).join(""))}()}()},e("abDl").addEventListener("click",(()=>e("dlBtn").click())),e("abCopy").addEventListener("click",(()=>{Te?e("shareBtn").click():e("copyBtn").click()}));const Le=()=>{e("about").hidden=!0,e("aboutBg").hidden=!0,e("aboutBtn").focus()};e("aboutBtn").addEventListener("click",(()=>{e("about").hidden=!1,e("aboutBg").hidden=!1,e("aboutClose").focus()})),e("aboutClose").addEventListener("click",Le),e("aboutBg").addEventListener("click",Le),document.addEventListener("keydown",(t=>{"Escape"!==t.key||e("about").hidden||Le()})),function(){const t=e("splash"),n=matchMedia("(prefers-reduced-motion: reduce)").matches,a=()=>{t.classList.contains("out")||(t.classList.add("out"),setTimeout((()=>t.remove()),n?0:450))};t.addEventListener("click",a),setTimeout(a,s?1500:900)}(),function(){const e="#ffc20e",t="#e0a800",n="#1d1d1b",a="#2a2a27",i="#2c5d82";function o(e,t,n,a){!function(e,t,n,a){e.push({p:t,c:n,ctr:a})}(e,t,n,a)}function s(e,t,n,a,i,s,r,l,d){const c=[[t+(d=d??.18*Math.min(n-t,r-s)),s],[n-d,s],[n,s+d],[n,r-d],[n-d,r],[t+d,r],[t,r-d],[t,s+d]],u=c.map((e=>[e[0],a,e[1]])),m=c.map((e=>[e[0],i,e[1]])),h=[(t+n)/2,(a+i)/2,(s+r)/2];for(let t=0;t<8;t++){const n=(t+1)%8;o(e,[u[t],u[n],m[n],m[t]],l,h)}o(e,u.slice().reverse(),l,h),o(e,m.slice(),l,h)}function r(e,t,n,a,i,s,r,l){const d=[[t,a,s],[n,a,s],[n,i,s],[t,i,s],[t,a,r],[n,a,r],[n,i,r],[t,i,r]],c=[(t+n)/2,(a+i)/2,(s+r)/2];[[0,3,2,1],[4,5,6,7],[0,1,5,4],[3,7,6,2],[0,4,7,3],[1,2,6,5]].forEach((t=>o(e,t.map((e=>d[e])),l,c)))}function l(e,t,n,a,i,s,r,l,d,c,u){c=c||20,u=u??s;const m=[],h=[];for(let e=0;e<c;e++){const o=e/c*Math.PI*2,l=Math.cos(o),d=Math.sin(o);"y"===t?(m.push([n+s*l,a-r/2,i+s*d]),h.push([n+u*l,a+r/2,i+u*d])):"z"===t?(m.push([n+s*l,a+s*d,i-r/2]),h.push([n+u*l,a+u*d,i+r/2])):(m.push([n-r/2,a+s*l,i+s*d]),h.push([n+r/2,a+u*l,i+u*d]))}const p=[n,a,i];for(let t=0;t<c;t++){const n=(t+1)%c;o(e,[m[t],m[n],h[n],h[t]],l,p)}o(e,m.slice(),d||l,p),o(e,h.slice(),d||l,p)}function d(e){l(e,"y",0,.03,0,.72,.06,a,null,24);for(let t=0;t<3;t++){const a=2*t*Math.PI/3+Math.PI/6;l(e,"y",.5*Math.cos(a),.14,.5*Math.sin(a),.09,.16,n,null,10,.11)}l(e,"y",0,.27,0,.6,.1,n,null,24,.55)}function c(e,t,a,i,o,s){const l=a;r(e,-i,i,o,s,Math.min(t,t+.05*l),Math.max(t,t+.05*l),n);const d=t+.05*l,c=d+.025*l;r(e,.78*-i,.25*i,o+.3*(s-o),s-.12*(s-o),Math.min(d,c),Math.max(d,c),"#8fc1b0");for(let t=0;t<3;t++)for(let n=0;n<2;n++){const a=.38*i+n*i*.26,l=o+(s-o)*(.22+.24*t);r(e,a,a+.18*i,l,l+.15*(s-o),Math.min(d,c),Math.max(d,c),"#3a3a36")}}function u(e,t,o,s){l(e,"z",0,t,0,s,o,n,i,22),l(e,"z",0,t,o/2+.05,1.12*s,.1,a,i,22),l(e,"z",0,t,-o/2-.08,.55*s,.16,a,"#111",16),r(e,-.05,.05,t+s,t+s+.1,.3*-o,.25*o,n),r(e,-.035,.035,t+s+.1,t+s+.14,.15*o,.24*o,"#d8402f")}const m={a(){const t=[];return d(t),s(t,-.62,.62,.32,.62,-.46,.46,e,.16),c(t,.46,1,.42,.36,.6),s(t,-.62,-.34,.62,1.48,-.31,.31,e,.07),s(t,.34,.62,.62,1.48,-.31,.31,e,.07),l(t,"x",-.64,1.07,0,.13,.05,n,null,14),l(t,"x",.64,1.07,0,.13,.05,n,null,14),l(t,"x",.66,.8,.12,.06,.1,n,null,10),u(t,1.07,.84,.19),r(t,-.55,-.44,1.48,1.66,-.06,.06,n),r(t,.44,.55,1.48,1.66,-.06,.06,n),s(t,-.58,.58,1.62,1.72,-.09,.09,n,.03),{F:t,h:1.78}},b(){const a=[];return d(a),s(a,-.56,.56,.32,.46,-.43,.43,n,.14),s(a,-.62,.62,.46,.68,-.47,.47,e,.16),c(a,.47,1,.4,.49,.66),c(a,-.47,-1,.4,.49,.66),s(a,-.62,-.36,.68,1.74,-.33,.33,e,.08),s(a,.36,.62,.68,1.74,-.33,.33,e,.08),r(a,-.645,-.62,.86,1.52,-.24,.24,n),r(a,.62,.645,.86,1.52,-.24,.24,n),l(a,"x",-.67,1.28,0,.12,.05,t,null,14),l(a,"x",.67,1.28,0,.12,.05,t,null,14),l(a,"x",.68,.95,.15,.06,.1,n,null,10),u(a,1.28,.96,.22),{F:a,h:1.8}}},h=[];document.querySelectorAll("canvas.ts3d").forEach((e=>{const t=m[e.dataset.model](),n=+e.dataset.size||40,a=Math.min(3,window.devicePixelRatio||1);e.width=e.height=n*a,e.style.width=e.style.height=n+"px",t.F.forEach((e=>{return e.rgb=(t=e.c,[1,3,5].map((e=>parseInt(t.slice(e,e+2),16))));var t})),h.push({cv:e,ctx:e.getContext("2d"),m:t,size:n,dpr:a,phase:+(e.dataset.phase||0)})}));const p=e=>{const t=Math.hypot(...e)||1;return e.map((e=>e/t))},f=p([-.45,.75,.6]),k=p([f[0],f[1],f[2]+1]),y=matchMedia("(prefers-reduced-motion: reduce)").matches;function g(e){h.forEach((t=>{t.cv.isConnected&&function(e,t){const{ctx:n,m:a,size:i,dpr:o}=e,s=i*o,r=Math.cos(t),l=Math.sin(t),d=Math.cos(-.3),c=Math.sin(-.3),u=e=>{const t=e[0],n=e[1]-a.h/2,i=e[2],o=-t*l+i*r;return[t*r+i*l,n*d-o*c,n*c+o*d]},m=s*(i<=60?.43:.36),h=.56*s,y=e=>{const t=6/(6-e[2]);return[s/2+e[0]*t*m,h-e[1]*t*m]};n.clearRect(0,0,s,s);const g=y(u([0,0,0])),x=n.createRadialGradient(g[0],g[1],0,g[0],g[1],.95*m);x.addColorStop(0,"rgba(0,0,0,.35)"),x.addColorStop(1,"rgba(0,0,0,0)"),n.save(),n.translate(g[0],g[1]),n.scale(1,.32),n.translate(-g[0],-g[1]),n.fillStyle=x,n.beginPath(),n.arc(g[0],g[1],.95*m,0,2*Math.PI),n.fill(),n.restore();const v=[];a.F.forEach((e=>{const t=e.p.map(u),n=u(e.ctr),a=t[0],i=t[1],o=t[2];let s=[(i[1]-a[1])*(o[2]-a[2])-(i[2]-a[2])*(o[1]-a[1]),(i[2]-a[2])*(o[0]-a[0])-(i[0]-a[0])*(o[2]-a[2]),(i[0]-a[0])*(o[1]-a[1])-(i[1]-a[1])*(o[0]-a[0])];const r=[0,1,2].map((e=>t.reduce(((t,n)=>t+n[e]),0)/t.length));if(s[0]*(r[0]-n[0])+s[1]*(r[1]-n[1])+s[2]*(r[2]-n[2])<0&&(s=s.map((e=>-e))),s=p(s),s[0]*(0-r[0])+s[1]*(0-r[1])+s[2]*(6-r[2])<=0)return;const l=Math.max(0,s[0]*f[0]+s[1]*f[1]+s[2]*f[2]),d=.45*Math.pow(Math.max(0,s[0]*k[0]+s[1]*k[1]+s[2]*k[2]),18);v.push({P:t,z:r[2],k:.42+.68*l,spec:d,rgb:e.rgb})})),v.sort(((e,t)=>e.z-t.z)),n.lineJoin="round",n.lineWidth=Math.max(.5,s/220),v.forEach((e=>{n.beginPath(),e.P.forEach(((e,t)=>{const a=y(e);t?n.lineTo(a[0],a[1]):n.moveTo(a[0],a[1])})),n.closePath();const t=e.rgb.map((t=>0|Math.min(255,t*e.k+255*e.spec)));n.fillStyle=`rgb(${t})`,n.strokeStyle=`rgba(${t.map((e=>.55*e|0))},.9)`,n.fill(),n.stroke()}))}(t,y?.6:(e/7e3+t.phase)*Math.PI*2)})),y||document.hidden||requestAnimationFrame(g)}requestAnimationFrame(g),document.addEventListener("visibilitychange",(()=>{document.hidden||y||requestAnimationFrame(g)}))}(),window.__test={parseNCN:f,parseGSI:v,parseSDR:k,parseAny:g,detectType:y,buildGSI:b,buildNCN:S,buildDev:oe,semtG:ke},A()}();</script>
+</body></html>

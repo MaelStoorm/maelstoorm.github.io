@@ -1,0 +1,47 @@
+/* Site teması: açık ve sade. Bütün sayfalar (Jalon araçları ve Pafta) bu dosyayı yükler. */
+:root{
+  --bg:#fafaf7;--panel:#ffffff;--panel2:#f2f1ec;--ink:#1b1c1a;--muted:#62665f;--line:#dedcd3;
+  --accent:#1b1c1a;--accent-ink:#ffffff;--accent-soft:#f2f1ec;--hl:#1b1c1a;
+  --warn:#9a5600;--warn-soft:#fff3e0;--err:#b93a2c;--err-soft:#fdecea;--ok:#3d7a0a;
+  --s1:#b88600;--s2:#0b7fb3;--s3:#d4551f;--s4:#5c8f0e;--s5:#c2338a;--s6:#44443f;
+  --grid:#ecebe4;--code-bg:#f6f5f0;
+  --jalon:#ffc20e;--pafta:#1e6b47;
+  --f-body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-display:var(--f-body);
+  --f-mono:ui-monospace,Menlo,Consolas,"Roboto Mono",monospace;
+  color-scheme:light;
+}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body)}
+
+/* üst bar: sayfanın uygulaması solda, iki uygulamanın araçları sağda */
+.st{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;padding:8px 16px}
+.st-brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;font-size:19px;font-weight:800;flex:none}
+.st-brand img{width:30px;height:30px;border-radius:8px;display:block}
+.st-nav{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto;max-width:100%}
+.st-nav::-webkit-scrollbar{display:none}
+.st-nav a{flex:none;display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:9px;color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+.st-nav a:hover{color:var(--ink);background:var(--panel2)}
+.st-nav a[aria-current="page"]{color:var(--ink);background:var(--panel2)}
+.st-nav img{width:18px;height:18px;border-radius:5px}
+.st-nav .sep{flex:none;width:1px;height:20px;background:var(--line);margin:0 6px}
+.st a:focus-visible,.apps a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (max-width:760px){.st{padding:8px 12px}.st-nav{margin-left:0;width:100%}}
+
+/* iki uygulamanın Google Play kartları */
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 0}
+@media (max-width:700px){.apps{grid-template-columns:1fr}}
+.apps .app{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+.apps img{width:48px;height:48px;border-radius:11px;flex:none}
+.apps .app>div{flex:1;min-width:0}
+.apps b{display:block;font-size:15px}
+.apps span{display:block;color:var(--muted);font-size:13px;line-height:1.4}
+.apps a{flex:none;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;border-radius:9px;padding:8px 12px;white-space:nowrap}
+.apps a:hover{background:var(--ink);color:var(--panel)}
+
+.reklam{margin:16px 0 0}
+.seo{margin-top:26px;color:var(--muted);font-size:14.5px;line-height:1.6;max-width:72ch}
+.seo h2{display:block;color:var(--ink);font-size:17px;font-weight:800;margin:20px 0 6px}
+.seo p{margin:0 0 8px}
+.foot{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;text-align:center}
+.foot a{color:var(--muted)}
