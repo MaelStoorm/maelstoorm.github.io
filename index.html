@@ -14,91 +14,55 @@
 <link rel="stylesheet" href="/ncn-gsi/tema.css">
 <style>
 *{box-sizing:border-box}
-body{font-size:16px;line-height:1.55;-webkit-tap-highlight-color:transparent}
-.st-brand .ik{display:flex}
-.st-brand .ik img+img{margin-left:-8px;box-shadow:0 0 0 2px var(--panel)}
-main{max-width:1080px;margin:0 auto;padding:0 16px 48px}
-.hero{padding:52px 0 34px;max-width:760px}
-.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-.02em;font-weight:800;margin:0 0 14px;text-wrap:balance}
-.hero p{font-size:18px;color:var(--muted);margin:0 0 22px;max-width:60ch}
-.cta{display:flex;flex-wrap:wrap;gap:10px}
-.cta a{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);border-radius:11px;padding:11px 16px;font-weight:700;font-size:15px;text-decoration:none;color:var(--ink);background:var(--panel)}
-.cta a.birincil{background:var(--ink);color:var(--panel)}
-.cta a:hover{background:var(--ink);color:var(--panel)}
-.cta a.birincil:hover{opacity:.86}
-.cta img{width:22px;height:22px;border-radius:6px}
-.cta a:focus-visible,.oyun a:focus-visible,.en a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.guven{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin:24px 0 0;padding:0;color:var(--muted);font-size:14.5px}
-.guven li{display:flex;align-items:center;gap:7px}
-.guven li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink);flex:none}
-.araclar{margin-top:30px}
-.araclar>div{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
-.araclar a{padding:14px 15px}
-.araclar b{font-size:15.5px}
-.araclar span{font-size:13.5px}
-.en{color:var(--muted);font-size:14px;margin:18px 0 0}
-.en a{color:var(--ink)}
-.uyg{margin-top:44px}
-.uyg h2,.oyun h2{font-size:17px;font-weight:800;margin:0 0 10px}
+body{font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.st-brand .mk{display:flex}
+.st-brand .mk img+img{margin-left:-8px;box-shadow:0 0 0 2px var(--panel)}
+main{max-width:940px;margin:0 auto;padding:0 16px 44px}
+.bas{padding:40px 0 6px;text-align:center}
+.bas h1{font-size:14px;font-weight:700;color:var(--muted);margin:0 0 8px;letter-spacing:.02em}
+.bas .soru{font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-.02em;font-weight:800;margin:0 0 10px;text-wrap:balance}
+.bas .not{color:var(--muted);font-size:15px;margin:0}
+.grup{margin-top:30px}
+.grup h2,.uyg h2{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px}
+.kutular{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.kutu{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;color:var(--ink);min-height:72px}
+.kutu:hover{border-color:var(--ink)}
+.kutu:hover .ik{background:var(--ink);color:var(--panel)}
+.kutu:focus-visible,.alt-link a:focus-visible,.en a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.kutu .ik{flex:none;width:44px;height:44px;border-radius:11px;background:var(--panel2);display:grid;place-items:center}
+.kutu .yz{min-width:0}
+.kutu b{display:block;font-size:15.5px;line-height:1.25}
+.kutu small{display:block;color:var(--muted);font-size:13px;line-height:1.35;margin-top:2px}
+.uyg{margin-top:40px}
 .uyg .apps{margin-top:0}
-.oyun{margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
-.oyun>p{color:var(--muted);font-size:14.5px;margin:0 0 12px}
-.oyun ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 28px}
-.oyun li{padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
-.oyun b{display:block}
-.oyun li>span{display:block;color:var(--muted);font-size:13.5px;line-height:1.45;margin:2px 0 4px}
-.oyun a{color:var(--ink);font-size:13.5px;margin-right:14px}
-@media (max-width:560px){.hero{padding:34px 0 26px}.hero p{font-size:16.5px}.cta a{flex:1 1 100%;justify-content:center}}
+.en,.alt-link{color:var(--muted);font-size:14px;margin:16px 0 0;text-align:center}
+.en a,.alt-link a{color:var(--ink)}
+@media (max-width:520px){.bas{padding:26px 0 0}.kutular{grid-template-columns:1fr 1fr;gap:8px}.kutu{flex-direction:column;align-items:flex-start;gap:9px;padding:12px}.kutu b{font-size:15px}}
 </style>
 </head>
 <body>
 <header class="st">
-  <a class="st-brand" href="/"><span class="ik"><img src="/ncn-gsi/img/jalon-ikon.png" alt="" width="30" height="30"><img src="/ncn-gsi/img/pafta-ikon.png" alt="" width="30" height="30"></span>Jalon · Pafta</a>
+  <a class="st-brand" href="/"><span class="mk"><img src="/ncn-gsi/img/jalon-ikon.png" alt="" width="30" height="30"><img src="/ncn-gsi/img/pafta-ikon.png" alt="" width="30" height="30"></span>Jalon · Pafta</a>
   <nav class="st-nav" aria-label="Site">
-    <a href="#araclar">Araçlar</a><a href="#uygulamalar">Uygulamalar</a><a href="/gizlilik.html">Gizlilik</a><a href="/destek.html">Destek</a>
+    <a href="#uygulamalar">Telefon uygulamaları</a><a href="/destek.html">Destek</a>
   </nav>
 </header>
 
 <main>
-  <section class="hero">
-    <h1>Haritacılar için ücretsiz çevrimiçi araçlar</h1>
-    <p>Nokta dosyası dönüştürme, koordinat dönüşümü, alan ve hacim hesapları, pafta bulma ve Netcad çizimi görüntüleme. Hepsi tarayıcıda, tek sitede.</p>
-    <div class="cta">
-      <a class="birincil" href="/ncn-gsi/"><img src="/ncn-gsi/img/jalon-ikon.png" alt="" width="22" height="22">NCN ⇄ GSI dönüştür</a>
-      <a href="/pafta/"><img src="/ncn-gsi/img/pafta-ikon.png" alt="" width="22" height="22">NCZ dosyası aç</a>
-      <a href="/ncn-gsi/harita-alan.html">Haritada alan ölç</a>
-    </div>
-    <ul class="guven">
-      <li>Kurulum ve üyelik yok</li>
-      <li>Dosyalarınız cihazınızda kalır</li>
-      <li>Telefonda da çalışır</li>
-    </ul>
+  <section class="bas">
+    <h1>Ücretsiz haritacı araçları</h1>
+    <p class="soru">Ne yapmak istiyorsunuz?</p>
+    <p class="not">Kurulum ve üyelik yok. Dosyalarınız cihazınızda kalır.</p>
   </section>
 
-  <div id="araclar">
 <!--anasayfa-->
-<section class="araclar" aria-label="Dosya dönüştürme"><h2>Dosya dönüştürme</h2><div><a href="/ncn-gsi/"><b>NCN ⇄ GSI dönüştürücü</b><span>Netcad NCN ve Leica GSI dosyalarını birleştir, dönüştür.</span></a><a href="/ncn-gsi/kml.html"><b>KML ⇄ NCN / DXF</b><span>Google Earth dosyalarını Netcad'e, Netcad noktalarını Google Earth'e aktar.</span></a><a href="/ncn-gsi/excel-ncn.html"><b>Excel → NCN</b><span>Excel ya da CSV nokta listesini Netcad NCN dosyasına çevir.</span></a><a href="/ncn-gsi/koordinat.html"><b>Koordinat dönüştürücü</b><span>ITRF96, ED50, UTM ve WGS84 arasında toplu dönüşüm.</span></a></div></section>
-<section class="araclar" aria-label="Hesaplar"><h2>Hesaplar</h2><div><a href="/ncn-gsi/alan.html"><b>Koordinattan alan hesabı</b><span>Köşe koordinatlarından alan, çevre ve kenarlar.</span></a><a href="/ncn-gsi/donum.html"><b>Dönüm hesaplama</b><span>m², dönüm, dekar, hektar ve evlek çevirici.</span></a><a href="/ncn-gsi/temel-odev.html"><b>Temel ödev hesapları</b><span>Semt, mesafe, kestirme ve grad-derece çevirici.</span></a><a href="/ncn-gsi/poligon.html"><b>Poligon hesabı</b><span>Kapalı ve dayalı poligon: açı ve koordinat kapanması, dengeleme.</span></a><a href="/ncn-gsi/kubaj.html"><b>Kübaj / hacim hesabı</b><span>Enkesit ve kare ağ yöntemiyle kazı ve dolgu hacmi.</span></a></div></section>
-<section class="araclar" aria-label="Harita ve pafta"><h2>Harita ve pafta</h2><div><a href="/ncn-gsi/harita-alan.html"><b>Haritada alan ölçme</b><span>Uydu görüntüsünde çizerek arsa ve tarla alanı, mesafe ölç.</span></a><a href="/ncn-gsi/pafta-bulucu.html"><b>Pafta bulucu</b><span>Koordinattan pafta adı, pafta adından köşe koordinatları.</span></a><a href="/pafta/"><b>Pafta NCZ görüntüleyici</b><span>Netcad NCZ çizimlerini tarayıcıda aç, ölç, koordinat oku.</span></a></div></section>
+<section class="grup" aria-label="Dosya dönüştür"><h2>Dosya dönüştür</h2><div class="kutular"><a class="kutu" href="/ncn-gsi/"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13M13 4l4 4-4 4M20 16H7M11 12l-4 4 4 4"/></svg></span><span class="yz"><b>NCN ⇄ GSI</b><small>Netcad ve Leica nokta dosyası</small></span></a><a class="kutu" href="/ncn-gsi/kml.html"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg></span><span class="yz"><b>KML ⇄ NCN / DXF</b><small>Google Earth ile Netcad arası</small></span></a><a class="kutu" href="/ncn-gsi/excel-ncn.html"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15"/></svg></span><span class="yz"><b>Excel → NCN</b><small>Excel listesinden nokta dosyası</small></span></a><a class="kutu" href="/ncn-gsi/koordinat.html"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v5M12 16.5v5M2.5 12h5M16.5 12h5"/></svg></span><span class="yz"><b>Koordinat dönüştür</b><small>ITRF96, ED50, UTM, WGS84</small></span></a></div></section>
+<section class="grup" aria-label="Hesapla"><h2>Hesapla</h2><div class="kutular"><a class="kutu" href="/ncn-gsi/alan.html"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l9-3.5 5.5 7-4 7.5-10-2.5z"/></svg></span><span class="yz"><b>Alan hesabı</b><small>Koordinattan alan ve çevre</small></span></a><a class="kutu" href="/ncn-gsi/donum.html"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 14.5 9.5 9M9.5 20 20 9.5"/></svg></span><span class="yz"><b>Dönüm hesapla</b><small>m², dönüm, hektar, evlek</small></span></a><a class="kutu" href="/ncn-gsi/temel-odev.html"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M4 19 16 5"/><path d="M11 19a7 7 0 0 0-2-4.9"/></svg></span><span class="yz"><b>Temel ödevler</b><small>Semt, mesafe, kestirme</small></span></a><a class="kutu" href="/ncn-gsi/poligon.html"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-9 6 5 5-8"/><circle cx="4" cy="17" r="1.6"/><circle cx="9" cy="8" r="1.6"/><circle cx="15" cy="13" r="1.6"/><circle cx="20" cy="5" r="1.6"/></svg></span><span class="yz"><b>Poligon hesabı</b><small>Kapanma ve dengeleme</small></span></a><a class="kutu" href="/ncn-gsi/kubaj.html"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span><span class="yz"><b>Kübaj / hacim</b><small>Kazı ve dolgu hacmi</small></span></a></div></section>
+<section class="grup" aria-label="Harita ve pafta"><h2>Harita ve pafta</h2><div class="kutular"><a class="kutu" href="/ncn-gsi/harita-alan.html"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6.5 9 4.5l6 2 5.5-2v13l-5.5 2-6-2-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/></svg></span><span class="yz"><b>Haritada alan ölç</b><small>Uydu görüntüsünde çizerek</small></span></a><a class="kutu" href="/ncn-gsi/pafta-bulucu.html"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M12 4v16M4 12h16"/><rect x="12" y="4" width="8" height="8" fill="currentColor" stroke="none" opacity=".22"/></svg></span><span class="yz"><b>Pafta bulucu</b><small>Koordinattan pafta adı</small></span></a><a class="kutu" href="/pafta/"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l8.5 4.5L12 13 3.5 8.5z"/><path d="M3.5 12.5 12 17l8.5-4.5M3.5 16.5 12 21l8.5-4.5"/></svg></span><span class="yz"><b>NCZ dosyası aç</b><small>Netcad çizimini görüntüle</small></span></a></div></section>
+<section class="uyg" id="uygulamalar" aria-label="Mobil uygulamalar"><h2>Telefon uygulamaları</h2><div class="apps"><div class="app"><img src="/ncn-gsi/img/jalon-ikon.png" alt="" width="48" height="48"><div><b>Jalon</b><span>NCN ve GSI dosyalarını sahada telefonda dönüştür.</span></div><a href="https://play.google.com/store/apps/details?id=com.egemen.jalon" rel="noopener">Google Play</a></div><div class="app"><img src="/ncn-gsi/img/pafta-ikon.png" alt="" width="48" height="48"><div><b>Pafta</b><span>Netcad NCZ çizimlerini telefonda aç, ölç.</span></div><div class="lnk"><a href="https://play.google.com/store/apps/details?id=com.egemen.pafta" rel="noopener">Google Play</a><a href="https://apps.apple.com/app/id6821247449" rel="noopener">App Store</a></div></div></div></section>
 <p class="en" lang="en">In English: <a href="/ncn-gsi/en/coordinates.html">Coordinate converter</a> · <a href="/ncn-gsi/en/area.html">Area from coordinates</a> · <a href="/ncn-gsi/en/kml.html">KML ⇄ NCN / DXF</a></p>
-<section class="uyg" id="uygulamalar" aria-label="Mobil uygulamalar"><h2>Telefonda da yanınızda</h2><div class="apps"><div class="app"><img src="/ncn-gsi/img/jalon-ikon.png" alt="" width="48" height="48"><div><b>Jalon</b><span>NCN ve GSI dosyalarını sahada telefonda birleştir, dönüştür.</span></div><a href="https://play.google.com/store/apps/details?id=com.egemen.jalon" rel="noopener">Google Play</a></div><div class="app"><img src="/ncn-gsi/img/pafta-ikon.png" alt="" width="48" height="48"><div><b>Pafta</b><span>Netcad NCZ çizimlerini telefonda aç, ölç, koordinat oku.</span></div><div class="lnk"><a href="https://play.google.com/store/apps/details?id=com.egemen.pafta" rel="noopener">Google Play</a><a href="https://apps.apple.com/app/id6821247449" rel="noopener">App Store</a></div></div></div></section>
 <!--/anasayfa-->
-  </div>
-
-  <section class="oyun" aria-label="Maelstrom uygulama ve oyunları">
-    <h2>Maelstrom uygulama ve oyunları</h2>
-    <p>Egemen Çalıkoğlu’nun diğer uygulama ve oyunları.</p>
-    <ul>
-      <li><b>Jalon</b><span>Sahada Netcad NCN ve Leica GSI nokta dosyalarını telefonda birbirine dönüştüren, noktaları plan üzerinde gösteren uygulama.</span><a href="/ncn-gsi/">Sayfası</a><a href="/ncn-gsi/gizlilik.html">Gizlilik</a></li>
-      <li><b>Pafta</b><span>Netcad NCZ çizimlerini telefonda açan; koordinat okuma, nokta girme, ölçüm, alan ve hacim hesabı yapan uygulama.</span><a href="/pafta/">Sayfası</a><a href="/pafta/gizlilik.html">Gizlilik</a></li>
-      <li><b>Raylı İstanbul</b><span>İstanbul’un raylı sistem hatlarıyla oynanan hat çizme oyunu.</span><a href="/metro-game/">Sayfası</a><a href="/metro-game/gizlilik.html">Gizlilik</a></li>
-      <li><b>Afiyet Olsun</b><span>Türk mutfağı temalı lokanta oyunu: müşterinin istediğini pişir, servis et, dükkânını büyüt.</span><a href="/afiyet-olsun/">Sayfası</a><a href="/afiyet-olsun/gizlilik.html">Gizlilik</a></li>
-      <li><b>Fatma Teyze’nin Çiftliği</b><span>Fatma Teyze’yle tarla, hayvanlar ve siparişlerle sakin bir çiftlik oyunu.</span><a href="/teyze-1/">Sayfası</a><a href="/teyze-1/gizlilik.html">Gizlilik</a></li>
-      <li><b>Vitray Atölyesi</b><span>Nuri Usta’nın atölyesinde vitray yapmayı öğrendiğin sakin bir oyun.</span><a href="/vitray-atolyesi/">Sayfası</a><a href="/vitray-atolyesi/gizlilik.html">Gizlilik</a></li>
-      <li><b>Pati Kedi · Pati Köpek</b><span>Çocuklar için evcil hayvan bakım oyunları.</span><a href="/ncn-gsi/pati-gizlilik.html">Gizlilik</a></li>
-      <li><b>Deprem Atlası</b><span>İstanbul için deprem ve zemin bilgisi.</span><a href="/deprem-atlasi/">Sayfası</a><a href="/deprem-atlasi/gizlilik.html">Gizlilik</a></li>
-    </ul>
-  </section>
+  <p class="alt-link"><a href="/uygulamalar.html">Diğer uygulama ve oyunlar</a></p>
 
   <footer class="foot">© 2026 Maelstrom · Egemen Çalıkoğlu · <a href="/gizlilik.html">Gizlilik</a> · <a href="/destek.html">Destek</a></footer>
 </main>
