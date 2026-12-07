@@ -29,6 +29,12 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body)}
 @media (min-width:761px){.st-nav{flex-wrap:wrap;justify-content:flex-end;overflow:visible}}
 @media (max-width:760px){.st{padding:8px 12px}.st-nav{margin-left:0;width:100%}}
 
+/* ana sayfa düğmesi */
+.st-ev{flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;line-height:1.2}
+.st-ev:hover{border-color:var(--ink)}
+.st-ev:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.st-ev svg{flex:none}
+
 /* iki uygulamanın Google Play kartları */
 .apps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 0}
 @media (max-width:700px){.apps{grid-template-columns:1fr}}
@@ -68,8 +74,8 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body)}
   .kutu:hover,.araclar a:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(27,28,26,.08)}
   .kutu:active,.araclar a:active{transform:translateY(0) scale(.985);box-shadow:none;transition-duration:.06s}
 
-  .apps a,.magaza a,.btn,.cta a,.st-nav a{transition:transform .12s ease,background-color .15s ease,color .15s ease,opacity .15s ease}
-  .apps a:active,.magaza a:active,.btn:active,.cta a:active{transform:scale(.97)}
+  .apps a,.magaza a,.btn,.cta a,.st-nav a,.st-ev{transition:transform .12s ease,background-color .15s ease,color .15s ease,opacity .15s ease}
+  .apps a:active,.magaza a:active,.btn:active,.cta a:active,.st-ev:active{transform:scale(.97)}
 
   @keyframes giris{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   .bas,.kutu,.uyg .app,.liste li{animation:giris .38s cubic-bezier(.2,.7,.3,1) backwards}
