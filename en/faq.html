@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Frequently Asked Questions: NCZ, NCN, GSI, ITRF96, Area | Jalon and Pafta</title>
+<meta name="description" content="Answers to common surveying questions: opening NCZ files, NCN to GSI, ED50 vs ITRF96, 3° zones and UTM, area from coordinates.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Frequently Asked Questions: NCZ, NCN, GSI, ITRF96, Area | Jalon and Pafta">
+<meta property="og:description" content="Answers to common surveying questions: opening NCZ files, NCN to GSI, ED50 vs ITRF96, 3° zones and UTM, area from coordinates.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://maelstoorm.github.io/en/faq.html">
+<link rel="alternate" hreflang="tr" href="https://maelstoorm.github.io/sss.html">
+<link rel="alternate" hreflang="en" href="https://maelstoorm.github.io/en/faq.html">
+<link rel="icon" href="/ncn-gsi/img/jalon-ikon.png">
+<link rel="stylesheet" href="/ncn-gsi/tema.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I open an NCZ file without Netcad?", "acceptedAnswer": {"@type": "Answer", "text": "NCZ is Netcad’s drawing format and normally opens only in Netcad. The Pafta NCZ viewer opens it in your browser with nothing to install: press “Open” and choose the file. You can toggle layers, read coordinates, measure distance and area, and save the drawing as a PDF. The Pafta app is also on Google Play and the App Store. (The viewer is in Turkish.)"}}, {"@type": "Question", "name": "What is an NCN file and how do I convert it to GSI?", "acceptedAnswer": {"@type": "Answer", "text": "NCN is Netcad’s point file: each line holds a point name and its Y, X and Z values. GSI is the format Leica total stations read. Add your NCN file to the NCN ⇄ GSI converter and download it as GSI-8 or GSI-16; it converts GSI back to NCN as well."}}, {"@type": "Question", "name": "What is the difference between GSI-8 and GSI-16?", "acceptedAnswer": {"@type": "Answer", "text": "Both are Leica point formats; they differ in how many digits each field holds. GSI-8 has 8 digits, which is not enough to carry Turkey’s 7-digit northings to the millimetre. GSI-16 has 16. Choose GSI-16 if your instrument supports it."}}, {"@type": "Question", "name": "How do I bring Google Earth points (KML) into Netcad or CAD?", "acceptedAnswer": {"@type": "Answer", "text": "Save your places as KML or KMZ and load them into the KML ⇄ NCN / DXF converter. Coordinates are converted to the grid you choose (ITRF96 3° zone, ED50 or UTM); download points as NCN or everything, lines and polygons included, as DXF."}}, {"@type": "Question", "name": "What is the difference between ITRF96 and ED50?", "acceptedAnswer": {"@type": "Answer", "text": "ED50 is the legacy datum on the International (Hayford) ellipsoid. ITRF96 (TUREF in Turkey) is the modern GRS80-based frame behind the TUSAGA-Aktif CORS network. The same point differs by roughly 170 to 190 metres between the two across Turkey, mostly north-south. The coordinate converter uses average parameters, so results can be a few metres off; use regional parameters for cadastral work."}}, {"@type": "Question", "name": "What is the difference between 3° zones and 6° UTM?", "acceptedAnswer": {"@type": "Answer", "text": "Large-scale mapping and cadastre in Turkey use 3-degree Transverse Mercator zones with central meridians at 27°, 30°, 33°, 36°, 39°, 42° and 45° and a scale factor of 1. 6° UTM zones (scale factor 0.9996) are used for small-scale maps. If you are unsure of the zone, leave the target zone on “Automatic” in the converter."}}, {"@type": "Question", "name": "How is area calculated from coordinates?", "acceptedAnswer": {"@type": "Answer", "text": "With the shoelace (Gauss) formula over the corner coordinates. Enter the corners in order around the parcel in the area calculator to get the area, perimeter, side lengths and bearings; it warns you if sides cross."}}, {"@type": "Question", "name": "Are my files uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every tool runs in your browser; your files and coordinates never leave your device. See the privacy policy."}}, {"@type": "Question", "name": "Is it free? Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "Everything is free and there is no sign-up."}}, {"@type": "Question", "name": "Why are some tools in Turkish only?", "acceptedAnswer": {"@type": "Answer", "text": "The site started for surveyors in Turkey. The coordinate converter, area calculator and KML converter are in English so far; more will follow. Tools tied to Turkish practice, such as the map sheet finder or the dönüm converter, may stay Turkish."}}, {"@type": "Question", "name": "How do I report a bug or ask for a tool?", "acceptedAnswer": {"@type": "Answer", "text": "Use the “Feedback” box in the bottom-right corner of any page; your message reaches us directly."}}]}</script>
+<style>
+*{box-sizing:border-box}
+body{font-size:16px;line-height:1.6;-webkit-tap-highlight-color:transparent}
+.st-brand .mk{display:flex}
+.st-brand .mk img+img{margin-left:-8px;box-shadow:0 0 0 2px var(--panel)}
+.st-nav a.dil{border:1px solid var(--line);font-weight:700;font-size:13px;padding:5px 9px;margin-left:6px;color:var(--ink)}
+main{max-width:780px;margin:0 auto;padding:32px 16px 44px}
+h1{font-size:30px;line-height:1.15;font-weight:800;margin:0 0 6px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 8px}
+.sg{margin-top:28px}
+.sg h2{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:0 0 8px}
+details[open]{border-color:var(--ink)}
+summary{list-style:none;cursor:pointer;padding:13px 44px 13px 16px;font-weight:700;font-size:15.5px;line-height:1.35;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg)}
+details[open] summary::after{transform:translateY(-25%) rotate(-135deg)}
+summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:12px}
+.cev{padding:0 16px 14px;color:var(--ink);font-size:15px}
+.cev p{margin:0}
+.cev a{color:var(--ink);font-weight:600}
+.cev i{color:var(--muted)}
+.son{margin-top:28px;color:var(--muted);font-size:14.5px}
+@media (prefers-reduced-motion:no-preference){details[open] .cev{animation:ac .2s ease-out}@keyframes ac{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}summary::after{transition:transform .2s ease}}
+</style>
+</head>
+<body>
+<header class="st">
+  <a class="st-brand" href="/en/"><span class="mk"><img src="/ncn-gsi/img/jalon-ikon.png" alt="" width="30" height="30"><img src="/ncn-gsi/img/pafta-ikon.png" alt="" width="30" height="30"></span>Jalon · Pafta</a>
+  <a class="st-ev" href="/en/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg><span>Home</span></a>
+  <nav class="st-nav" aria-label="Site">
+    <a href="/en/">Surveying tools</a><a href="/en/apps.html">Apps and games</a><a href="/en/faq.html" aria-current="page">FAQ</a><a href="/destek.html">Support</a><a class="dil" href="/sss.html" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a>
+  </nav>
+</header>
+<main>
+  <h1>Frequently asked questions</h1>
+  <p class="lead">Short answers about the tools and common surveying questions.</p>
+  <section class="sg" aria-labelledby="g0">
+    <h2 id="g0">Files</h2>
+    <details><summary>How do I open an NCZ file without Netcad?</summary><div class="cev"><p>NCZ is Netcad’s drawing format and normally opens only in Netcad. The <a href="/pafta/">Pafta NCZ viewer</a> opens it in your browser with nothing to install: press “Open” and choose the file. You can toggle layers, read coordinates, measure distance and area, and save the drawing as a PDF. The Pafta app is also on Google Play and the App Store. <i>(The viewer is in Turkish.)</i></p></div></details>
+    <details><summary>What is an NCN file and how do I convert it to GSI?</summary><div class="cev"><p>NCN is Netcad’s point file: each line holds a point name and its Y, X and Z values. GSI is the format Leica total stations read. Add your NCN file to the <a href="/ncn-gsi/">NCN ⇄ GSI converter</a> and download it as GSI-8 or GSI-16; it converts GSI back to NCN as well.</p></div></details>
+    <details><summary>What is the difference between GSI-8 and GSI-16?</summary><div class="cev"><p>Both are Leica point formats; they differ in how many digits each field holds. GSI-8 has 8 digits, which is not enough to carry Turkey’s 7-digit northings to the millimetre. GSI-16 has 16. Choose GSI-16 if your instrument supports it.</p></div></details>
+    <details><summary>How do I bring Google Earth points (KML) into Netcad or CAD?</summary><div class="cev"><p>Save your places as KML or KMZ and load them into the <a href="/ncn-gsi/en/kml.html">KML ⇄ NCN / DXF converter</a>. Coordinates are converted to the grid you choose (ITRF96 3° zone, ED50 or UTM); download points as NCN or everything, lines and polygons included, as DXF.</p></div></details>
+  </section>
+  <section class="sg" aria-labelledby="g1">
+    <h2 id="g1">Coordinates</h2>
+    <details><summary>What is the difference between ITRF96 and ED50?</summary><div class="cev"><p>ED50 is the legacy datum on the International (Hayford) ellipsoid. ITRF96 (TUREF in Turkey) is the modern GRS80-based frame behind the TUSAGA-Aktif CORS network. The same point differs by roughly 170 to 190 metres between the two across Turkey, mostly north-south. The <a href="/ncn-gsi/en/coordinates.html">coordinate converter</a> uses average parameters, so results can be a few metres off; use regional parameters for cadastral work.</p></div></details>
+    <details><summary>What is the difference between 3° zones and 6° UTM?</summary><div class="cev"><p>Large-scale mapping and cadastre in Turkey use 3-degree Transverse Mercator zones with central meridians at 27°, 30°, 33°, 36°, 39°, 42° and 45° and a scale factor of 1. 6° UTM zones (scale factor 0.9996) are used for small-scale maps. If you are unsure of the zone, leave the target zone on “Automatic” in the converter.</p></div></details>
+    <details><summary>How is area calculated from coordinates?</summary><div class="cev"><p>With the shoelace (Gauss) formula over the corner coordinates. Enter the corners in order around the parcel in the <a href="/ncn-gsi/en/area.html">area calculator</a> to get the area, perimeter, side lengths and bearings; it warns you if sides cross.</p></div></details>
+  </section>
+  <section class="sg" aria-labelledby="g2">
+    <h2 id="g2">The site</h2>
+    <details><summary>Are my files uploaded anywhere?</summary><div class="cev"><p>No. Every tool runs in your browser; your files and coordinates never leave your device. See the <a href="/en/privacy.html">privacy policy</a>.</p></div></details>
+    <details><summary>Is it free? Do I need an account?</summary><div class="cev"><p>Everything is free and there is no sign-up.</p></div></details>
+    <details><summary>Why are some tools in Turkish only?</summary><div class="cev"><p>The site started for surveyors in Turkey. The coordinate converter, area calculator and KML converter are in English so far; more will follow. Tools tied to Turkish practice, such as the map sheet finder or the dönüm converter, may stay Turkish.</p></div></details>
+    <details><summary>How do I report a bug or ask for a tool?</summary><div class="cev"><p>Use the “Feedback” box in the bottom-right corner of any page; your message reaches us directly.</p></div></details>
+  </section>
+  <p class="son">Your question is not here? Write to us with the “Feedback” box in the corner.</p>
+  <footer class="foot">© 2026 Maelstrom · Egemen Çalıkoğlu · <a href="/en/privacy.html">Privacy</a> · <a href="/destek.html">Support</a></footer>
+</main>
+<script src="/geribildirim.js" defer></script>
+</body>
+</html>

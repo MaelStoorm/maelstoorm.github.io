@@ -66,3 +66,15 @@ tr.bad td{color:var(--err)}
 tr.sec{cursor:pointer}
 tr.sec:hover td{background:var(--panel2)}
 @media (max-width:520px){.row3{grid-template-columns:1fr 1fr}.row3>div:nth-child(3n){grid-column:1/-1}}
+
+/* araçlar arası aktarım menüsü */
+.aktar{position:relative;display:inline-flex}
+.aktar>.btn{display:inline-flex;align-items:center;gap:6px}
+.aktar-m{position:absolute;left:0;bottom:calc(100% + 6px);z-index:30;min-width:250px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:5px;box-shadow:0 10px 30px rgba(27,28,26,.14)}
+.aktar-m[hidden]{display:none}
+.aktar-m button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;cursor:pointer;font:inherit;color:var(--ink)}
+.aktar-m button:hover,.aktar-m button:focus-visible{background:var(--panel2);outline:none}
+.aktar-m b{display:block;font-size:14px}
+.aktar-m span{display:block;font-size:12.5px;color:var(--muted)}
+.aktar-m{max-width:calc(100vw - 16px)}
+@media (prefers-reduced-motion:no-preference){@keyframes aktarIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}.aktar-m:not([hidden]){animation:aktarIn .16s ease-out}}
