@@ -42,6 +42,10 @@ main{max-width:940px;margin:0 auto;padding:0 16px 44px}
 .alt-link{color:var(--muted);font-size:14px;margin:16px 0 0;text-align:center}
 .alt-link a{color:var(--ink)}
 @media (max-width:520px){.bas{padding:26px 0 0}.kutular{grid-template-columns:1fr 1fr;gap:8px}.kutu{flex-direction:column;align-items:flex-start;gap:9px;padding:12px}.kutu b{font-size:15px}}
+.bas{position:relative;isolation:isolate;padding:64px 0 34px}
+.bas::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;background:url(/img/izohips-ust.webp) center/cover no-repeat;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+body{overflow-x:hidden}
+@media (max-width:520px){.bas{padding:40px 0 22px}.bas::before{background-position:0% center}}
 </style>
 </head>
 <body>
