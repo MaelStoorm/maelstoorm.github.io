@@ -78,3 +78,10 @@ tr.sec:hover td{background:var(--panel2)}
 .aktar-m span{display:block;font-size:12.5px;color:var(--muted)}
 .aktar-m{max-width:calc(100vw - 16px)}
 @media (prefers-reduced-motion:no-preference){@keyframes aktarIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}.aktar-m:not([hidden]){animation:aktarIn .16s ease-out}}
+
+/* ücretli özellik kartı */
+.plus-k{background:var(--panel2)}
+.plus-k p{margin:0;color:var(--muted);font-size:14px}
+.plus-k p b{color:var(--ink)}
+.plus-k .btns a{text-decoration:none}
+.plus-k .btns a.btn:not(.primary){color:var(--ink)}
