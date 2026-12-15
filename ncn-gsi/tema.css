@@ -29,6 +29,17 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body)}
 @media (min-width:761px){.st-nav{flex-wrap:wrap;justify-content:flex-end;overflow:visible}}
 @media (max-width:760px){.st{padding:8px 12px}.st-nav{margin-left:0;width:100%}}
 
+/* iki uygulamalı logo (aracın tek bir uygulaması yoksa) */
+.st-brand .mk{display:flex}
+.st-brand .mk img+img{margin-left:-8px;box-shadow:0 0 0 2px var(--panel)}
+
+/* aracın kendi uygulaması: tek kart + diğer uygulama notu */
+.apps-tek{margin:22px 0 0}
+.apps-baslik{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px}
+.apps.tek{grid-template-columns:1fr;margin:0;max-width:620px}
+.apps-not{color:var(--muted);font-size:13.5px;margin:8px 0 0}
+.apps-not a{color:var(--ink);font-weight:600}
+
 /* ana sayfa düğmesi */
 .st-ev{flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;line-height:1.2}
 .st-ev:hover{border-color:var(--ink)}
