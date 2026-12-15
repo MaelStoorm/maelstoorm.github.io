@@ -39,6 +39,11 @@ summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-rad
 .cev i{color:var(--muted)}
 .son{margin-top:28px;color:var(--muted);font-size:14.5px}
 @media (prefers-reduced-motion:no-preference){details[open] .cev{animation:ac .2s ease-out}@keyframes ac{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}summary::after{transition:transform .2s ease}}
+main{position:relative}
+main>h1:first-child{padding-top:34px;margin-top:0}
+main::before{content:"";position:absolute;top:0;height:230px;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;pointer-events:none;background:url(/img/izohips-ust.webp) right 44%/cover no-repeat;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+body{overflow-x:hidden}
+@media (max-width:520px){main::before{background-position:0% 44%}}
 </style>
 </head>
 <body>
