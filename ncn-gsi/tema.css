@@ -28,6 +28,10 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body)}
 .st a:focus-visible,.apps a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 @media (min-width:761px){.st-nav{flex-wrap:wrap;justify-content:flex-end;overflow:visible}}
 @media (max-width:760px){.st{padding:8px 12px}.st-nav{margin-left:0;width:100%}}
+/* telefonda üst menü: logo ve dil düğmesi üst satırda, sayfalar alt satırda; kaydırma gerekmez */
+@media (max-width:760px){.st-nav a.dil{position:absolute;top:10px;right:12px;margin:0;min-height:30px}}
+@media (max-width:480px){.st-nav:has(.dil){justify-content:space-between;gap:0}.st-nav:has(.dil) a:not(.dil){padding:8px 7px}}
+@media (max-width:340px){.st-nav:has(.dil) a:not(.dil){padding:8px 4px;font-size:13.5px}}
 
 /* iki uygulamalı logo (aracın tek bir uygulaması yoksa) */
 .st-brand .mk{display:flex}

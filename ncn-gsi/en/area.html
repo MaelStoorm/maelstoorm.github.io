@@ -1,110 +1,18 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Area from Coordinates Calculator (m², Hectares, Dönüm) | Pafta</title>
-<meta name="description" content="Calculate parcel area from corner coordinates in m², hectares and dönüm with perimeter. Load a Netcad NCN file or paste Y X values.">
-<meta name="theme-color" content="#ffffff">
-<meta property="og:title" content="Area from Coordinates Calculator (m², Hectares, Dönüm)">
-<meta property="og:description" content="Parcel area and perimeter from Y, X coordinates. Free, nothing to install.">
-<meta property="og:type" content="website">
-<link rel="canonical" href="https://maelstoorm.github.io/ncn-gsi/en/area.html">
-<link rel="alternate" hreflang="tr" href="https://maelstoorm.github.io/ncn-gsi/alan.html">
-<link rel="alternate" hreflang="en" href="https://maelstoorm.github.io/ncn-gsi/en/area.html">
-<link rel="icon" href="../img/jalon-ikon.png">
-<link rel="stylesheet" href="../tema.css">
-<link rel="stylesheet" href="../ortak.css">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Area measurement is now in the Pafta app | Pafta</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="/ncn-gsi/tema.css">
 <style>
-.plan{background:var(--code-bg);border:1px solid var(--line);border-radius:10px;aspect-ratio:4/3;width:100%;display:block}
-.plan .poly{fill:rgba(27,28,26,.06);stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke}
-.plan .pt{fill:var(--ink)}
-.plan text{fill:var(--ink);font:700 12px system-ui,sans-serif;paint-order:stroke;stroke:var(--code-bg);stroke-width:4px}
-.plan .edge{fill:var(--muted);font-weight:500;font-size:11px}
-.stat.big{grid-column:1/-1;background:var(--ink);color:var(--panel)}
-.stat.big small{color:var(--panel);opacity:.7}
-.stat.big b{font-size:26px}
-</style>
-</head>
-<body>
-<header class="st">
-  <a class="st-brand" href="/pafta/"><img src="../img/pafta-ikon.png" alt="" width="30" height="30">Pafta</a>
-  <a class="st-ev" href="/en/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg><span>Home</span></a>
-  <nav class="st-nav" aria-label="Tools">
-    <a href="coordinates.html">Coordinates</a><a href="area.html" aria-current="page">Area</a><a href="kml.html">KML</a><span class="sep" aria-hidden="true"></span><a href="../alan.html" lang="tr" hreflang="tr">Türkçe</a>
-  </nav>
-</header>
-
-<main class="wrap">
-  <h1>Area from Coordinates</h1>
-  <p class="lead">Enter the coordinates of the parcel corners in order and get the area and perimeter instantly. Everything is calculated in your browser; your data is never sent anywhere.</p>
-
-  <div class="grid">
-    <div class="col">
-      <section class="card" aria-labelledby="girH">
-        <h2 id="girH">Corner points</h2>
-        <textarea id="gir" spellcheck="false" placeholder="P1 418400.000 4540100.000&#10;P2 418450.000 4540100.000&#10;P3 418450.000 4540060.000&#10;P4 418400.000 4540060.000"></textarea>
-        <p class="hint">One corner per line: point name, Y (easting), X (northing). List the points in order around the parcel boundary; the polygon is closed from the last point back to the first automatically. Both 1234.56 and 1,234.56 are accepted.</p>
-        <label class="f" for="sira">Column order</label>
-        <select id="sira">
-          <option value="yx">Name · Y · X — Netcad</option>
-          <option value="xy">Name · X · Y</option>
-        </select>
-        <div class="btns">
-          <label class="btn" for="dosya">Load NCN / TXT</label>
-          <input type="file" id="dosya" accept=".ncn,.txt,.csv" hidden>
-          <button class="btn" id="ornek" type="button">Insert sample</button>
-          <button class="btn" id="temizle" type="button">Clear</button>
-        </div>
-        <p class="warn" id="uyari" hidden></p>
-      </section>
-    </div>
-
-    <div class="col">
-      <section class="card" aria-labelledby="sonH">
-        <h2 id="sonH">Result</h2>
-        <div class="stats">
-          <div class="stat big"><small>Area</small><b id="sM2">—</b></div>
-          <div class="stat"><small>Dönüm (1,000 m²)</small><b id="sDon">—</b></div>
-          <div class="stat"><small>Hectares</small><b id="sHa">—</b></div>
-          <div class="stat"><small>Perimeter</small><b id="sCev">—</b></div>
-          <div class="stat"><small>Corners</small><b id="sN">—</b></div>
-        </div>
-        <svg class="plan" id="plan" viewBox="0 0 400 300" role="img" aria-label="Plan view of the parcel"></svg>
-        <div class="btns">
-          <button class="btn primary" id="kop" type="button">Copy result</button>
-          <button class="btn" id="csv" type="button">Download CSV</button>
-        </div>
-        <p class="hint">Edge lengths and bearings on the drawing are in <b>Pafta Plus</b> (<a href="https://play.google.com/store/apps/details?id=com.egemen.pafta" target="_blank" rel="noopener">Google Play</a> · <a href="https://apps.apple.com/app/id6821247449" target="_blank" rel="noopener">App Store</a>).</p>
-      </section>
-    </div>
-  </div>
-
-  <aside class="apps-tek" aria-label="Do this on your phone">
-    <p class="apps-baslik">Do this on your phone</p>
-    <div class="apps tek"><div class="app"><img src="../img/pafta-ikon.png" alt="" width="48" height="48"><div><b>Pafta</b><span>Open a Netcad NCZ drawing on your phone and measure area and perimeter by tapping points.</span></div><div class="lnk"><a href="https://play.google.com/store/apps/details?id=com.egemen.pafta" rel="noopener">Google Play</a><a href="https://apps.apple.com/app/id6821247449" rel="noopener">App Store</a></div></div></div>
-    <p class="apps-not">Our other app, <a href="https://play.google.com/store/apps/details?id=com.egemen.jalon" rel="noopener">Jalon</a>, converts NCN and GSI point files on your phone.</p>
-  </aside>
-  <div class="reklam" id="reklam"></div>
-
-  <section class="seo">
-    <h2>How is area calculated from coordinates?</h2>
-    <p>The area comes from the Gauss area formula, also known as the shoelace formula: each corner's Y value is multiplied by the difference between the X values of the next and previous corners, and half of the sum is the area. It does not matter whether the corners run clockwise or counter-clockwise, but they must follow the parcel boundary. If the sides cross each other the result is wrong, and the tool warns you when that happens.</p>
-    <h2>How many square metres in a hectare or a dönüm?</h2>
-    <p>One hectare is 10,000 m². The dönüm, the land unit used in Turkey and much of the former Ottoman region, is 1,000 m² today, so one hectare equals 10 dönüm. Bearings are given in gon (grads, 400 per full circle), as is usual in Turkish surveying.</p>
-    <h2>Why does my result differ slightly from the title deed?</h2>
-    <p>The deed area was computed from the coordinates of the original cadastral survey, in the datum used at the time (ED50 or ITRF96). Near the edge of a projection zone, scale distortion and rounding can easily account for a few square metres of difference.</p>
-  </section>
-
-  <nav class="araclar" aria-label="Other tools">
-    <h2>Other tools</h2>
-    <div><a href="coordinates.html"><b>Coordinate converter</b><span>Batch convert between ITRF96, ED50, UTM and WGS84.</span></a><a href="kml.html"><b>KML ⇄ NCN / DXF</b><span>Move Google Earth files to Netcad and Netcad points to Google Earth.</span></a><a href="../" lang="tr"><b>Türkçe araçlar</b><span>All tools in Turkish: NCN ⇄ GSI, polygon, volume, map area and more.</span></a></div>
-  </nav>
-  <footer class="foot">© 2026 Egemen Çalıkoğlu · <a href="/en/faq.html">FAQ</a> · <a href="/en/privacy.html">Privacy</a> · <a href="/destek.html">Support</a></footer>
-  <script src="/geribildirim.js" defer></script>
-</main>
-
-<script src="../ortak.js"></script>
-<script>!function(){"use strict";const{$:t,toast:e,kopyala:n,indir:i,dosyaOku:a}=J,o=/^[-+]?\d{1,3}(,\d{3})+(\.\d+)?$/,r=t=>(t=String(t).trim(),J.sayi(o.test(t)?t.replace(/,/g,""):t)),s=t=>{const e=String(t).trim();if(!e)return[];if(e.includes(";")||e.includes("\t"))return J.parcala(e);const n=e.split(/\s+/);return 1===n.length?J.parcala(e):n.flatMap((t=>o.test(t)?[t]:/^[^,]+,[^,]+,/.test(t)?t.split(","):[t])).filter(Boolean)},c=t("gir"),l=t("sira");let u=[],h=null;const d=t=>t.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}),m=t=>t.toLocaleString("en-US",{minimumFractionDigits:4,maximumFractionDigits:4});function x(t,e,n,i){const a=(t,e,n)=>(e.y-t.y)*(n.x-t.x)-(e.x-t.x)*(n.y-t.y),o=a(n,i,t),r=a(n,i,e),s=a(t,e,n),c=a(t,e,i);return(o>0&&r<0||o<0&&r>0)&&(s>0&&c<0||s<0&&c>0)}function p(t,e){let n=200*Math.atan2(e.y-t.y,e.x-t.x)/Math.PI;return n<0&&(n+=400),n}function y(){const e=function(){u=[];const t=[];let e=0;for(const n of c.value.split(/\r?\n/)){const i=s(n);if(!i.length)continue;let a,o;e++,isNaN(r(i[0]))||i.length>=3?(a=i[0],o=i.slice(1)):(a="K"+e,o=i);let c=r(o[0]),h=r(o[1]);"xy"===l.value&&([c,h]=[h,c]),isNaN(c)||isNaN(h)?t.push(a):u.push({ad:a,y:c,x:h})}if(u.length>3){const t=u[0],e=u[u.length-1];Math.abs(t.y-e.y)<1e-6&&Math.abs(t.x-e.x)<1e-6&&u.pop()}return t}(),n=u.length,i=[];if(e.length&&i.push(e.length+(1===e.length?" line":" lines")+" could not be read ("+e.slice(0,3).join(", ")+(e.length>3?"…":"")+")."),n<3)return h=null,g(),t("uyari").hidden=!i.length,void(t("uyari").textContent=i.join(" "));const a=u.reduce(((t,e)=>t+e.y),0)/n,o=u.reduce(((t,e)=>t+e.x),0)/n;let d=0,m=0;const y=[];for(let t=0;t<n;t++){const e=u[t],i=u[(t+1)%n];d+=(e.y-a)*(i.x-o)-(i.y-a)*(e.x-o);const r=Math.hypot(i.y-e.y,i.x-e.x);m+=r,y.push({ad:e.ad+" → "+i.ad,L:r,s:p(e,i)})}d=Math.abs(d)/2;let f=!1;for(let t=0;t<n&&!f;t++)for(let e=t+2;e<n;e++)if((0!==t||e!==n-1)&&x(u[t],u[(t+1)%n],u[e],u[(e+1)%n])){f=!0;break}f&&i.push("The sides cross each other, so the points are not in order around the boundary. The area will be wrong; fix the order."),u.every((t=>t.y>1e6&&t.x<1e6))&&i.push("Y and X appear to be swapped; change the column order."),t("uyari").hidden=!i.length,t("uyari").textContent=i.join(" "),h={A:d,cev:m,kenar:y,n},g()}function g(){const e=h;t("sM2").textContent=e?d(e.A)+" m²":"—",t("sDon").textContent=e?m(e.A/1e3):"—",t("sHa").textContent=e?m(e.A/1e4):"—",t("sCev").textContent=e?d(e.cev)+" m":"—",t("sN").textContent=e?String(e.n):"—",function(){const e=t("plan");if(e.innerHTML="",u.length<2)return;const n=u.map((t=>t.y)),i=u.map((t=>t.x)),a=Math.min(...n),o=Math.max(...n),r=Math.min(...i),s=Math.max(...i),c=Math.min(328/(o-a||1),228/(s-r||1)),l=(400-(o-a)*c)/2,h=(300-(s-r)*c)/2,d=t=>[l+(t.y-a)*c,300-h-(t.x-r)*c],m=(t,n,i)=>{const a=document.createElementNS("http://www.w3.org/2000/svg",t);for(const t in n)a.setAttribute(t,n[t]);return null!=i&&(a.textContent=i),e.appendChild(a),a};m("polygon",{class:"poly",points:u.map((t=>d(t).join(","))).join(" ")});const x=(Math.min(...u.map((t=>d(t)[0])))+Math.max(...u.map((t=>d(t)[0]))))/2,p=(Math.min(...u.map((t=>d(t)[1])))+Math.max(...u.map((t=>d(t)[1]))))/2;u.length<=40&&u.forEach(((t,e)=>{const[n,i]=d(t);d(u[(e+1)%u.length]),m("circle",{class:"pt",cx:n,cy:i,r:3.5});const a=n-x,o=i-p,r=Math.hypot(a,o)||1;m("text",{x:n+a/r*14,y:i+o/r*14,"text-anchor":"middle","dominant-baseline":"middle"},t.ad)}))}()}let f;t("kop").onclick=()=>{h?n(h?["Area: "+d(h.A)+" m² ("+m(h.A/1e4)+" ha, "+m(h.A/1e3)+" dönüm)","Perimeter: "+d(h.cev)+" m","Corners: "+h.n].join("\r\n"):""):e("Enter at least 3 points first.")},t("csv").onclick=()=>{if(!h)return void e("Enter at least 3 points first.");const t=["Point,Y,X",...u.map((t=>{return[(e=t.ad,/[",]/.test(e)?'"'+String(e).replace(/"/g,'""')+'"':e),t.y.toFixed(3),t.x.toFixed(3)].join(",");var e})),"","Area (m²),"+h.A.toFixed(2),"Hectares,"+(h.A/1e4).toFixed(4),"Dönüm,"+(h.A/1e3).toFixed(4),"Perimeter (m),"+h.cev.toFixed(3)];i("area_calculation.csv","\ufeff"+t.join("\r\n")+"\r\n","text/csv;charset=utf-8")},t("ornek").onclick=()=>{c.value="P1 418400.000 4540100.000\nP2 418452.350 4540104.120\nP3 418461.800 4540051.700\nP4 418421.450 4540038.900\nP5 418398.200 4540062.300",y()},t("temizle").onclick=()=>{c.value="",y(),c.focus()},a(t("dosya"),(t=>{c.value=t,y(),e("File loaded.")})),l.addEventListener("change",y),c.addEventListener("input",(()=>{clearTimeout(f),f=setTimeout(y,150)})),y()}();</script>
-</body>
-</html>
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg,#f6f7f5);color:var(--ink,#16201a);box-sizing:border-box}
+.k{max-width:440px;width:calc(100% - 32px);margin:0 16px;box-sizing:border-box;text-align:center;background:var(--card,#fff);border:1px solid var(--line,#dde3de);border-radius:20px;padding:28px 22px}
+.k img{width:72px;height:72px;border-radius:16px}
+h1{font-size:22px;line-height:1.25;margin:14px 0 6px;text-wrap:balance}
+p{color:var(--muted,#5b675f);margin:0 0 20px;line-height:1.5}
+.b{display:block;padding:13px;border-radius:12px;font-weight:700;text-decoration:none;margin-top:10px;background:#1e6b47;color:#fff}
+.b.i{background:transparent;color:inherit;border:1.5px solid var(--line,#dde3de)}
+small{display:block;margin-top:18px}small a{color:var(--muted,#5b675f)}
+</style></head><body>
+<main class="k"><img src="/ncn-gsi/img/pafta-ikon.png" alt="Pafta"><h1>Area measurement is now in the Pafta app</h1><p>Pafta opens Netcad NCZ drawings on your phone. Read coordinates, measure distance and area, and compute volumes.</p>
+<a class="b" href="https://play.google.com/store/apps/details?id=com.egemen.pafta">Get it on Google Play</a><a class="b i" href="https://apps.apple.com/app/id6821247449">Get it on the App Store</a>
+<small><a href="/pafta/gizlilik.html">Privacy policy</a> · <a href="/en/">Home</a></small></main>
+</body></html>
